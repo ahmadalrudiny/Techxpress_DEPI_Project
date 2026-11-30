@@ -85,6 +85,9 @@
                     <dt class="col-sm-5 text-muted">الحالة الحالية</dt>
                     <dd class="col-sm-7"><span class="badge @StatusBadge(Model.Status)">@StatusText(Model.Status)</span></dd>
 
+                    <dt class="col-sm-5 text-muted">المحافظة</dt>
+                    <dd class="col-sm-7 text-dark">@(string.IsNullOrWhiteSpace(Model.ShippingGovernorate) ? "غير محددة" : Model.ShippingGovernorate)</dd>
+
                     <dt class="col-sm-5 text-muted">عنوان الشحن</dt>
                     <dd class="col-sm-7 text-dark">@(string.IsNullOrWhiteSpace(Model.ShippingAddress) ? "غير متاح" : Model.ShippingAddress)</dd>
 
@@ -115,7 +118,7 @@
                 @if (Model.StoreCreditUsed > 0)
                 {
                     <div class="d-flex justify-content-between mb-2">
-                        <span class="text-muted">رصيد النقاط المستخدم</span>
+                        <span class="text-muted">رصيد المحفظة المستخدم</span>
                         <span class="fw-bold text-success">- $@Model.StoreCreditUsed.ToString("F2")</span>
                     </div>
                 }
@@ -156,7 +159,7 @@
                 @if (Model.Status != OrderStatus.Cancelled && Model.Status != OrderStatus.Delivered && Model.Status != OrderStatus.Returned)
                 {
                     <form asp-action="Cancel" asp-route-id="@Model.Id" method="post"
-                          onsubmit="return confirm('هل أنت متأكد من إلغاء هذا الطلب؟ سيتم استعادة المخزون، وإذا كان مدفوعًا ستُضاف قيمته كنقاط لرصيد العميل.');">
+                          onsubmit="return confirm('هل أنت متأكد من إلغاء هذا الطلب؟ سيتم استعادة المخزون، وإذا كان مدفوعًا ستُضاف قيمته إلى محفظة العميل.');">
                         @Html.AntiForgeryToken()
                         <button type="submit" class="btn btn-outline-danger fw-bold">
                             <i class="fas fa-times me-1"></i>إلغاء الطلب
@@ -166,7 +169,7 @@
                 @if (Model.Status == OrderStatus.Delivered)
                 {
                     <form asp-action="Return" asp-route-id="@Model.Id" method="post"
-                          onsubmit="return confirm('هل تريد إرجاع هذا الطلب واسترداد قيمته كنقاط لرصيد العميل؟ سيتم استعادة المخزون وإلغاء أرباح البائع وعمولة الموقع.');">
+                          onsubmit="return confirm('هل تريد إرجاع هذا الطلب واسترداد قيمته إلى محفظة العميل؟ سيتم استعادة المخزون وإلغاء أرباح البائع وعمولة الموقع.');">
                         @Html.AntiForgeryToken()
                         <button type="submit" class="btn btn-outline-warning fw-bold">
                             <i class="fas fa-rotate-left me-1"></i>إرجاع الطلب

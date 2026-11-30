@@ -6,6 +6,10 @@ public class ApplicationUser : IdentityUser
 {
     public string FullName { get; set; } = null!;
     public string? Address { get; set; }
+
+    /// <summary>المحافظة المختارة من قائمة محافظات مصر (تُستخدم كعنوان افتراضي للشحن).</summary>
+    public string? Governorate { get; set; }
+
     public string? City { get; set; }
     public string? PostalCode { get; set; }
 
@@ -16,8 +20,8 @@ public class ApplicationUser : IdentityUser
     public string? CartJson { get; set; }
 
     /// <summary>
-    /// رصيد النقاط/المكافآت المتاح للعميل (1 نقطة = 1 دولار).
-    /// يُضاف عند إلغاء أو إرجاع طلب مدفوع، ويُستخدم كخصم عند الشراء.
+    /// رصيد المحفظة المتاح للعميل (كل وحدة = دولار واحد).
+    /// يُضاف عند شحن المحفظة أو إلغاء/إرجاع طلب مدفوع، ويُستخدم كخصم عند الشراء.
     /// </summary>
     public decimal StoreCreditBalance { get; set; }
 

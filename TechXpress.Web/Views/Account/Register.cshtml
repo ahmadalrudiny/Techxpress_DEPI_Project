@@ -1,4 +1,5 @@
 @model TechXpress.Web.Models.RegisterViewModel
+@using TechXpress.Services.Models
 @inject TechXpress.Web.Options.ExternalAuthOptions ExternalAuth
 
 @{
@@ -532,6 +533,23 @@
                            autocomplete="username" />
 
                     <span asp-validation-for="Email"
+                          class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Governorate" class="auth-label">
+                        <i class="fas fa-location-dot"></i> المحافظة
+                    </label>
+
+                    <select asp-for="Governorate" class="auth-input" required>
+                        <option value="">اختر المحافظة</option>
+                        @foreach (var governorate in EgyptGovernorates.All)
+                        {
+                            <option value="@governorate">@governorate</option>
+                        }
+                    </select>
+
+                    <span asp-validation-for="Governorate"
                           class="text-danger small"></span>
                 </div>
 

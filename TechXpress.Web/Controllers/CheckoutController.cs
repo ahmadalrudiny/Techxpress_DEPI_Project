@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
 using TechXpress.Data.Entities;
@@ -17,6 +18,7 @@ public class CheckoutController : Controller
     private readonly IOrderService _orderService;
     private readonly IPaymentService _paymentService;
     private readonly IStoreCreditService _storeCreditService;
+    private readonly UserManager<ApplicationUser> _userManager;
     private readonly ILogger<CheckoutController> _logger;
 
     public CheckoutController(
@@ -25,6 +27,7 @@ public class CheckoutController : Controller
         IOrderService orderService,
         IPaymentService paymentService,
         IStoreCreditService storeCreditService,
+        UserManager<ApplicationUser> userManager,
         ILogger<CheckoutController> logger)
     {
         _cartService = cartService;
@@ -32,6 +35,7 @@ public class CheckoutController : Controller
         _orderService = orderService;
         _paymentService = paymentService;
         _storeCreditService = storeCreditService;
+        _userManager = userManager;
         _logger = logger;
     }
 
@@ -67,9 +71,11 @@ public class CheckoutController : Controller
             return RedirectToAction("Index", "Cart");
         }
 
+        var user = await _userManager.GetUserAsync(User);
         var model = new CheckoutViewModel
         {
-            ShippingAddress = string.Empty,
+            Governorate = user?.Governorate ?? string.Empty,
+            ShippingAddress = user?.Address ?? string.Empty,
             Subtotal = summary.Subtotal,
             Discount = summary.Discount,
             Total = summary.Total,
@@ -122,6 +128,18 @@ public class CheckoutController : Controller
 
         if (matchingPendingOrder != null)
         {
+            // الطلب المعلّق قد يكون أُنشئ بعنوان أو محافظة قديمة؛ نحدّثهما قبل استئناف الدفع.
+            var (shippingUpdated, shippingMessage) =
+                await _orderService.UpdatePendingShippingAsync(
+                    matchingPendingOrder.Id, CurrentUserId,
+                    model.ShippingAddress, model.Governorate);
+
+            if (!shippingUpdated)
+            {
+                TempData["ErrorMessage"] = shippingMessage;
+                return RedirectToAction(nameof(Checkout));
+            }
+
             return RedirectToAction(nameof(Payment), new { orderId = matchingPendingOrder.Id });
         }
 
@@ -135,7 +153,7 @@ public class CheckoutController : Controller
 
         var createdOrder = await _orderService.GetOrderAsync(orderId.Value, CurrentUserId);
 
-        // الطلب المدفوع بالكامل من رصيد النقاط لا يحتاج جلسة Stripe.
+        // الطلب المدفوع بالكامل من رصيد المحفظة لا يحتاج جلسة Stripe.
         if (createdOrder != null && createdOrder.TotalAmount <= 0)
         {
             return RedirectToAction(nameof(Success), new { orderId = orderId.Value });
@@ -153,7 +171,8 @@ public class CheckoutController : Controller
         try
         {
             return await _orderService.PlaceOrderAsync(
-                CurrentUserId, cartJson, model.ShippingAddress, model.PromoCode, model.UseStoreCredit);
+                CurrentUserId, cartJson, model.ShippingAddress, model.PromoCode,
+                model.UseStoreCredit, model.Governorate);
         }
         catch (Exception ex)
         {
@@ -282,7 +301,7 @@ public class CheckoutController : Controller
             return RedirectToAction("Index", "Home");
         }
 
-        // طلب مدفوع بالكامل من رصيد النقاط: لا توجد جلسة Stripe لتأكيدها.
+        // طلب مدفوع بالكامل من رصيد المحفظة: لا توجد جلسة Stripe لتأكيدها.
         if (string.IsNullOrEmpty(sessionId))
         {
             if (order.Status is OrderStatus.Paid or OrderStatus.Shipped or OrderStatus.Delivered)
@@ -291,7 +310,7 @@ public class CheckoutController : Controller
                 await _cartPersistence.ClearAsync(CurrentUserId);
 
                 TempData["SuccessMessage"] = order.StoreCreditUsed > 0
-                    ? "تم إتمام طلبك باستخدام رصيد النقاط بنجاح."
+                    ? "تم إتمام طلبك باستخدام رصيد المحفظة بنجاح."
                     : "تم تأكيد طلبك بنجاح.";
                 ViewData["OrderId"] = order.Id;
                 return View();

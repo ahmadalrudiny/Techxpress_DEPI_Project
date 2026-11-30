@@ -28,7 +28,7 @@
     <div class="page-head-icon"><i class="fas fa-chart-pie"></i></div>
     <div class="page-head-text">
         <h1>تحليلات المبيعات</h1>
-        <p>قراءة تفصيلية للأداء المالي والمنتجات والمناطق — نفس فلتر السنة على كل المؤشرات</p>
+        <p>قراءة تفصيلية للأداء المالي والمنتجات والمحافظات — نفس فلتر السنة على كل المؤشرات</p>
     </div>
     <div class="page-head-actions">
         <form method="get" asp-action="Index" asp-controller="Analytics" class="year-filter">
@@ -51,7 +51,7 @@
 <nav class="analytics-jump" aria-label="أقسام التحليلات">
     <a href="#best-products"><i class="fas fa-ranking-star"></i> الأكثر مبيعًا</a>
     <a href="#profit"><i class="fas fa-scale-balanced"></i> معادلة الربح</a>
-    <a href="#regions"><i class="fas fa-location-dot"></i> المناطق</a>
+    <a href="#regions"><i class="fas fa-location-dot"></i> المحافظات</a>
     <a asp-action="Index" asp-controller="Expenses" asp-route-year="@Model.Year"><i class="fas fa-file-invoice-dollar"></i> المصروفات</a>
 </nav>
 
@@ -204,7 +204,7 @@
 <div class="analytics-regions" id="regions">
     <section class="dash-panel">
         <div class="dash-panel-head">
-            <h2><i class="fas fa-arrow-trend-up"></i> المناطق الأعلى شراءً</h2>
+            <h2><i class="fas fa-arrow-trend-up"></i> المحافظات الأعلى شراءً</h2>
             <span class="hint">أعلى 5 محافظات</span>
         </div>
         <div class="dash-panel-body">
@@ -231,7 +231,7 @@
 
     <section class="dash-panel">
         <div class="dash-panel-head">
-            <h2><i class="fas fa-arrow-trend-down"></i> المناطق الأقل شراءً</h2>
+            <h2><i class="fas fa-arrow-trend-down"></i> المحافظات الأقل شراءً</h2>
             <span class="hint">أقل 5 محافظات</span>
         </div>
         <div class="dash-panel-body">
@@ -261,6 +261,6 @@
 {
     <div class="analytics-note">
         <i class="fas fa-location-dot"></i>
-        <span>يوجد @Model.UnknownRegionOrders طلبًا بعنوان شحن غير مطابق لأي محافظة معروفة، وتم استبعاده من ترتيب المناطق.</span>
+        <span>يوجد @Model.UnknownRegionOrders طلبًا بعنوان شحن غير مطابق لأي محافظة معروفة، وتم استبعاده من ترتيب المحافظات.</span>
     </div>
 }

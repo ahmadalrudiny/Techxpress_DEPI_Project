@@ -12,6 +12,10 @@ public class RegisterViewModel
     [EmailAddress(ErrorMessage = "صيغة البريد غير صحيحة")]
     public string Email { get; set; } = string.Empty;
 
+    [Required(ErrorMessage = "المحافظة مطلوبة")]
+    [StringLength(50)]
+    public string Governorate { get; set; } = string.Empty;
+
     [Required(ErrorMessage = "كلمة المرور مطلوبة")]
     [StringLength(100, MinimumLength = 6, ErrorMessage = "كلمة المرور يجب ألا تقل عن 6 أحرف")]
     [DataType(DataType.Password)]

@@ -97,16 +97,16 @@ TechXpress is an Arabic-first marketplace for electronics. The interface is desi
 | Products | Search, category filter, sorting, responsive product grid, pagination |
 | Product details | Image, price, stock, vendor, description, add-to-cart, reviews (verified buyers only) |
 | Cart | Item rows, quantity update, remove, subtotal, checkout CTA, empty state |
-| Checkout | Shipping address, promo code, optional store-credit box with available balance, live amount due, order summary |
+| Checkout | Governorate dropdown (27 Egyptian governorates), shipping address prefilled from profile, promo code, optional wallet-credit box with available balance, live amount due, order summary |
 | Stripe redirect | Full-page redirect; no card data stored by TechXpress |
 | Payment success | Confirmation, order number, links to order details and shopping |
 | Payment cancelled | Explanation, retained cart, retry action |
 | Payment error | Dedicated error page when Stripe session creation fails; retry and support links |
-| Login / Register | Split auth layout, Google button, inline alerts, vendor-application link |
-| Profile hub | User card, store-credit balance card, quick actions, account navigation |
+| Login / Register | Split auth layout, Google button, governorate dropdown (27 governorates), inline alerts, vendor-application link |
+| Profile hub | User card, wallet balance card, quick actions, account navigation |
 | Orders | Status badges, total order value, cancel for Pending/Paid, return for Delivered |
 | Order details | Items, shipping status per vendor, payment method (Stripe or store credit), credit-used row, cancel/return actions |
-| Credit ledger | Available balance hero, transaction table with type, description, balance after, signed amount |
+| Wallet (“محفظتي”) | Available balance hero, quick top-up amounts, custom amount ($1–$1,000), Stripe secure-payment panel, transaction table with type, description, balance after, signed amount |
 | Wishlist | Saved products with add-to-cart and remove |
 
 ### 5.2 Vendor Screens
@@ -155,13 +155,22 @@ TechXpress is an Arabic-first marketplace for electronics. The interface is desi
 4. If credit covers the full total, the order is created `Paid` with payment reference `STORE_CREDIT` and no Stripe redirect.
 5. Otherwise, only the remaining cash amount is sent to Stripe.
 
-### 6.3 Cancel and Return Refunds
+### 6.3 Wallet Top-Up
+
+1. Customer opens **محفظتي** (`/Profile/Credit`) from the profile menu.
+2. Customer picks a quick amount or enters any amount from **$1.00 to $1,000.00**.
+3. The app creates a Stripe Checkout session and redirects the customer to Stripe test checkout.
+4. On success, the app verifies the paid session, credits the wallet exactly once, and logs a `WalletTopUp` ledger entry.
+5. Revisiting the same success URL is idempotent and shows an “already topped up” message instead of double-crediting.
+6. On cancel, the wallet is unchanged and the customer returns to the wallet page.
+
+### 6.4 Cancel and Return Refunds
 
 - **Pending order:** cancel restores stock and returns only the reserved credit.
 - **Paid or Shipped order:** cancel restores stock, refunds the full order value (cash + used credit) as store credit, reverses vendor earnings and platform commission.
 - **Delivered order:** the customer uses **Return**; the full value is refunded as store credit, stock is restored, and vendor/platform earnings are reversed. The status becomes `Returned`.
 
-### 6.4 Vendor Shipping
+### 6.5 Vendor Shipping
 
 - Vendors advance each order item independently: Pending → Preparing → Shipped → Delivered.
 - The parent order advances automatically only when all items reach the same stage.

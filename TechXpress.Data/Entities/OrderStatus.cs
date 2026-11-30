@@ -14,6 +14,6 @@ public enum OrderStatus
     Delivered,
     Cancelled,
 
-    /// <summary>تم إرجاع الطلب بعد التوصيل واسترداد قيمته كنقاط.</summary>
+    /// <summary>تم إرجاع الطلب بعد التوصيل واسترداد قيمته إلى المحفظة.</summary>
     Returned
 }

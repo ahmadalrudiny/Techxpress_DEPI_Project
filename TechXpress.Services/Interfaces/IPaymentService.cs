@@ -23,4 +23,16 @@ public interface IPaymentService
     /// Idempotent if the success page is refreshed.
     /// </summary>
     Task<(bool Success, string Message)> ConfirmPaymentAsync(string sessionId);
+
+    /// <summary>
+    /// ينشئ جلسة Stripe لشحن محفظة العميل. لا يُضاف الرصيد إلا بعد تأكيد الدفع.
+    /// </summary>
+    Task<(bool Success, string Message, string? SessionUrl)> CreateWalletTopUpSessionAsync(
+        string userId, decimal amount, string? baseUrl = null);
+
+    /// <summary>
+    /// يؤكد جلسة شحن المحفظة ويتحقق من المستخدم والمبلغ، ثم يضيف الرصيد مرة واحدة فقط.
+    /// </summary>
+    Task<(bool Success, string Message, decimal Amount)> ConfirmWalletTopUpAsync(
+        string sessionId, string userId);
 }

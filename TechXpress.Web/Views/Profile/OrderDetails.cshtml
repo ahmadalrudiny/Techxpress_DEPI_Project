@@ -518,7 +518,7 @@
                             <p class="order-meta-val" style="color: var(--navy);">
                                 @if (Model.PaymentIntentId == "STORE_CREDIT")
                                 {
-                                    <text><i class="fas fa-coins ms-1" style="color: #15803d;"></i> رصيد النقاط</text>
+                                    <text><i class="fas fa-wallet ms-1" style="color: #15803d;"></i> رصيد المحفظة</text>
                                 }
                                 else if (!string.IsNullOrEmpty(Model.PaymentIntentId))
                                 {
@@ -603,7 +603,7 @@
                         @if (Model.StoreCreditUsed > 0)
                         {
                             <div class="summary-row">
-                                <span class="summary-label">رصيد النقاط المستخدم</span>
+                                <span class="summary-label">رصيد المحفظة المستخدم</span>
                                 <span class="summary-val" style="color: #15803d;">- $@Model.StoreCreditUsed.ToString("F2")</span>
                             </div>
                         }
@@ -623,7 +623,7 @@
             @if (canCancel)
             {
                 <form asp-action="CancelOrder" asp-route-id="@Model.Id" method="post" class="d-inline"
-                      onsubmit="return confirm('هل أنت متأكد من إلغاء هذا الطلب؟ سيتم استرجاع الكميات إلى المخزون، وإذا كان مدفوعًا ستُضاف قيمته إلى رصيد نقاطك.');">
+                      onsubmit="return confirm('هل أنت متأكد من إلغاء هذا الطلب؟ سيتم استرجاع الكميات إلى المخزون، وإذا كان مدفوعًا ستُضاف قيمته إلى محفظتك.');">
                     @Html.AntiForgeryToken()
                     <button type="submit" class="btn-theme-danger ms-2">
                         <i class="fas fa-circle-xmark ms-1"></i>إلغاء الطلب
@@ -633,10 +633,10 @@
             @if (canReturn)
             {
                 <form asp-action="ReturnOrder" asp-route-id="@Model.Id" method="post" class="d-inline"
-                      onsubmit="return confirm('هل تريد إرجاع هذا الطلب؟ سيتم استرداد قيمته كاملة كنقاط في رصيدك لاستخدامها في مشترياتك القادمة.');">
+                      onsubmit="return confirm('هل تريد إرجاع هذا الطلب؟ سيتم استرداد قيمته كاملة إلى محفظتك لاستخدامها في مشترياتك القادمة.');">
                     @Html.AntiForgeryToken()
                     <button type="submit" class="btn-theme-primary ms-2">
-                        <i class="fas fa-rotate-left ms-1"></i>إرجاع الطلب واسترداد النقاط
+                        <i class="fas fa-rotate-left ms-1"></i>إرجاع الطلب واسترداد القيمة للمحفظة
                     </button>
                 </form>
             }

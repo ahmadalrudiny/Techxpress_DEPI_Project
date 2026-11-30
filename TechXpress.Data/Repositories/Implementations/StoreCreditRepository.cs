@@ -37,6 +37,10 @@ public class StoreCreditRepository : IStoreCreditRepository
             .AnyAsync(t => t.OrderId == orderId
                         && t.Type == StoreCreditTransactionType.OrderRefund);
 
+    public Task<StoreCreditTransaction?> GetByStripeSessionIdAsync(string stripeSessionId)
+        => _context.StoreCreditTransactions
+            .FirstOrDefaultAsync(t => t.StripeSessionId == stripeSessionId);
+
     public async Task AddTransactionAsync(StoreCreditTransaction transaction)
         => await _context.StoreCreditTransactions.AddAsync(transaction);
 }

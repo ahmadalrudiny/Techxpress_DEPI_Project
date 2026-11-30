@@ -12,7 +12,7 @@ public record StoreCreditTransactionDto(
     string Description,
     DateTime CreatedAt);
 
-/// <summary>ملخص رصيد النقاط وحركاته لعرضه في صفحة العميل.</summary>
+/// <summary>ملخص رصيد المحفظة وحركاته لعرضه في صفحة العميل.</summary>
 public record StoreCreditSummaryDto(
     decimal Balance,
     IReadOnlyList<StoreCreditTransactionDto> Transactions);

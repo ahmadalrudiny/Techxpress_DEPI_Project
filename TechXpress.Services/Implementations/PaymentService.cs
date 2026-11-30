@@ -18,16 +18,19 @@ public class PaymentService : IPaymentService
     private readonly IUnitOfWork _unitOfWork;
     private readonly ILogger<PaymentService> _logger;
     private readonly IWalletService _walletService;
+    private readonly IStoreCreditService _storeCreditService;
     private readonly string _baseUrl;
     private readonly string _secretKey;
     private readonly HttpClient _httpClient;
 
     public PaymentService(IUnitOfWork unitOfWork, ILogger<PaymentService> logger,
-        IWalletService walletService, IConfiguration configuration, IHttpClientFactory httpClientFactory)
+        IWalletService walletService, IStoreCreditService storeCreditService,
+        IConfiguration configuration, IHttpClientFactory httpClientFactory)
     {
         _unitOfWork = unitOfWork;
         _logger = logger;
         _walletService = walletService;
+        _storeCreditService = storeCreditService;
         _baseUrl = (configuration["AppSettings:BaseUrl"] ?? "https://localhost:7001").TrimEnd('/');
         _secretKey = configuration["Stripe:SecretKey"] ?? string.Empty;
 
@@ -325,6 +328,159 @@ public class PaymentService : IPaymentService
         catch (Exception ex)
         {
             _logger.LogError(ex, "Failed to confirm payment for session {SessionId}", sessionId);
+            throw;
+        }
+    }
+
+    public async Task<(bool Success, string Message, string? SessionUrl)> CreateWalletTopUpSessionAsync(
+        string userId, decimal amount, string? baseUrl = null)
+    {
+        if (!IsUsableKey(_secretKey))
+        {
+            return (false, "خدمة الدفع الإلكتروني غير مُهيّأة حاليًا. يُرجى التواصل مع الدعم.", null);
+        }
+
+        if (string.IsNullOrWhiteSpace(userId))
+        {
+            return (false, "تعذّر تحديد حساب العميل.", null);
+        }
+
+        if (amount < 1m || amount > 1000m)
+        {
+            return (false, "مبلغ الشحن يجب أن يكون بين $1.00 و$1,000.00.", null);
+        }
+
+        var cents = (long)Math.Round(amount * 100m, MidpointRounding.AwayFromZero);
+        if (cents <= 0)
+        {
+            return (false, "مبلغ الشحن غير صالح.", null);
+        }
+
+        var returnBaseUrl = string.IsNullOrWhiteSpace(baseUrl) ? _baseUrl : baseUrl.TrimEnd('/');
+        var form = new List<KeyValuePair<string, string>>
+        {
+            new("mode", "payment"),
+            new("success_url", $"{returnBaseUrl}/Profile/Credit?topup=success&session_id={{CHECKOUT_SESSION_ID}}"),
+            new("cancel_url", $"{returnBaseUrl}/Profile/Credit?topup=cancelled"),
+            new("payment_method_types[0]", "card"),
+            new("line_items[0][price_data][currency]", "usd"),
+            new("line_items[0][price_data][unit_amount]", cents.ToString()),
+            new("line_items[0][price_data][product_data][name]", "شحن محفظة TechXpress"),
+            new("line_items[0][quantity]", "1"),
+            new("metadata[TopUpUserId]", userId),
+            new("metadata[TopUpAmountCents]", cents.ToString())
+        };
+
+        try
+        {
+            var response = await _httpClient.PostAsync(
+                "https://api.stripe.com/v1/checkout/sessions",
+                new FormUrlEncodedContent(form));
+            var responseBody = await response.Content.ReadAsStringAsync();
+
+            if (!response.IsSuccessStatusCode)
+            {
+                _logger.LogError("Stripe wallet top-up error {StatusCode}: {Body}",
+                    (int)response.StatusCode, responseBody);
+                return (false, "تعذّر بدء عملية شحن المحفظة. يُرجى المحاولة مرة أخرى.", null);
+            }
+
+            using var doc = JsonDocument.Parse(responseBody);
+            var url = doc.RootElement.GetProperty("url").GetString();
+            var sessionId = doc.RootElement.GetProperty("id").GetString();
+
+            if (string.IsNullOrWhiteSpace(url) || string.IsNullOrWhiteSpace(sessionId))
+            {
+                return (false, "تعذّر إنشاء جلسة شحن المحفظة.", null);
+            }
+
+            _logger.LogInformation("Stripe wallet top-up session {SessionId} created for user {UserId} ({Amount})",
+                sessionId, userId, amount);
+
+            return (true, "تم إنشاء جلسة شحن المحفظة.", url);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Failed to create wallet top-up session for user {UserId}", userId);
+            throw;
+        }
+    }
+
+    public async Task<(bool Success, string Message, decimal Amount)> ConfirmWalletTopUpAsync(
+        string sessionId, string userId)
+    {
+        if (!IsUsableKey(_secretKey))
+        {
+            return (false, "خدمة الدفع الإلكتروني غير مُهيّأة حاليًا. يُرجى التواصل مع الدعم.", 0m);
+        }
+
+        if (string.IsNullOrWhiteSpace(sessionId) || string.IsNullOrWhiteSpace(userId))
+        {
+            return (false, "بيانات جلسة الدفع غير صالحة.", 0m);
+        }
+
+        try
+        {
+            var response = await _httpClient.GetAsync(
+                $"https://api.stripe.com/v1/checkout/sessions/{sessionId}");
+            var responseBody = await response.Content.ReadAsStringAsync();
+
+            if (!response.IsSuccessStatusCode)
+            {
+                _logger.LogError("Stripe wallet top-up session error {StatusCode}: {Body}",
+                    (int)response.StatusCode, responseBody);
+                return (false, "جلسة الدفع غير موجودة.", 0m);
+            }
+
+            using var doc = JsonDocument.Parse(responseBody);
+            var root = doc.RootElement;
+
+            if (!root.TryGetProperty("metadata", out var metadata)
+                || !metadata.TryGetProperty("TopUpUserId", out var userIdElement)
+                || !metadata.TryGetProperty("TopUpAmountCents", out var amountElement))
+            {
+                return (false, "بيانات جلسة الدفع غير صالحة.", 0m);
+            }
+
+            if (!string.Equals(userIdElement.GetString(), userId, StringComparison.Ordinal))
+            {
+                return (false, "جلسة الدفع لا تخص هذا الحساب.", 0m);
+            }
+
+            if (!long.TryParse(amountElement.GetString(), out var expectedCents)
+                || expectedCents <= 0)
+            {
+                return (false, "مبلغ جلسة الدفع غير صالح.", 0m);
+            }
+
+            var paymentStatus = root.TryGetProperty("payment_status", out var paymentElement)
+                ? paymentElement.GetString()
+                : null;
+            if (!string.Equals(paymentStatus, "paid", StringComparison.OrdinalIgnoreCase))
+            {
+                return (false, "لم تكتمل عملية شحن المحفظة.", 0m);
+            }
+
+            var amountTotal = root.TryGetProperty("amount_total", out var totalElement)
+                ? totalElement.GetInt64()
+                : 0L;
+            if (amountTotal != expectedCents)
+            {
+                _logger.LogWarning(
+                    "Wallet top-up amount mismatch for session {SessionId}: Stripe {StripeAmount} vs expected {ExpectedAmount}",
+                    sessionId, amountTotal, expectedCents);
+                return (false, "قيمة الدفع لا تطابق مبلغ الشحن.", 0m);
+            }
+
+            var amount = amountTotal / 100m;
+            var (success, message) = await _storeCreditService.CreditTopUpAsync(
+                userId, amount, sessionId);
+
+            return (success, message, amount);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Failed to confirm wallet top-up session {SessionId}", sessionId);
             throw;
         }
     }

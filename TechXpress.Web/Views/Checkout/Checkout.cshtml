@@ -1,5 +1,6 @@
 @model CheckoutViewModel
 @using TechXpress.Web.Models
+@using TechXpress.Services.Models
 @{
     ViewData["Title"] = "إتمام الطلب - TechXpress";
 }
@@ -223,12 +224,25 @@
                             @Html.AntiForgeryToken()
                             
                             <div class="mb-4">
-                                <label class="form-label">عنوان الشحن الكامل</label>
+                                <label class="form-label" asp-for="Governorate">المحافظة</label>
+                                <select asp-for="Governorate" class="checkout-input" required>
+                                    <option value="">اختر المحافظة</option>
+                                    @foreach (var governorate in EgyptGovernorates.All)
+                                    {
+                                        <option value="@governorate">@governorate</option>
+                                    }
+                                </select>
+                                <span class="text-danger small mt-1 d-block" asp-validation-for="Governorate"></span>
+                                <div class="text-muted small mt-1">اختيار المحافظة يساعدنا في توصيل طلبك وتحديد مناطق الشراء بدقة.</div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label" asp-for="ShippingAddress">العنوان التفصيلي</label>
                                 <textarea name="ShippingAddress" 
                                           class="checkout-input" 
                                           rows="4" 
                                           required 
-                                          placeholder="مثال: القاهرة، مصر، شارع النيل، الشقة ٥"
+                                          placeholder="مثال: شارع النيل، برج النخيل، الدور الثالث، الشقة ٥"
                                           data-val="true"
                                           data-val-required="عنوان الشحن مطلوب">@Model.ShippingAddress</textarea>
                                 <span class="text-danger small mt-1 d-block" asp-validation-for="ShippingAddress"></span>
@@ -247,8 +261,8 @@
                                         <input class="form-check-input" type="checkbox" name="UseStoreCredit" value="true"
                                                id="useStoreCredit" @(Model.UseStoreCredit ? "checked" : null) />
                                         <label class="form-check-label fw-bold" for="useStoreCredit" style="color: #166534;">
-                                            <i class="fas fa-coins ms-1"></i>
-                                            استخدام رصيد النقاط المتاح ($@Model.AvailableCredit.ToString("F2"))
+                                            <i class="fas fa-wallet ms-1"></i>
+                                            استخدام رصيد المحفظة المتاح ($@Model.AvailableCredit.ToString("F2"))
                                         </label>
                                     </div>
                                     <div class="small mt-2" style="color: #15803d;">
@@ -296,7 +310,7 @@
                         @if (Model.AvailableCredit > 0)
                         {
                             <div class="text-muted small mb-3" style="margin-top: -10px;">
-                                رصيد النقاط المتاح: <strong>$@Model.AvailableCredit.ToString("F2")</strong> — يمكنك استخدامه لتقليل المبلغ المستحق.
+                                رصيد المحفظة المتاح: <strong>$@Model.AvailableCredit.ToString("F2")</strong> — يمكنك استخدامه لتقليل المبلغ المستحق.
                             </div>
                         }
 
@@ -322,10 +336,13 @@
     <script>
         $(function () {
             function translateValidation() {
-                $("span.field-validation-error, span[data-valmsg-for='ShippingAddress']").each(function () {
+                $("span.field-validation-error, span[data-valmsg-for='ShippingAddress'], span[data-valmsg-for='Governorate']").each(function () {
                     var text = $(this).text();
                     if (text.indexOf("ShippingAddress") !== -1 || text.indexOf("The ShippingAddress field is required") !== -1) {
                         $(this).text("عنوان الشحن مطلوب");
+                    }
+                    if (text.indexOf("Governorate") !== -1 || text.indexOf("The Governorate field is required") !== -1) {
+                        $(this).text("المحافظة مطلوبة");
                     }
                 });
             }

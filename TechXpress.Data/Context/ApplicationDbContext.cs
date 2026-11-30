@@ -133,14 +133,18 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
             e.HasIndex(c => c.CreatedAt);
         });
 
-        // ----- Store Credit (نقاط العميل) -----
-        builder.Entity<ApplicationUser>()
-            .Property(u => u.StoreCreditBalance)
-            .HasPrecision(18, 2);
+        // ----- Store Credit / Customer Wallet (رصيد المحفظة) -----
+        builder.Entity<ApplicationUser>(e =>
+        {
+            e.Property(u => u.StoreCreditBalance).HasPrecision(18, 2);
+            e.Property(u => u.Governorate).HasMaxLength(50);
+        });
 
-        builder.Entity<Order>()
-            .Property(o => o.StoreCreditUsed)
-            .HasPrecision(18, 2);
+        builder.Entity<Order>(e =>
+        {
+            e.Property(o => o.StoreCreditUsed).HasPrecision(18, 2);
+            e.Property(o => o.ShippingGovernorate).HasMaxLength(50);
+        });
 
         builder.Entity<StoreCreditTransaction>(e =>
         {
@@ -148,6 +152,7 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
             e.Property(t => t.BalanceAfter).HasPrecision(18, 2);
             e.Property(t => t.Type).HasConversion<string>().HasMaxLength(20);
             e.Property(t => t.Description).HasMaxLength(300).IsRequired();
+            e.Property(t => t.StripeSessionId).HasMaxLength(200);
 
             e.HasOne(t => t.User).WithMany()
                 .HasForeignKey(t => t.UserId).OnDelete(DeleteBehavior.Cascade);
@@ -158,6 +163,11 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
             e.HasIndex(t => new { t.OrderId, t.Type })
                 .IsUnique()
                 .HasFilter("[OrderId] IS NOT NULL AND [Type] = 'OrderRefund'");
+
+            // منع شحن المحفظة أكثر من مرة لنفس جلسة Stripe
+            e.HasIndex(t => t.StripeSessionId)
+                .IsUnique()
+                .HasFilter("[StripeSessionId] IS NOT NULL");
         });
 
         // ----- Platform Earnings (عمولة الموقع) -----

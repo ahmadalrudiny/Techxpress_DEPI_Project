@@ -302,4 +302,104 @@ public class OrderServiceTests
         Assert.False(result.Success);
         Assert.Equal("لا يمكن إلغاء طلب تم توصيله. استخدم خيار إرجاع الطلب.", result.Message);
     }
+
+    [Fact]
+    public async Task PlaceOrderAsync_WithGovernorate_StoresGovernorateAndFullAddress()
+    {
+        Order? captured = null;
+        _uowMock.Setup(x => x.Orders.AddAsync(It.IsAny<Order>()))
+            .Callback<Order>(o =>
+            {
+                o.Id = 42;
+                captured = o;
+            })
+            .Returns(Task.CompletedTask);
+
+        var result = await _service.PlaceOrderAsync(
+            "user-1", "[{}]", "  شارع النيل، برج النخيل  ", null, false, "القاهرة");
+
+        Assert.True(result.Success);
+        Assert.NotNull(captured);
+        Assert.Equal("القاهرة", captured!.ShippingGovernorate);
+        Assert.Equal("القاهرة، شارع النيل، برج النخيل", captured.ShippingAddress);
+    }
+
+    [Fact]
+    public async Task PlaceOrderAsync_AddressAlreadyStartsWithGovernorate_DoesNotDuplicatePrefix()
+    {
+        Order? captured = null;
+        _uowMock.Setup(x => x.Orders.AddAsync(It.IsAny<Order>()))
+            .Callback<Order>(o =>
+            {
+                o.Id = 43;
+                captured = o;
+            })
+            .Returns(Task.CompletedTask);
+
+        var result = await _service.PlaceOrderAsync(
+            "user-1", "[{}]", "القاهرة، مدينة نصر", null, false, "القاهرة");
+
+        Assert.True(result.Success);
+        Assert.Equal("القاهرة، مدينة نصر", captured!.ShippingAddress);
+    }
+
+    [Fact]
+    public async Task PlaceOrderAsync_InvalidGovernorate_ReturnsError()
+    {
+        Order? captured = null;
+        _uowMock.Setup(x => x.Orders.AddAsync(It.IsAny<Order>()))
+            .Callback<Order>(o => captured = o)
+            .Returns(Task.CompletedTask);
+
+        var result = await _service.PlaceOrderAsync(
+            "user-1", "[{}]", "شارع النيل", null, false, "بغداد");
+
+        Assert.False(result.Success);
+        Assert.Contains("المحافظة", result.Message);
+        Assert.Null(captured);
+    }
+
+    [Fact]
+    public async Task UpdatePendingShippingAsync_Valid_UpdatesAddressAndGovernorate()
+    {
+        var order = new Order
+        {
+            Id = 7,
+            UserId = "user-1",
+            Status = OrderStatus.Pending,
+            ShippingAddress = "عنوان قديم",
+            ShippingGovernorate = null
+        };
+        var orderRepo = new Mock<IOrderRepository>();
+        orderRepo.Setup(x => x.GetByIdForUserAsync(7, "user-1")).ReturnsAsync(order);
+        _uowMock.Setup(x => x.Orders).Returns(orderRepo.Object);
+
+        var result = await _service.UpdatePendingShippingAsync(
+            7, "user-1", "شارع النيل", "الجيزة");
+
+        Assert.True(result.Success);
+        Assert.Equal("الجيزة", order.ShippingGovernorate);
+        Assert.Equal("الجيزة، شارع النيل", order.ShippingAddress);
+        _uowMock.Verify(x => x.SaveChangesAsync(), Times.AtLeastOnce);
+    }
+
+    [Fact]
+    public async Task UpdatePendingShippingAsync_NonPendingOrder_ReturnsError()
+    {
+        var order = new Order
+        {
+            Id = 7,
+            UserId = "user-1",
+            Status = OrderStatus.Paid
+        };
+        var orderRepo = new Mock<IOrderRepository>();
+        orderRepo.Setup(x => x.GetByIdForUserAsync(7, "user-1")).ReturnsAsync(order);
+        _uowMock.Setup(x => x.Orders).Returns(orderRepo.Object);
+
+        var result = await _service.UpdatePendingShippingAsync(
+            7, "user-1", "شارع النيل", "الجيزة");
+
+        Assert.False(result.Success);
+        Assert.Contains("معلّق", result.Message);
+    }
 }

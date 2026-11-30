@@ -83,7 +83,9 @@ public class AdminAnalyticsServiceTests : IDisposable
             OrderDate = new DateTime(2026, 11, 20, 10, 0, 0, DateTimeKind.Utc),
             Status = OrderStatus.Shipped,
             TotalAmount = 20m,
-            ShippingAddress = "الإسكندرية، سموحة"
+            // المحافظة المختارة صراحةً أهم من عنوان حر لا يحتوي على اسم المحافظة.
+            ShippingGovernorate = "الإسكندرية",
+            ShippingAddress = "سموحة، شارع فوزي معاذ"
         };
         _alexProductB = new OrderDetail { Product = productB, Quantity = 1, UnitPrice = 20m };
         _paidAlexandria2026.OrderDetails.Add(_alexProductB);

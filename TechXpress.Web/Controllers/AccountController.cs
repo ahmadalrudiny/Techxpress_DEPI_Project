@@ -355,6 +355,9 @@ public class AccountController : Controller
         if (isVendor)
             ValidateVendorApplication(model);
 
+        if (!EgyptGovernorates.IsValid(model.Governorate))
+            ModelState.AddModelError(nameof(model.Governorate), "اختر محافظة صحيحة من القائمة.");
+
         if (!ModelState.IsValid)
             return View(model);
 
@@ -369,6 +372,7 @@ public class AccountController : Controller
             UserName = model.Email,
             Email = model.Email,
             FullName = model.FullName,
+            Governorate = model.Governorate.Trim(),
             EmailConfirmed = true
         };
 

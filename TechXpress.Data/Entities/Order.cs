@@ -15,7 +15,7 @@ public class Order
     public decimal TotalAmount { get; set; }
     public decimal DiscountAmount { get; set; }   
 
-    /// <summary>قيمة رصيد النقاط المستخدمة في هذا الطلب (تُخصم من الإجمالي).</summary>
+    /// <summary>قيمة رصيد المحفظة المستخدمة في هذا الطلب (تُخصم من الإجمالي).</summary>
     public decimal StoreCreditUsed { get; set; }
 
     public string? PromoCode { get; set; }          
@@ -24,6 +24,9 @@ public class Order
 
     /// <summary>معرّف جلسة Stripe Checkout الأخيرة — يُستخدم لاستئناف الدفع أو تأكيده عند إعادة المحاولة.</summary>
     public string? StripeSessionId { get; set; }
+
+    /// <summary>المحافظة التي اختارها العميل عند إتمام الطلب (قيمة من قائمة المحافظات).</summary>
+    public string? ShippingGovernorate { get; set; }
 
     public string? ShippingAddress { get; set; }
 

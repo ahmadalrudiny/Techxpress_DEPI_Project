@@ -92,13 +92,14 @@ erDiagram
 
 - **Categories**(<u>Id</u>, Name, Description)
 - **Products**(<u>Id</u>, Name, Description, Price, StockQuantity, ImageUrl, IsActive, CreatedAt, CategoryId, VendorId)
-- **AspNetUsers**(<u>Id</u>, UserName, Email, PasswordHash, PhoneNumber, FullName, Address, ...)
+- **AspNetUsers**(<u>Id</u>, UserName, Email, PasswordHash, PhoneNumber, FullName, Address, Governorate, StoreCreditBalance, ...)
 - **AspNetRoles**(<u>Id</u>, Name)
 - **AspNetUserRoles**(<u>*UserId*, *RoleId*</u>)
 - **Vendors**(<u>Id</u>, UserId, StoreName, NationalIdUrl, CommercialRegisterUrl, TaxCardUrl, VerificationStatus, RejectionReason, SubmittedAt, WalletBalance)
-- **Orders**(<u>Id</u>, *UserId*, OrderDate, TotalAmount, DiscountAmount, PromoCode, Status, PaymentIntentId, ShippingAddress)
+- **Orders**(<u>Id</u>, *UserId*, OrderDate, TotalAmount, DiscountAmount, StoreCreditUsed, PromoCode, Status, PaymentIntentId, StripeSessionId, ShippingGovernorate, ShippingAddress)
 - **OrderDetails**(<u>Id</u>, *OrderId*, *ProductId*, VendorId, Quantity, UnitPrice)
 - **WalletTransactions**(<u>Id</u>, *VendorId*, Amount, Type, Status,Description, CreatedAt)
+- **StoreCreditTransactions**(<u>Id</u>, *UserId*, Amount, BalanceAfter, Type, StripeSessionId, *OrderId*, Description, CreatedAt)
 
 (Underlined = primary key, italic = foreign key.)
 
@@ -151,6 +152,9 @@ erDiagram
 | PromoCode | nvarchar(50) | NULL |
 | Status | int | NOT NULL (0 Pending, 1 Paid, 2 Shipped, 3 Delivered, 4 Cancelled) |
 | PaymentIntentId | nvarchar(max) | NULL |
+| StoreCreditUsed | decimal(18,2) | NOT NULL, default 0 |
+| StripeSessionId | nvarchar(255) | NULL |
+| ShippingGovernorate | nvarchar(50) | NULL |
 | ShippingAddress | nvarchar(max) | NULL |
 
 ### OrderDetails
@@ -162,6 +166,19 @@ erDiagram
 | VendorId | int | FK to Vendors(Id), NULLable |
 | Quantity | int | NOT NULL |
 | UnitPrice | decimal(18,2) | NOT NULL |
+
+### StoreCreditTransactions
+| Column | Type | Constraints |
+|---|---|---|
+| Id | int | PK, identity |
+| UserId | nvarchar(450) | FK to AspNetUsers(Id), NOT NULL |
+| Amount | decimal(18,2) | NOT NULL (positive = credit, negative = debit) |
+| BalanceAfter | decimal(18,2) | NOT NULL |
+| Type | int | NOT NULL (0 OrderRefund, 1 OrderPayment, 2 AdminAdjustment, 3 WalletTopUp) |
+| StripeSessionId | nvarchar(200) | NULL, unique filtered index where NOT NULL |
+| OrderId | int | FK to Orders(Id), NULL |
+| Description | nvarchar(max) | NOT NULL |
+| CreatedAt | datetime2 | NOT NULL |
 
 ### WalletTransactions
 | Column | Type | Constraints |
@@ -220,6 +237,8 @@ classDiagram
     class ApplicationUser {
         +string FullName
         +string Address
+        +string Governorate
+        +decimal StoreCreditBalance
     }
     class Vendor {
         +int Id
@@ -258,6 +277,9 @@ classDiagram
         +string PromoCode
         +OrderStatus Status
         +string PaymentIntentId
+        +decimal StoreCreditUsed
+        +string StripeSessionId
+        +string ShippingGovernorate
         +string ShippingAddress
     }
     class OrderDetail {
@@ -267,6 +289,17 @@ classDiagram
         +int? VendorId
         +int Quantity
         +decimal UnitPrice
+    }
+    class StoreCreditTransaction {
+        +int Id
+        +string UserId
+        +decimal Amount
+        +decimal BalanceAfter
+        +StoreCreditTransactionType Type
+        +string StripeSessionId
+        +int? OrderId
+        +string Description
+        +DateTime CreatedAt
     }
     class WalletTransaction {
         +int Id
@@ -285,6 +318,13 @@ classDiagram
         Delivered
         Cancelled
     }
+    class StoreCreditTransactionType {
+        <<enumeration>>
+        OrderRefund
+        OrderPayment
+        AdminAdjustment
+        WalletTopUp
+    }
     class VerificationStatus {
         <<enumeration>>
         Pending
@@ -294,6 +334,8 @@ classDiagram
 
     ApplicationUser "1" --> "0..1" Vendor
     ApplicationUser "1" --> "*" Order
+    ApplicationUser "1" --> "*" StoreCreditTransaction
+    Order "1" --> "*" StoreCreditTransaction
     Vendor "1" --> "*" Product
     Vendor "1" --> "*" WalletTransaction
     Vendor "1" --> "*" OrderDetail
@@ -301,6 +343,7 @@ classDiagram
     Order "1" --> "*" OrderDetail
     Product "1" --> "*" OrderDetail
     Order --> OrderStatus
+    StoreCreditTransaction --> StoreCreditTransactionType
     Vendor --> VerificationStatus
 
     class IGenericRepository~T~ {

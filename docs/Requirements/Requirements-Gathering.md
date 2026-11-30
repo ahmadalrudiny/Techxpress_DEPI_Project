@@ -163,8 +163,17 @@
 |---|---|
 | FR-46 | The admin dashboard shall filter confirmed sales, platform commission, expenses, and analytics by year, with an "all years" option. |
 | FR-47 | The dashboard shall rank the best-selling products by units sold and revenue for the selected period. |
-| FR-48 | The dashboard shall show the highest and lowest purchasing governorates/regions, derived from the shipping address of confirmed orders. |
+| FR-48 | The dashboard shall show the highest and lowest purchasing governorates, using the governorate stored with each new order and falling back to parsing the shipping address for legacy orders. |
 | FR-49 | The admin shall record and delete operating expenses (category, amount, date, notes); net profit shall equal platform commission minus expenses and platform-funded discounts. |
+
+### 3.10 Customer Wallet & Checkout Region
+| ID | Requirement |
+|---|---|
+| FR-50 | The system shall provide a required dropdown of the 27 Egyptian governorates during customer registration, checkout, and profile editing. |
+| FR-51 | Checkout shall prefill the governorate and shipping address from the customer's profile while allowing the customer to change them. |
+| FR-52 | The system shall store the selected governorate explicitly on the order and include it in the displayed shipping address. |
+| FR-53 | The system shall let customers top up their wallet at any time through Stripe Checkout with an amount between $1.00 and $1,000.00. |
+| FR-54 | A successful top-up shall credit the wallet exactly once per Stripe session, record a `WalletTopUp` ledger entry, and be idempotent on repeated confirmation. |
 
 ---
 

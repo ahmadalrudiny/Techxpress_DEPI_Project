@@ -8,10 +8,11 @@ public class ProfileViewModel
     public string Address { get; set; } = string.Empty;
     public string PhoneNumber { get; set; } = string.Empty;
     public string Email { get; set; } = string.Empty;
+    public string Governorate { get; set; } = string.Empty;
     public string City { get; set; } = string.Empty;
     public string PostalCode { get; set; } = string.Empty;
 
-    /// <summary>رصيد النقاط المتاح للعميل.</summary>
+    /// <summary>رصيد المحفظة المتاح للعميل.</summary>
     public decimal StoreCreditBalance { get; set; }
 }
 
@@ -33,6 +34,10 @@ public class EditProfileViewModel
     [Phone]
     [Display(Name = "Phone Number")]
     public string PhoneNumber { get; set; } = string.Empty;
+
+    [Display(Name = "Governorate")]
+    [StringLength(50)]
+    public string? Governorate { get; set; }
 
     [Display(Name = "City")]
     [StringLength(100)]

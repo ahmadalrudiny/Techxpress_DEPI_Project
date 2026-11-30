@@ -15,7 +15,8 @@ public record OrderDto(
     string? ShippingAddress,
     IEnumerable<OrderDetailDto> OrderDetails,
     string? CustomerName = null,
-    string? CustomerEmail = null);
+    string? CustomerEmail = null,
+    string? ShippingGovernorate = null);
 
 public record OrderDetailDto(
     int Id,

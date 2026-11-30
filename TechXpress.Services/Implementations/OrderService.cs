@@ -29,10 +29,21 @@ public class OrderService : IOrderService
 
     public async Task<(bool Success, string Message, int? OrderId)> PlaceOrderAsync(
         string userId, string cartJson, string shippingAddress, string? promoCode = null,
-        bool useStoreCredit = false)
+        bool useStoreCredit = false, string? shippingGovernorate = null)
     {
         if (string.IsNullOrWhiteSpace(shippingAddress))
             return (false, "عنوان الشحن مطلوب.", null);
+
+        if (!string.IsNullOrWhiteSpace(shippingGovernorate)
+            && !EgyptGovernorates.IsValid(shippingGovernorate))
+        {
+            return (false, "المحافظة المختارة غير صالحة.", null);
+        }
+
+        var normalizedGovernorate = string.IsNullOrWhiteSpace(shippingGovernorate)
+            ? null
+            : shippingGovernorate.Trim();
+        var fullShippingAddress = ComposeShippingAddress(normalizedGovernorate, shippingAddress);
 
         var cartItems = _cartService.GetSummary(cartJson).Items.ToList();
         if (!cartItems.Any())
@@ -104,7 +115,8 @@ public class OrderService : IOrderService
                 PromoCode = appliedPromoCode,
                 Status = payableAmount <= 0 ? OrderStatus.Paid : OrderStatus.Pending,
                 PaymentIntentId = payableAmount <= 0 ? "STORE_CREDIT" : null,
-                ShippingAddress = shippingAddress
+                ShippingGovernorate = normalizedGovernorate,
+                ShippingAddress = fullShippingAddress
             };
 
             await _unitOfWork.Orders.AddAsync(order);
@@ -128,7 +140,7 @@ public class OrderService : IOrderService
                     BalanceAfter = user.StoreCreditBalance,
                     Type = StoreCreditTransactionType.OrderPayment,
                     OrderId = order.Id,
-                    Description = Clamp("استخدام رصيد النقاط في الطلب", 300)
+                    Description = Clamp("استخدام رصيد المحفظة في الطلب", 300)
                 });
             }
 
@@ -172,7 +184,7 @@ public class OrderService : IOrderService
                 order.Id, userId, storeCreditUsed);
 
             var message = storeCreditUsed > 0
-                ? $"تم إنشاء طلبك بنجاح وتم استخدام ${storeCreditUsed:F2} من رصيد نقاطك."
+                ? $"تم إنشاء طلبك بنجاح وتم استخدام ${storeCreditUsed:F2} من رصيد محفظتك."
                 : "تم إنشاء طلبك بنجاح.";
 
             return (true, message, order.Id);
@@ -183,6 +195,37 @@ public class OrderService : IOrderService
             _logger.LogError(ex, "Failed to place order for user {UserId}", userId);
             throw;
         }
+    }
+
+    public async Task<(bool Success, string Message)> UpdatePendingShippingAsync(
+        int orderId, string userId, string shippingAddress, string? shippingGovernorate = null)
+    {
+        if (string.IsNullOrWhiteSpace(shippingAddress))
+            return (false, "عنوان الشحن مطلوب.");
+
+        if (!string.IsNullOrWhiteSpace(shippingGovernorate)
+            && !EgyptGovernorates.IsValid(shippingGovernorate))
+        {
+            return (false, "المحافظة المختارة غير صالحة.");
+        }
+
+        var order = await _unitOfWork.Orders.GetByIdForUserAsync(orderId, userId);
+        if (order == null)
+            return (false, "الطلب غير موجود.");
+
+        if (order.Status != OrderStatus.Pending)
+            return (false, "لا يمكن تعديل عنوان طلب غير معلّق.");
+
+        var normalizedGovernorate = string.IsNullOrWhiteSpace(shippingGovernorate)
+            ? null
+            : shippingGovernorate.Trim();
+        var fullShippingAddress = ComposeShippingAddress(normalizedGovernorate, shippingAddress);
+
+        order.ShippingGovernorate = normalizedGovernorate;
+        order.ShippingAddress = fullShippingAddress;
+        await _unitOfWork.SaveChangesAsync();
+
+        return (true, "تم تحديث عنوان الشحن.");
     }
 
     public async Task<IEnumerable<OrderDto>> GetUserOrdersAsync(string userId)
@@ -341,8 +384,8 @@ public class OrderService : IOrderService
                         OrderId = order.Id,
                         Description = Clamp(
                             wasPaid
-                                ? "استرداد قيمة الطلب كنقاط بعد الإلغاء"
-                                : "إرجاع رصيد النقاط المستخدم في الطلب",
+                                ? "استرداد قيمة الطلب إلى المحفظة بعد الإلغاء"
+                                : "إرجاع رصيد المحفظة المستخدم في الطلب",
                             300)
                     });
                 }
@@ -363,10 +406,10 @@ public class OrderService : IOrderService
             _logger.LogInformation("Order {OrderId} cancelled by user {UserId}", id, userId);
 
             if (wasPaid && refundAmount > 0)
-                return (true, $"تم إلغاء الطلب واستعادة الكميات، وأُضيف ${refundAmount:F2} إلى رصيد نقاطك.");
+                return (true, $"تم إلغاء الطلب واستعادة الكميات، وأُضيف ${refundAmount:F2} إلى محفظتك.");
 
             if (!wasPaid && refundAmount > 0)
-                return (true, "تم إلغاء الطلب واستعادة الكميات ورصيد النقاط المستخدم.");
+                return (true, "تم إلغاء الطلب واستعادة الكميات ورصيد المحفظة المستخدم.");
 
             return (true, "تم إلغاء الطلب واستعادة الكميات إلى المخزون.");
         }
@@ -427,7 +470,7 @@ public class OrderService : IOrderService
                     BalanceAfter = user.StoreCreditBalance,
                     Type = StoreCreditTransactionType.OrderRefund,
                     OrderId = order.Id,
-                    Description = Clamp("استرداد قيمة الطلب كنقاط بعد الإرجاع", 300)
+                    Description = Clamp("استرداد قيمة الطلب إلى المحفظة بعد الإرجاع", 300)
                 });
             }
 
@@ -439,7 +482,7 @@ public class OrderService : IOrderService
             await _walletService.ReverseOrderCommissionAsync(id);
 
             _logger.LogInformation("Order {OrderId} returned by user {UserId}", id, userId);
-            return (true, $"تم إرجاع الطلب وأُضيف ${refundAmount:F2} إلى رصيد نقاطك.");
+            return (true, $"تم إرجاع الطلب وأُضيف ${refundAmount:F2} إلى محفظتك.");
         }
         catch (Exception ex)
         {
@@ -475,12 +518,26 @@ public class OrderService : IOrderService
                 d.TrackingNumber
             )),
             order.User?.FullName,
-            order.User?.Email
+            order.User?.Email,
+            order.ShippingGovernorate
         );
     }
 
     private static IEnumerable<OrderDto> MapToDtos(IEnumerable<Order> orders)
         => orders.Select(MapToDto);
+
+    /// <summary>يضيف المحافظة إلى بداية العنوان مرة واحدة فقط، حتى لو كان العنوان يحتويها بالفعل.</summary>
+    private static string ComposeShippingAddress(string? governorate, string address)
+    {
+        var trimmedAddress = address.Trim();
+        if (string.IsNullOrWhiteSpace(governorate))
+            return trimmedAddress;
+
+        var trimmedGovernorate = governorate.Trim();
+        return trimmedAddress.StartsWith(trimmedGovernorate, StringComparison.Ordinal)
+            ? trimmedAddress
+            : $"{trimmedGovernorate}، {trimmedAddress}";
+    }
 
     private static string Clamp(string value, int maxLength)
         => value.Length <= maxLength ? value : value[..maxLength];

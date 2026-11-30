@@ -116,7 +116,7 @@ public class AdminAnalyticsService : IAdminAnalyticsService
             .ToList();
 
         var regionGroups = confirmedOrders
-            .GroupBy(o => EgyptRegionResolver.Resolve(o.ShippingAddress))
+            .GroupBy(ResolveOrderRegion)
             .Select(g => new RegionSalesDto(
                 g.Key,
                 g.Count(),
@@ -204,6 +204,21 @@ public class AdminAnalyticsService : IAdminAnalyticsService
         await _unitOfWork.SaveChangesAsync();
         _logger.LogInformation("Platform expense deleted: {ExpenseId}", id);
         return (true, "تم حذف المصروف.");
+    }
+
+    /// <summary>
+    /// يعتمد على المحافظة المختارة صراحةً عند إتمام الطلب، مع الرجوع لتحليل
+    /// عنوان الشحن الحر للطلبات القديمة التي لا تحتوي على المحافظة.
+    /// </summary>
+    private static string ResolveOrderRegion(Order order)
+    {
+        if (!string.IsNullOrWhiteSpace(order.ShippingGovernorate)
+            && EgyptGovernorates.IsValid(order.ShippingGovernorate))
+        {
+            return order.ShippingGovernorate.Trim();
+        }
+
+        return EgyptRegionResolver.Resolve(order.ShippingAddress);
     }
 
     private static string Clamp(string value, int maxLength)
