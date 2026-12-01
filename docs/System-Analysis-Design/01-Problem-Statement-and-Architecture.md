@@ -1,5 +1,7 @@
 # TechXpress: Problem Statement, Architecture & Deployment
 
+**Team:** Ahmed Alaa El-Din Ahmed, Alaa Essam, Yostina Osama, Wesam Ashraf, Awad Karim
+
 ## 1. Problem Statement
 Small and medium electronics sellers often rely on social media or manual processes to sell products. This leads to unmanaged stock, lost or duplicated orders, no payment tracking, and no central place to manage the catalog. Furthermore, platforms lack a secure verification process to authenticate vendors (verifying National ID, Commercial Register, and Tax Card) before allowing them to list electronics. 
 

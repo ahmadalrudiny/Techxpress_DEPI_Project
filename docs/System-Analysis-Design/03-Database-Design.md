@@ -1,5 +1,7 @@
 # TechXpress: Database Design & Data Modeling
 
+**Team:** Ahmed Alaa El-Din Ahmed, Alaa Essam, Yostina Osama, Wesam Ashraf, Awad Karim
+
 ## 1. ER Diagram
 
 ```mermaid
@@ -208,7 +210,7 @@ erDiagram
 |---|---|---|
 | Id | int | PK, identity |
 | Title | nvarchar(150) | NOT NULL |
-| Category | nvarchar(60) | NOT NULL (استضافة، تسويق، شحن، رواتب، أخرى) |
+| Category | nvarchar(60) | NOT NULL (hosting, marketing, shipping, salaries, other) |
 | Amount | decimal(18,2) | NOT NULL |
 | ExpenseDate | datetime2 | NOT NULL, indexed |
 | Notes | nvarchar(500) | NULL |

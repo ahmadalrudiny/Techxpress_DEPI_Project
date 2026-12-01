@@ -1,5 +1,7 @@
 # TechXpress Documentation
 
+**Team:** Ahmed Alaa El-Din Ahmed, Alaa Essam, Yostina Osama, Wesam Ashraf, Awad Karim
+
 | Folder | Content | Deadline (DEPI) |
 |---|---|---|
 | `01-Project-Planning` | Proposal, Plan (Gantt), Roles, Risks, KPIs | 16 Oct 2026 |

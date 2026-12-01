@@ -202,10 +202,9 @@ public class AccountController : Controller
         if (await _userManager.IsInRoleAsync(user, "Admin"))
             return RedirectToAction("Index", "Dashboard", new { area = "Admin" });
 
+        // البائع يدخل لوحة تحكم متجره مباشرة، ولا نستخدم returnUrl حتى لا يعود للمتجر
         if (await _userManager.IsInRoleAsync(user, "Vendor"))
-            return !string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl)
-                ? Redirect(returnUrl)
-                : RedirectToAction("Index", "VendorDashboard");
+            return RedirectToAction("Index", "VendorDashboard");
 
         if (!string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl))
             return Redirect(returnUrl);

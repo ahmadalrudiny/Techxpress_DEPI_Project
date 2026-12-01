@@ -80,7 +80,7 @@
             </nav>
 
             <div class="admin-sidebar-footer">
-                <a class="admin-nav-link" asp-area="" asp-controller="Home" asp-action="Index">
+                <a class="admin-nav-link" asp-area="" asp-controller="Home" asp-action="Store">
                     <i class="fas fa-store"></i><span>زيارة المتجر</span>
                 </a>
                 <form asp-area="" asp-controller="Account" asp-action="Logout" method="post">
@@ -104,7 +104,7 @@
                     <strong>@(string.IsNullOrWhiteSpace(adminPageTitle) ? "لوحة الإدارة" : adminPageTitle)</strong>
                 </div>
                 <div class="admin-topbar-actions">
-                    <a class="btn btn-outline-warning btn-sm fw-bold d-none d-sm-inline-flex" asp-area="" asp-controller="Home" asp-action="Index">
+                    <a class="btn btn-outline-warning btn-sm fw-bold d-none d-sm-inline-flex" asp-area="" asp-controller="Home" asp-action="Store">
                         <i class="fas fa-store me-1"></i> المتجر
                     </a>
                     <span class="navbar-user">

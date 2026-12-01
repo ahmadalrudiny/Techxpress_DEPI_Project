@@ -1,3 +1,7 @@
+# TechXpress: Requirements & Stakeholder Analysis
+
+**Team:** Ahmed Alaa El-Din Ahmed, Alaa Essam, Yostina Osama, Wesam Ashraf, Awad Karim
+
 ## 1. Stakeholder Analysis
 
 | Stakeholder | Description | Needs / Expectations | Influence |
@@ -169,7 +173,7 @@
 ### 3.10 Customer Wallet & Checkout Region
 | ID | Requirement |
 |---|---|
-| FR-50 | The system shall provide a required dropdown of the 27 Egyptian governorates during customer registration, checkout, and profile editing. |
+| FR-50 | The system shall provide a required dropdown of the 28 Egyptian governorates during customer registration, checkout, and profile editing. |
 | FR-51 | Checkout shall prefill the governorate and shipping address from the customer's profile while allowing the customer to change them. |
 | FR-52 | The system shall store the selected governorate explicitly on the order and include it in the displayed shipping address. |
 | FR-53 | The system shall let customers top up their wallet at any time through Stripe Checkout with an amount between $1.00 and $1,000.00. |

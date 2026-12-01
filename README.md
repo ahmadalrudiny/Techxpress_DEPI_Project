@@ -1,18 +1,26 @@
-# TechXpress - متجر إلكتروني للأجهزة الإلكترونية
+# TechXpress - Electronics E-Commerce Store
 
-مشروع تخرج - مبادرة رائدي الرقمية المصرية (المسار الكامل Full Stack .NET)
+Graduation project - Digital Egypt Pioneers Initiative (DEPI) - Full Stack .NET Track
 
-## نظرة عامة
-TechXpress هو موقع تجارة إلكترونية للأجهزة الإلكترونية يدعم ثلاثة أدوار:
-- **العميل (Customer)**: تصفح المنتجات، إضافة إلى سلة التسوق، قائمة المفضلة، تقييم المنتجات المشتراة، إتمام الطلبات، الدفع عبر Stripe، **شحن المحفظة في أي وقت** واستخدام رصيدها في المشتريات، **إعادة محاولة الدفع** من سجل الطلبات، عرض الملف الشخصي
-- **البائع (Vendor)**: إدارة منتجاته، طلب انضمام، متابعة طلبات متجره (طلبات متجري)، **شحن طلباته بنفسه** (تجهيز → شحن مع شركة الشحن ورقم التتبع → تأكيد التوصيل)، عرض أرباحه، طلب سحب الأرباح
-- **المدير (Admin)**: إدارة المنتجات والفئات والطلبات والبائعين وطلبات السحب ورسائل التواصل وإدارة المستخدمين (تفعيل/تعليق)
-- **لوحة تحكم البائع (Vendor Dashboard)**: صفحة واحدة تجمع رصيد المحفظة، إجمالي المبيعات (يحتسب الطلبات المدفوعة والمشحونة والمُسلّمة فقط — غير المدفوعة والملغاة لا تُحتسب)، عدد المنتجات، الطلبات التي تحتاج شحن، آخر الطلبات والمنتجات والحركات المالية، مع شريط تنقّل موحّد لكل صفحات البائع
-- **سجل طلبات السحب للبائع (Vendor)**: يرى البائع حالة طلبه (قيد المراجعة / معتمد / مرفوض) مع سبب الرفض وتاريخ المراجعة
-- **سلة تسوق محفوظة (Persistent Cart)**: تُحفظ السلة في قاعدة البيانات لكل مستخدم وتُستعاد تلقائياً بعد تسجيل الدخول من أي جهاز، مع مزامنة فورية لعدّاد السلة، ومسحها بعد إتمام الطلب أو عند تسجيل الخروج
-- **تصميم حديث متكامل (Modern UI)**: نظام تصميم موحّد بواجهة عربية RTL — متجر فاتح أنيق، لوحة إدارة داكنة بشريط جانبي، بطاقات وزوايا ناعمة وظلال خفيفة وحركات دقيقة، متجاوب بالكامل مع الجوال
+## Team
 
-## المستندات
+- Ahmed Alaa El-Din Ahmed
+- Alaa Essam
+- Yostina Osama
+- Wesam Ashraf
+- Awad Karim
+
+## Overview
+TechXpress is an e-commerce website for electronics that supports three roles:
+- **Customer**: browse products, add items to the cart, manage a wishlist, review purchased products, complete orders, pay via Stripe, **top up the wallet at any time** and use its balance for purchases, **retry a payment** from the order history, and view the profile
+- **Vendor**: manage their own products, submit a vendor application, follow their store orders (My Store Orders), **ship their own orders** (processing → shipped with the shipping company and tracking number → delivery confirmation), view earnings, and request a payout
+- **Admin**: manage products, categories, orders, vendors, payout requests and contact messages, and manage users (activate/suspend)
+- **Vendor Dashboard**: a single page that combines wallet balance, total sales (only paid, shipped and delivered orders are counted — unpaid and cancelled orders are excluded), product count, orders awaiting shipment, and the latest orders, products and financial transactions, using a dark design that matches the admin panel with a unified sidebar across all vendor pages
+- **Vendor Payout History**: the vendor sees the status of their request (Under Review / Approved / Rejected) together with the rejection reason and review date
+- **Persistent Cart**: the cart is stored in the database per user and restored automatically after sign-in from any device, with instant synchronization of the cart counter, and it is cleared once the order is completed or on sign-out
+- **Modern UI**: a unified design system with an Arabic RTL interface — an elegant light storefront, a dark admin panel with a sidebar, and a vendor panel with the same dark look, soft cards and corners, light shadows and subtle animations, fully responsive on mobile
+
+## Documentation
 - [Project Planning](docs/Project-Planning/Project-Planning-and-Management.md)
 - [Requirements & Stakeholder Analysis](docs/Requirements/Requirements-Gathering.md)
 - [System Analysis & Design](docs/System-Analysis-Design/README.md)
@@ -25,66 +33,66 @@ TechXpress هو موقع تجارة إلكترونية للأجهزة الإلك
 - [Presentation (PDF)](docs/TechXpress-Presentation.pdf)
 - [Demo Script](docs/Presentation/Demo-Script.md)
 
-## الميزات الرئيسية
-- **سجل طلبات السحب للمدير (Admin Payout History)**: تبويبات فلترة حسب الحالة مع عدّادات، بطاقات إحصائية، جدول DataTables كامل، ومسار تدقيق (Audit Trail) يحفظ من اعتمد/رفض الطلب ومتى ولماذا، مع إعادة المبلغ المحجوز تلقائياً عند الرفض
-- **تسجيل الدخول عبر Google**: تسجيل/دخول سريع، ويُنشأ الحساب كعميل، ويُربط تلقائياً إن كان البريد مسجّلاً بالفعل. الميزة **معطّلة بأمان** إن لم تُضبط مفاتيح Google
-- **واجهات حسب الدور**: عند تسجيل الدخول يُوجَّه المدير للوحة التحكم والبائع للوحة متجره، ويُخفى المتجر (المنتجات/السلة/المفضلة/البحث) عنهما لأنهما يعملان من لوحتيهما
-- **قائمة المفضلة (Wishlist)**: حفظ المنتجات، نقلها إلى السلة، إزالتها، مع مؤشر توفّر المخزون
-- **إعادة محاولة الدفع (Retry Payment)**: إذا فشل الدفع أو أُلغيت الجلسة، يبقى الطلب بحالة «بانتظار الدفع» مع زر **«ادفع الآن»** في سجل الطلبات وفي صفحة تفاصيل الطلب وصفحة إلغاء الدفع. عند إعادة المحاولة يستأنف النظام **نفس جلسة Stripe** إن كانت ما زالت مفتوحة (بدل إنشاء جلسة جديدة)، وإن كانت الجلسة قد اكتملت ودفعت بالفعل يؤكّد الطلب تلقائياً وينقله لصفحة النجاح — وبذلك لا يمكن الدفع مرتين لنفس الطلب. **سلة الشراء تظل كما هي** عند فشل أو إلغاء الدفع ولا تُفرّغ إلا بعد نجاحه، مع **صفحة مخصّصة لمعالجة أخطاء الدفع** عند تعذّر الوصول إلى Stripe (تتضمن إعادة المحاولة والعودة للسلة)
-- **إجمالي المبيعات المؤكدة**: لوحة الإدارة تعرض بطاقة «إجمالي المبيعات المؤكدة»، ولوحة البائع تعرض إجمالي مبيعاته، وكلاهما يحتسب الطلبات المدفوعة والمشحونة والمُسلّمة فقط، ولا يحتسب الطلبات غير المدفوعة أو الملغاة
-- **عمولة الموقع (Platform Commission)**: تُحتسب نسبة ثابتة (10% افتراضيًا) من قيمة كل طلب لصالح المنصة، وتُسجَّل لكل بند طلب، وتظهر كبطاقة مستقلة في لوحة الإدارة، وتُلغى تلقائيًا عند إلغاء أو إرجاع الطلب
-- **تحليلات لوحة الإدارة (Admin Analytics)**: صفحة مستقلة للتحليلات في القائمة الجانبية مع فلتر للسنة يعيد حساب إجمالي المبيعات والعمولة والمصروفات، وقائمة المنتجات الأكثر مبيعًا مع نسبة مساهمة كل منتج، و**المحافظات الأعلى والأقل شراءً** اعتمادًا على المحافظة المحفوظة مع الطلب (مع تحليل عنوان الشحن كبديل للطلبات القديمة)، ومعادلة صافي الربح وهامشه
-- **المحافظة في التسجيل والدفع**: قائمة منسدلة بـ27 محافظة مصرية عند إنشاء الحساب وعند إتمام الطلب (مع تعبئة تلقائية من الملف الشخصي)، وتُحفظ المحافظة صراحةً مع الطلب لتحليل مناطق الشراء بدقة
-- **المصروفات التشغيلية (Operating Expenses)**: صفحة مستقلة لإدارة المصروفات من القائمة الجانبية، تعرض الإجمالي والمتوسط والتصنيف الأكبر، مع سجل كامل قابل للحذف وتوزيع المصروفات حسب التصنيف وأثرها المباشر على صافي الربح
-- **المحفظة وشحن الرصيد (Wallet Top-Up)**: يمكن للعميل شحن محفظته في أي وقت عبر Stripe Checkout بمبلغ من **$1.00 إلى $1,000.00**، ويُضاف الرصيد فور تأكيد الدفع (مع منع الإضافة المزدوجة لنفس جلسة الدفع). عند إلغاء طلب مدفوع أو إرجاع طلب تم توصيله تُسترد قيمته كاملة (المدفوع نقدًا + الرصيد المستخدم) إلى المحفظة، ويمكن استخدام الرصيد في أي عملية شراء لاحقة من صفحة إتمام الطلب، مع سجل حركات كامل وصفحة «محفظتي» مستقلة
-- **تقييمات المنتجات (Product Reviews)**: تقييم بالنجوم (1-5) + تعليق، مقصورة على **المشترين الموثّقين فقط** (من أكمل شراء المنتج)، ومراجعة واحدة لكل منتج لكل عميل، مع عرض متوسط التقييم
-- **إدارة المستخدمين (Admin User Management)**: عرض كل المستخدمين بأدوارهم، تفعيل/تعليق الحسابات، ومنع تعليق آخر مدير نشط أو الحساب الذاتي، ومنع تسجيل الدخول للحسابات المعلّقة
-- **طلبات المتجر للبائع (Seller Order Fulfillment)**: عرض الطلبات التي تحتوي منتجات البائع مجمّعة بالطلب، مع بيانات الشحن وإجماليات كل بائع. **البائع مسؤول عن شحن منتجاته**: بدء التجهيز، تأكيد الشحن مع اسم شركة الشحن ورقم التتبع (اختياري)، ثم تأكيد التوصيل. تُحدَّث حالة الشحن لكل بند، وتتقدّم حالة الطلب العامة تلقائيًا إلى «تم الشحن» / «تم التوصيل» عند اكتمال كل البائعين، ويظهر رقم التتبع للعميل والأدمن
-- **الرقابة على المنتجات (Admin Product Oversight)**: تفعيل/إلغاء تفعيل أي منتج
-- **صفحة من نحن (About)**: تعريف بالمنصة والرؤية والرسالة ومزايا الشراء
-- **صفحة تواصل معنا (Contact)**: نموذج مراسلة بتحقق كامل من المدخلات يُحفظ في قاعدة البيانات، مع صندوق وارد للأدمن (تعليم كمقروءة/حذف) وعدّاد للرسائل غير المقروءة
-- **استعادة كلمة المرور**: تدفّق كامل «نسيت كلمة المرور» + صفحة إعادة التعيين برمز آمن (ASP.NET Identity)، مع رسائل خطأ مترجمة للعربية. **ملاحظة**: لا يوجد مزود بريد في حدود المشروع، لذلك في بيئة التطوير يُعرض رابط إعادة التعيين مباشرةً على الشاشة، وفي الإنتاج يُسجّل الرابط في السجل (Log) مع رسالة عامة للمستخدم
-- **صفحة 404 مخصّصة**: أي رابط غير موجود يعرض صفحة خطأ مصمّمة مع الحفاظ على كود الحالة 404
-- **صور منتجات فعلية**: الصور محلية داخل `wwwroot/images/products` ومربوطة بالبيانات الأولية (Seed) ليعمل العرض على أي جهاز بدون إنترنت
+## Key Features
+- **Admin Payout History**: status filter tabs with counters, summary cards, a full DataTables table, and an audit trail that records who approved or rejected a request, when, and why, with the reserved amount released automatically on rejection
+- **Google Sign-in**: fast sign-up/sign-in; the account is created as a customer and linked automatically if the email is already registered. The feature is **safely disabled** when Google keys are not configured
+- **Role-based interfaces**: on sign-in, the admin is routed to the dashboard and the vendor to their store panel, and the storefront (products/cart/wishlist/search) is hidden from both because they work from their own panels
+- **Wishlist**: save products, move them to the cart, and remove them, with a stock availability indicator
+- **Retry Payment**: if a payment fails or the session is cancelled, the order stays in the "Pending Payment" state with a **"Pay Now"** button in the order history, on the order details page, and on the payment cancellation page. On retry, the system resumes **the same Stripe session** if it is still open (instead of creating a new one); if the session has already been completed and paid, the order is confirmed automatically and the user is moved to the success page — so the same order can never be paid twice. **The cart remains unchanged** when a payment fails or is cancelled and is only cleared after a successful payment, with a **dedicated page for handling payment errors** when Stripe cannot be reached (including retry and return-to-cart options)
+- **Confirmed Total Sales**: the admin panel shows a "Confirmed Total Sales" card, and the vendor panel shows the vendor's total sales; both count only paid, shipped and delivered orders and exclude unpaid or cancelled orders
+- **Platform Commission**: a fixed percentage (10% by default) of each order's value is calculated for the platform, recorded per order line, shown as a separate card in the admin panel, and reversed automatically when an order is cancelled or returned
+- **Admin Analytics**: a standalone analytics page in the sidebar with a year filter that recalculates total sales, commission and expenses, a list of best-selling products with each product's contribution percentage, and **the governorates with the highest and lowest purchase volumes** based on the governorate stored with the order (with shipping-address parsing as a fallback for older orders), plus the net profit formula and margin
+- **Governorate in Registration and Checkout**: a drop-down with the 28 Egyptian governorates when creating an account and at checkout (with autofill from the profile); the governorate is stored explicitly with the order to analyze purchasing regions accurately
+- **Operating Expenses**: a standalone page for managing expenses from the sidebar, showing the total, the average and the largest category, with a complete deletable log, an expense breakdown by category, and its direct impact on net profit
+- **Wallet and Top-Up**: the customer can top up their wallet at any time through Stripe Checkout with an amount from **$1.00 to $1,000.00**, and the balance is added as soon as the payment is confirmed (with duplicate crediting for the same payment session prevented). When a paid order is cancelled or a delivered order is returned, its full value (cash paid plus wallet balance used) is refunded to the wallet, and the balance can be used in any subsequent purchase from the checkout page, with a complete transaction log and a standalone "My Wallet" page
+- **Product Reviews**: a star rating (1–5) plus a comment, restricted to **verified buyers only** (customers who completed a purchase of the product), one review per product per customer, with the average rating displayed
+- **Admin User Management**: view all users with their roles, activate/suspend accounts, prevent suspending the last active admin or the current account, and block sign-in for suspended accounts
+- **Seller Order Fulfillment**: view the orders that contain the vendor's products, grouped by order, with shipping data and per-vendor totals. **The vendor is responsible for shipping their own products**: start processing, confirm shipment with the shipping company name and tracking number (optional), then confirm delivery. Shipment status is updated per line item, and the overall order status advances automatically to "Shipped" / "Delivered" once all vendors are done, with the tracking number visible to the customer and the admin
+- **Admin Product Oversight**: activate/deactivate any product
+- **About Page**: an introduction to the platform, its vision, mission and shopping benefits
+- **Contact Page**: a contact form with full input validation stored in the database, with an admin inbox (mark as read/delete) and an unread message counter
+- **Password Reset**: a complete "Forgot password" flow plus a reset page with a secure token (ASP.NET Identity), with error messages localized into Arabic. **Note**: there is no email provider within the project scope, so in the development environment the reset link is displayed directly on screen, and in production the link is written to the log along with a generic message for the user
+- **Custom 404 Page**: any non-existent URL shows a designed error page while preserving the 404 status code
+- **Real Product Images**: the images are local under `wwwroot/images/products` and bound to the seed data so the display works on any device without internet access
 
-## التقنيات المستخدمة (مسموح بها فقط)
+## Tech Stack (Allowed Only)
 - ASP.NET Core MVC
 - Entity Framework Core 8
 - ASP.NET Identity
-- Stripe.net (Checkout Session، وضع الاختبار) - يُستخدم عبر HttpClient مباشرة بسبب مشاكل في أنواع SDK
+- Stripe.net (Checkout Session, test mode) - used directly via HttpClient because of issues with the SDK types
 - jQuery + DataTables + Toastr JS
-- Bootstrap + CSS مخصص
-- xUnit + Moq + SQLite في الذاكرة (لاختبارات البيانات والخدمات)
-- Microsoft Azure (للنشر)
+- Bootstrap + custom CSS
+- xUnit + Moq + in-memory SQLite (for data and service tests)
+- Microsoft Azure (for deployment)
 
-**غير مسموح باستخدامها**: SignalR، Redis، Chart.js، SweetAlert، Twilio/SendGrid، Blob Storage، AutoMapper، MediatR، أو أي مكتبات أخرى.
+**Not allowed**: SignalR, Redis, Chart.js, SweetAlert, Twilio/SendGrid, Blob Storage, AutoMapper, MediatR, or any other libraries.
 
-## بنية الحل (Solution)
-| المشروع | الغرض |
-|---------|--------|
-| TechXpress.Data | كيانات البيانات، سياق قاعدة البيانات، المستودعات، Unit of Work |
-| TechXpress.Services | طبقة الأعمال (Services)، نماذج DTO، واجهات الخدمات |
-| TechXpress.Web | تطبيق ASP.NET Core MVC (واجهات المستخدم، المتحكمات) |
-| TechXpress.Data.Tests | اختبارات تكامل للمستودعات باستخدام SQLite في الذاكرة |
-| TechXpress.Services.Tests | اختبارات وحدات للخدمات باستخدام Moq وxUnit |
+## Solution Structure
+| Project | Purpose |
+|---------|---------|
+| TechXpress.Data | Data entities, database context, repositories, Unit of Work |
+| TechXpress.Services | Business layer (Services), DTO models, service interfaces |
+| TechXpress.Web | ASP.NET Core MVC application (user interfaces, controllers) |
+| TechXpress.Data.Tests | Integration tests for repositories using in-memory SQLite |
+| TechXpress.Services.Tests | Unit tests for services using Moq and xUnit |
 
-## هيكل المعمارية
+## Architectural Structure
 Controller → Service → IUnitOfWork → Repository → DbContext
 
-- لا تُستخدم DbContext أو IUnitOfWork مباشرة في المتحكمات
-- لا تُستخدم أنواع ASP.NET في طبقة الخدمات
-- الوصول غير المتزامن للبيانات مع `AsNoTracking()` لعمليات القراءة
-- العمليات الكتابية متعددة الخطوات تستخدم Transactions مع try/catch، `ILogger<T>`، و `throw;`
-- إجراءات POST بها `[ValidateAntiForgeryToken]`
-- الإجراءات المحمية بها `[Authorize]` مع الأدوار الصحيحة
-- معرف المستخدم يُؤخذ من `User.FindFirstValue(ClaimTypes.NameIdentifier)` وليس من النموذج أو الرابط
-- لا تُرسل كيانات إلى العروض ( Views تستخدم DTOs)
-- تعليقات XML على واجهات الخدمات العامة
+- DbContext and IUnitOfWork are not used directly in controllers
+- ASP.NET types are not used in the service layer
+- Asynchronous data access with `AsNoTracking()` for read operations
+- Multi-step write operations use transactions with try/catch, `ILogger<T>`, and `throw;`
+- POST actions carry `[ValidateAntiForgeryToken]`
+- Protected actions carry `[Authorize]` with the correct roles
+- The user ID is taken from `User.FindFirstValue(ClaimTypes.NameIdentifier)`, not from the model or the URL
+- Entities are not passed to views (views use DTOs)
+- XML comments on public service interfaces
 
-## الإعدادات والتكوين (Configuration)
+## Configuration
 
 ### appsettings.json
-يحتوي على الأماكن المخصصة لهذه الإعدادات (قيم غير حساسة فقط — لا تُوضع أي أسرار هنا):
+Contains the placeholders for these settings (non-sensitive values only — no secrets belong here):
 
 ```json
 {
@@ -115,159 +123,161 @@ Controller → Service → IUnitOfWork → Repository → DbContext
 }
 ```
 
-> ملاحظة أمنية: `AppSettings:AdminPassword` **غير موجود** في `appsettings.json` عن قصد. لا يُنشئ التطبيق حساب المدير إلا إذا كانت كلمة المرور مضبوطة في User Secrets (محلياً) أو Azure App Settings (عند النشر). إذا لم تُضبط، يعمل الموقع طبيعياً بدون إنشاء حساب مدير.
+> Security note: `AppSettings:AdminPassword` is **intentionally absent** from `appsettings.json`. The application creates the admin account only if the password is set in User Secrets (locally) or Azure App Settings (when deployed). If it is not set, the site runs normally without creating an admin account.
 
-### User Secrets (للمفاتيح السرية - لا تُرتكب في مستودع الكود)
-يجب ضبط الأسرار في User Secrets لمشروع الـ Web:
+### User Secrets (for secret keys - never committed to the source repository)
+Secrets must be configured in User Secrets for the Web project:
 
 ```bash
 cd TechXpress.Web
 
-# سلسلة الاتصال (محلياً: SQL Server Express أو LocalDB)
+# Connection string (locally: SQL Server Express or LocalDB)
 dotnet user-secrets set "ConnectionStrings:DefaultConnection" "Server=YOUR_SERVER;Database=TechXpressDb;Trusted_Connection=True;MultipleActiveResultSets=true;TrustServerCertificate=True"
 
-# مفاتيح Stripe (وضع الاختبار)
+# Stripe keys (test mode)
 dotnet user-secrets set "Stripe:SecretKey" "sk_test_YOUR_SECRET_KEY"
 dotnet user-secrets set "Stripe:PublishableKey" "pk_test_YOUR_PUBLISHABLE_KEY"
 
-# كلمة مرور حساب المدير (تُنشأ مرة واحدة عند أول تشغيل)
+# Admin account password (created once on the first run)
 dotnet user-secrets set "AppSettings:AdminPassword" "Admin@123"
 
-# (اختياري) تسجيل الدخول عبر Google
+# (Optional) Google sign-in
 dotnet user-secrets set "Authentication:Google:ClientId" "YOUR_CLIENT_ID.apps.googleusercontent.com"
 dotnet user-secrets set "Authentication:Google:ClientSecret" "YOUR_CLIENT_SECRET"
 ```
 
-UserSecretsId للمشروع web: `c1c2ed3b-cab2-4c00-9e7c-482267e62afc`
+UserSecretsId for the Web project: `c1c2ed3b-cab2-4c00-9e7c-482267e62afc`
 
-### تسجيل الدخول عبر Google (Google Sign-in)
-1. من [Google Cloud Console](https://console.cloud.google.com/apis/credentials) أنشئ **OAuth 2.0 Client ID** من نوع *Web application*.
-2. أضف روابط إعادة التوجيه المصرّح بها (Authorized redirect URIs):
-   - محلياً (HTTPS — المسار الافتراضي): `https://localhost:7167/signin-google`
-   - محلياً (اختياري لو شغّلت بروفايل http فقط): `http://localhost:5163/signin-google`
-   - عند النشر: `https://your-app.azurewebsites.net/signin-google`
-3. ضبط `Authentication:Google:ClientId` و `Authentication:Google:ClientSecret` في User Secrets.
-4. زر «المتابعة باستخدام Google» يظهر دائماً في صفحتي الدخول والتسجيل؛ وإذا لم تُضبط المفاتيح يظهر معطّلاً مع تنبيه واضح، ولا يتأثر باقي الموقع.
+### Google Sign-in
+1. In the [Google Cloud Console](https://console.cloud.google.com/apis/credentials), create an **OAuth 2.0 Client ID** of type *Web application*.
+2. Add the authorized redirect URIs:
+   - Locally (HTTPS — default profile): `https://localhost:7167/signin-google`
+   - Locally (optional if you run the http-only profile): `http://localhost:5163/signin-google`
+   - When deployed: `https://your-app.azurewebsites.net/signin-google`
+3. Set `Authentication:Google:ClientId` and `Authentication:Google:ClientSecret` in User Secrets.
+4. The "Continue with Google" button always appears on the sign-in and sign-up pages; if the keys are not configured, it appears disabled with a clear notice, and the rest of the site is unaffected.
 
-سلوك الحساب: يُنشأ المستخدم الجديد بدور **عميل (Customer)**، وإذا كان البريد مسجّلاً بالفعل فيُربط حساب Google بالحساب القائم ثم يُسجَّل الدخول. ويمكن للعميل لاحقاً التقدّم للانضمام كمورد من صفحة «كن بائعاً».
+Account behavior: a new user is created with the **Customer** role, and if the email is already registered, the Google account is linked to the existing account and signed in. The customer can later apply to join as a vendor from the "Become a Vendor" page.
 
-> **الحسابات المعلّقة:** أي حساب يعلّقه الأدمن (`IsActive = false`) لا يستطيع الدخول لا بالبريد/كلمة المرور ولا عبر Google، ويُنهى أي جلسة نشطة له تلقائياً خلال دقيقتين (بفضل تحديث `SecurityStamp` والتحقق الدوري منه).
+> **Suspended accounts:** any account suspended by the admin (`IsActive = false`) cannot sign in either with email/password or via Google, and any active session is terminated automatically within two minutes (thanks to `SecurityStamp` updates and periodic validation).
 
-### الإعدادات المطلوبة في Azure App Service
-عند النشر على Microsoft Azure App Service، أضف إعدادات التطبيق التالية في Azure Portal (Configuration → Application settings):
+### Required Settings in Azure App Service
+When deploying to Microsoft Azure App Service, add the following application settings in the Azure Portal (Configuration → Application settings):
 
-| المفتاح | القيمة | ملاحظات |
+| Key | Value | Notes |
 |--------|-------|---------|
-| `ConnectionStrings__DefaultConnection` | سلسلة الاتصال بقاعدة بيانات Azure SQL | سلسلة اتصال كاملة |
-| `Stripe__SecretKey` | مفتاح السري من Stripe Dashboard | وضع الاختبار أو الإنتاج |
-| `Stripe__PublishableKey` | مفتاح النشر من Stripe Dashboard | وضع الاختبار أو الإنتاج |
-| `AppSettings__AdminPassword` | كلمة مرور قوية | **مطلوبة** لإنشاء حساب المدير على قاعدة بيانات جديدة |
-| `Authentication__Google__ClientId` | من Google Cloud Console | اختياري (لتشغيل زر Google) |
-| `Authentication__Google__ClientSecret` | من Google Cloud Console | اختياري (لتشغيل زر Google) |
-| `Platform__CommissionRate` | `0.10` | نسبة عمولة المنصة (مثلاً 10%) |
-| `AppSettings__BaseUrl` | `https://your-app.azurewebsites.net` | رابط الموقع المباشر |
-| `ASPNETCORE_ENVIRONMENT` | `Production` | لتشغيل صفحة الخطأ العامة + HSTS + Forwarded Headers |
+| `ConnectionStrings__DefaultConnection` | Azure SQL database connection string | Full connection string |
+| `Stripe__SecretKey` | Secret key from the Stripe Dashboard | Test or production mode |
+| `Stripe__PublishableKey` | Publishable key from the Stripe Dashboard | Test or production mode |
+| `AppSettings__AdminPassword` | Strong password | **Required** to create the admin account on a new database |
+| `Authentication__Google__ClientId` | From the Google Cloud Console | Optional (to enable the Google button) |
+| `Authentication__Google__ClientSecret` | From the Google Cloud Console | Optional (to enable the Google button) |
+| `Platform__CommissionRate` | `0.10` | Platform commission rate (e.g. 10%) |
+| `AppSettings__BaseUrl` | `https://your-app.azurewebsites.net` | Live site URL |
+| `ASPNETCORE_ENVIRONMENT` | `Production` | To enable the generic error page + HSTS + Forwarded Headers |
 
-### ملاحظة حول الحفظ في App_Data (Persistence)
-مستندات البائعين تُخزّن خارج `wwwroot` في المسار `App_Data/vendor-docs` لأسباب أمنية (ليست قابلة للوصول عبر الرابط المباشر).
+### Note on Persistence in App_Data
+Vendor documents are stored outside `wwwroot` under `App_Data/vendor-docs` for security reasons (they are not reachable through a direct URL).
 
-عند النشر على Azure App Service، يجب ملاحظة أن نظام الملفات في App Service **لا يستمر** بين إعادة التشغيل ما لم يتم تمكين "Persistent File Share" أو استخدام Azure Blob Storage. بما أن استخدام Blob Storage غير مسموح في هذا المشروع، يُنصح بما يلي:
-1. تمكين Azure App Service **Persistent File Share** للمسار `App_Data`
-2. أو النسخ الاحتياطي الدوري لمحتويات `App_Data/vendor-docs`
+When deploying to Azure App Service, note that the App Service file system is **not persistent** across restarts unless "Persistent File Share" is enabled or Azure Blob Storage is used. Since Blob Storage is not allowed in this project, the following is recommended:
+1. Enable Azure App Service **Persistent File Share** for the `App_Data` path
+2. Or back up the contents of `App_Data/vendor-docs` periodically
 
-## الحسابات الافتراضية (لبيئة التطوير)
+## Default Accounts (for the Development Environment)
 
-| الدور | البريد الإلكتروني | كلمة المرور |
+| Role | Email | Password |
 |-------|----------------|-------------|
-| مدير (Admin) | admin@techxpress.com | من الإعدادات `AppSettings:AdminPassword` (User Secrets / Azure) |
-| بائع (Vendor) | vendor@techxpress.com | Vendor@123 (معتمد تلقائياً عبر DbInitializer) |
+| Admin | admin@techxpress.com | From the `AppSettings:AdminPassword` setting (User Secrets / Azure) |
+| Vendor | vendor@techxpress.com | Vendor@123 (auto-approved via DbInitializer) |
 
-> عند أول تشغيل يُنشئ التطبيق الأدوار تلقائياً، وحساب المدير فقط إذا كانت `AppSettings:AdminPassword` مضبوطة. أما البائع التجريبي فيُنشأ من `DbInitializer` مع منتجاته.
+> On the first run the application creates the roles automatically, and creates the admin account only if `AppSettings:AdminPassword` is set. The demo vendor is created by `DbInitializer` along with its products.
 
-## تشغيل المشروع محلياً
+## Running the Project Locally
 
-### المتطلبات المسبقة
+### Prerequisites
 - .NET 8 SDK
-- SQL Server (Express / LocalDB محلياً) أو Azure SQL (للنشر)
+- SQL Server (Express / LocalDB locally) or Azure SQL (for deployment)
 
-### خطوات التشغيل
+### Run Steps
 ```bash
-# استعادة الحزم
+# Restore packages
 dotnet restore TechXpress.slnx
 
-# ضبط الأسرار في User Secrets
+# Configure secrets in User Secrets
 cd TechXpress.Web
 dotnet user-secrets set "ConnectionStrings:DefaultConnection" "Server=YOUR_SERVER;Database=TechXpressDb;Trusted_Connection=True;MultipleActiveResultSets=true;TrustServerCertificate=True"
 dotnet user-secrets set "AppSettings:AdminPassword" "Admin@123"
 dotnet user-secrets set "Stripe:SecretKey" "sk_test_..."
 dotnet user-secrets set "Stripe:PublishableKey" "pk_test_..."
 
-# بناء الحل وتشغيل الاختبارات
+# Build the solution and run the tests
 dotnet build ../TechXpress.slnx
 dotnet test  ../TechXpress.slnx
 
-# تشغيل التطبيق (يُنشئ قاعدة البيانات ويطبّق الـ Migrations تلقائياً عند البدء)
+# Run the application (creates the database and applies migrations automatically on startup)
 dotnet run
 ```
 
-الرابط الافتراضي للتطوير: `http://localhost:5163` (و HTTPS: `https://localhost:7167`).
+Default development URL: `http://localhost:5163` (and HTTPS: `https://localhost:7167`).
 
-## تشغيل الاختبارات
+## Running the Tests
 ```bash
 dotnet test TechXpress.slnx
 ```
 
-تغطي الاختبارات:
-- **CartService**: إضافة منتج، تحديث الكمية، إزالة، عروض الخصم، سلة فارغة
-- **CartPersistenceService**: حفظ السلة في قاعدة البيانات، الاستعادة، المسح، تجاهل المستخدم المجهول، ورفض السلة الأكبر من الحد
-- **ProductService**: جلب المنتجات مع التصفية والترقيم، إنشاء، تحديث، إلغاء تفعيل
-- **OrderService**: إنشاء طلب، تغيير الحالة (انتقالات مسموحة)، إلغاء الطلب واستعادة المخزون
-- **WalletService**: معالجة العمولة، عكس العمولة، طلب سحب، اعتماد/رفض طلب السحب، تسجيل بيانات التدقيق (من اعتمد/رفض ومتى)، إعادة المبلغ المحجوز عند الرفض، وعدّادات طلبات السحب
-- **VendorService**: طلب انضمام، قبول، رفض، فتح المستندات، وإحصائيات لوحة تحكم البائع (المنتجات والطلبات والمبيعات مع استثناء الطلبات غير المدفوعة والملغاة من الإجمالي)
-- **WishlistService**: إضافة، منع التكرار، التوفّر، الإزالة، التحقق من الملكية
-- **ContactService**: حفظ رسالة تواصل، التحقق من الحقول المطلوبة، تقليم القيم الطويلة لحدود الأعمدة، الترتيب من الأحدث، عدّاد غير المقروءة، التعليم كمقروءة، الحذف
-- **ReviewService**: الشراء الموثّق، منع التكرار، صحة التقييم، حساب المتوسط
-- **UserManagementService**: عرض المستخدمين بالأدوار، التفعيل، منع تعليق الحساب الذاتي وآخر مدير نشط
-- **VendorDocumentStorage**: حفظ المستند، فتح، حذف، التحقق من الامتداد والحجم
-- **VendorRepository**: جلب البائع حسب المستخدم، حسب الحالة، جميع البائعين
-- **WalletRepository**: جلب المعاملات حسب البائع، طلبات السحب المعلقة، التحقق من الإيداع
+The test suite contains **177 tests** in total: **17** in `TechXpress.Data.Tests` and **160** in `TechXpress.Services.Tests`.
 
-## الهوية البصرية والتصميم (Design System)
+The tests cover:
+- **CartService**: add a product, update quantity, remove, discount offers, empty cart
+- **CartPersistenceService**: save the cart to the database, restore, clear, ignore anonymous users, and reject a cart larger than the limit
+- **ProductService**: fetch products with filtering and paging, create, update, deactivate
+- **OrderService**: create an order, change status (allowed transitions), cancel the order and restore stock
+- **WalletService**: commission processing, commission reversal, payout request, approving/rejecting a payout request, recording audit data (who approved/rejected and when), releasing the reserved amount on rejection, and payout request counters
+- **VendorService**: vendor application, accept, reject, open documents, and vendor dashboard statistics (products, orders and sales while excluding unpaid and cancelled orders from the total)
+- **WishlistService**: add, duplicate prevention, availability, remove, ownership check
+- **ContactService**: save a contact message, validate required fields, trim long values to column limits, order newest first, unread counter, mark as read, delete
+- **ReviewService**: verified purchase, duplicate prevention, rating validity, average calculation
+- **UserManagementService**: list users with roles, activation, prevent suspending the current account and the last active admin
+- **VendorDocumentStorage**: save a document, open, delete, validate extension and size
+- **VendorRepository**: get a vendor by user, by status, and all vendors
+- **WalletRepository**: get transactions by vendor, pending payout requests, deposit verification
 
-- **نظام تصميم موحّد** في `wwwroot/css/site.css`: متغيّرات CSS (ألوان، مسافات، زوايا، ظلال)، أزرار Pill، نماذج، بطاقات منتجات وفئات، شرائح (Chips)، تنبيهات، جداول، ترقيم صفحات، وحركات دخول خفيفة.
-- **واجهة المتجر**: خلفية فاتحة `#f4f6fb` مع أسطح بيضاء وحبر كحلي `#0b1220` ولمسة ذهبية `#f5b301`، بانر رئيسي داكن بتدرّجات ضوئية وصور منتجات، وشريط إحصائيات متداخل، وبطاقات فئات، وقسم مزايا، وبانر دعوة للبائعين.
-- **لوحة الإدارة**: ثيم داكن (`body.theme-dark`) بشريط جانبي ثابت (Sidebar) وحالة تنقّل نشطة، وشريط علوي زجاجي، وقائمة منسدلة على الجوال.
-- **لوحة البائع**: واجهة فاتحة متناسقة مع المتجر، شريط تنقّل فرعي (Tabs) وشارات حالة.
-- **واجهات الحساب**: تصميم مقسّم (لوحة هوية داكنة + بطاقة نموذج بيضاء) لصفحات الدخول والتسجيل واستعادة كلمة المرور.
-- **RTL كامل** بخطوط النظام (Segoe UI / Cairo / Noto Kufi Arabic) وبدون أي خطوط أو مكتبات خارجية.
-- **وصولية**: تباين WCAG AA، حالات تركيز واضحة، `aria-label` لكل زر أيقوني، واحترام `prefers-reduced-motion`.
+## Design System
 
-## الجودة وإمكانية الوصول (Quality & Accessibility)
+- **Unified design system** in `wwwroot/css/site.css`: CSS variables (colors, spacing, radii, shadows), pill buttons, forms, product and category cards, chips, alerts, tables, pagination, and subtle entrance animations.
+- **Storefront**: light background `#f4f6fb` with white surfaces, navy ink `#0b1220` and a gold accent `#f5b301`, a dark hero banner with light gradients and product images, an overlapping stats bar, category cards, a features section, and a vendor call-to-action banner.
+- **Admin panel**: dark theme (`body.theme-dark`) with a fixed sidebar and active navigation state, a glass top bar, and a mobile dropdown menu.
+- **Vendor panel**: uses the same dark admin-style shell and unified sidebar as the admin panel, with consistent navigation and status badges across all vendor pages.
+- **Account pages**: a split design (dark identity panel + white form card) for the sign-in, sign-up and password reset pages.
+- **Full RTL** with system fonts (Segoe UI / Cairo / Noto Kufi Arabic) and no external fonts or libraries.
+- **Accessibility**: WCAG AA contrast, clear focus states, an `aria-label` on every icon button, and respect for `prefers-reduced-motion`.
 
-- تم فحص الصفحات الرئيسية بأداة **Lighthouse** (إمكانية الوصول، أفضل الممارسات، SEO) وحصلت على **100/100/100** لكل من: الصفحة الرئيسية، المنتجات، تفاصيل المنتج، السلة، الدفع، الملف الشخصي، المفضلة، من نحن، تواصل معنا، سياسة الخصوصية، تسجيل الدخول، إنشاء الحساب، لوحة تحكم الإدارة، ولوحة تحكم البائع.
-- تسلسل عناوين HTML هرمي صحيح (`h1 → h2 → h3`) في جميع الصفحات، مع استخدام كلاسات Bootstrap (`h5`/`h6`) للحفاظ على الحجم البصري دون كسر البنية الدلالية.
-- تباين ألوان مطابق لمعيار **WCAG AA** للنصوص والأزرار فوق الأسطح الفاتحة (البطاقات البيضاء والأقسام الفاتحة).
-- وصف `meta description` لكل صفحة (وأوصاف مخصّصة للمنتجات)، وملف `wwwroot/robots.txt` يمنع فهرسة المناطق الخاصة (الإدارة، الحساب، السلة، الطلبات، البائع).
-- صفحات الخطأ: صفحة **404** مخصّصة بالعربية، وصفحة خطأ عامة في بيئة الإنتاج دون كشف تفاصيل تقنية.
+## Quality & Accessibility
 
-## قائمة مراجعة النشر على Azure (Azure Deployment Checklist)
+- The main pages were audited with **Lighthouse** (accessibility, best practices, SEO) and scored **100/100/100** for: home, products, product details, cart, checkout, profile, wishlist, about, contact, privacy policy, sign-in, sign-up, admin dashboard, and vendor dashboard.
+- Correct hierarchical HTML heading order (`h1 → h2 → h3`) across all pages, using Bootstrap classes (`h5`/`h6`) to preserve the visual size without breaking the semantic structure.
+- Color contrast compliant with **WCAG AA** for text and buttons on light surfaces (white cards and light sections).
+- A `meta description` for every page (with custom descriptions for products), and a `wwwroot/robots.txt` file that blocks indexing of private areas (admin, account, cart, orders, vendor).
+- Error pages: a custom **404** page in Arabic, and a generic error page in the production environment that does not expose technical details.
 
-- [ ] إنشاء App Service على Azure
-- [ ] إنشاء قاعدة بيانات Azure SQL وسلسلة الاتصال
-- [ ] إضافة إعدادات التطبيق في Azure Portal (الجدول أعلاه) — بما فيها `AppSettings__AdminPassword`
-- [ ] ضبط `ASPNETCORE_ENVIRONMENT=Production` (لتشغيل HSTS + صفحة الخطأ العامة + Forwarded Headers)
-- [ ] (اختياري) ضبط مفاتيح Google وإضافة `https://your-app.azurewebsites.net/signin-google` في Authorized redirect URIs
-- [ ] تمكين Persistent File Share لـ `App_Data` إذا لزم الأمر
-- [ ] نشر الكود عبر GitHub Actions أو Azure CLI أو Visual Studio
-- [ ] تطبيق الـ Migrations تلقائياً عند بدء التشغيل (`DbInitializer` يستدعي `Database.MigrateAsync()` وينشئ الأدوار وحساب المدير)
-- [ ] التحقق من عمل Stripe Checkout في وضع الاختبار (بطاقة `4242 4242 4242 4242`، أي تاريخ مستقبلي، أي CVC)
-- [ ] اختبار «إعادة محاولة الدفع»: إنشاء طلب، إلغاء الدفع من صفحة Stripe، ثم الضغط على «ادفع الآن» من سجل الطلبات
-- [ ] تفعيل **HTTPS فقط** على App Service (TLS/SSL settings → HTTPS Only) — الموقع يعمل خلفه بـ HSTS وصفحة خطأ عامة وForwarded Headers
-- [ ] ضبط `AppSettings__BaseUrl` على رابط الموقع الفعلي `https://...` (يُستخدم كاحتياطي لروابط عودة Stripe)
-- [ ] **محدودية معروفة**: لا يوجد Stripe Webhook في هذا المشروع (لا يمكن اختباره محلياً بدون رابط عام). تأكيد الدفع يتم عبر صفحة النجاح ثم يُتحقق منه بسحب الجلسة من Stripe. لذلك إن أغلق العميل المتصفح **قبل** العودة لصفحة النجاح يبقى الطلب «بانتظار الدفع» رغم خصم المبلغ، وبمجرد ضغطه على «ادفع الآن» يتعرّف النظام على أن الجلسة مكتملة ومدفوعة ويؤكّد الطلب دون خصم جديد. للإنتاج الفعلي يُنصح بإضافة Webhook `checkout.session.completed`
-- [ ] التأكد من عمل روابط المستندات (App_Data/vendor-docs)
+## Azure Deployment Checklist
 
-## الترخيص
-هذا المشروع جزء من مبادرة رائدي الرقمية المصرية (DEPI) - المسار الكامل Full Stack .NET.
+- [ ] Create an App Service on Azure
+- [ ] Create an Azure SQL database and connection string
+- [ ] Add the application settings in the Azure Portal (table above) — including `AppSettings__AdminPassword`
+- [ ] Set `ASPNETCORE_ENVIRONMENT=Production` (to enable HSTS + the generic error page + Forwarded Headers)
+- [ ] (Optional) Configure the Google keys and add `https://your-app.azurewebsites.net/signin-google` to the Authorized redirect URIs
+- [ ] Enable Persistent File Share for `App_Data` if needed
+- [ ] Deploy the code via GitHub Actions, Azure CLI, or Visual Studio
+- [ ] Apply migrations automatically on startup (`DbInitializer` calls `Database.MigrateAsync()` and creates the roles and the admin account)
+- [ ] Verify that Stripe Checkout works in test mode (card `4242 4242 4242 4242`, any future date, any CVC)
+- [ ] Test "Retry Payment": create an order, cancel the payment on the Stripe page, then click "Pay Now" from the order history
+- [ ] Enable **HTTPS only** on the App Service (TLS/SSL settings → HTTPS Only) — the site then runs behind it with HSTS, a generic error page and Forwarded Headers
+- [ ] Set `AppSettings__BaseUrl` to the actual site URL `https://...` (used as a fallback for Stripe return URLs)
+- [ ] **Known limitation**: there is no Stripe Webhook in this project (it cannot be tested locally without a public URL). Payment confirmation happens through the success page and is then verified by retrieving the session from Stripe. Therefore, if the customer closes the browser **before** returning to the success page, the order remains "Pending Payment" even though the amount was charged; as soon as the customer clicks "Pay Now", the system recognizes that the session is complete and paid and confirms the order without a new charge. For real production, adding a `checkout.session.completed` webhook is recommended.
+- [ ] Make sure the document links work (App_Data/vendor-docs)
 
-> **ملاحظة عن صور المنتجات التجريبية**: الصور الموجودة في `wwwroot/images/products` مأخوذة من **Wikimedia Commons** وتُستخدم هنا لأغراض العرض التعليمي/التجريبي فقط. عند نشر المشروع تجارياً يجب استبدالها بصور المنتجات الفعلية الخاصة بالمتجر.
+## License
+This project is part of the Digital Egypt Pioneers Initiative (DEPI) - Full Stack .NET Track.
+
+> **Note on demo product images**: the images in `wwwroot/images/products` are taken from **Wikimedia Commons** and are used here for educational/demo purposes only. When the project is deployed commercially, they should be replaced with the store's actual product images.

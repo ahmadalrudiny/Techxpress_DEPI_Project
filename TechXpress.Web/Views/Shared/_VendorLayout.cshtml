@@ -1,0 +1,157 @@
+@{
+    var vendorPageTitle = ViewData["Title"] as string;
+    var vendorDocumentTitle = string.IsNullOrWhiteSpace(vendorPageTitle)
+        ? "TechXpress Vendor"
+        : vendorPageTitle.Contains("TechXpress", StringComparison.OrdinalIgnoreCase)
+            ? vendorPageTitle
+            : vendorPageTitle + " - TechXpress Vendor";
+
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
+    string Active(string controller) =>
+        string.Equals(currentController, controller, StringComparison.OrdinalIgnoreCase) ? "active" : "";
+}
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@vendorDocumentTitle</title>
+    <meta name="description" content="لوحة تحكم البائع في متجر TechXpress — إدارة المنتجات والطلبات والمحفظة." />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/lib/fontawesome/css/all.min.css" />
+    <link rel="stylesheet" href="~/lib/toastr/toastr.min.css" />
+    <link rel="stylesheet" href="~/lib/datatables/css/jquery.dataTables.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/vendor-admin.css" asp-append-version="true" />
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body class="theme-dark admin-shell vendor-admin-shell">
+    <div class="admin-layout">
+        <!-- الشريط الجانبي للبائع -->
+        <aside class="admin-sidebar" id="vendorSidebar">
+            <a class="admin-brand" asp-area="" asp-controller="VendorDashboard" asp-action="Index">
+                <span class="brand-badge"><i class="fas fa-store"></i></span>
+                <span class="brand-text">
+                    <strong>TechXpress</strong>
+                    <small>لوحة البائع</small>
+                </span>
+            </a>
+
+            <nav class="admin-nav" aria-label="قائمة البائع">
+                <span class="admin-nav-label">نظرة عامة</span>
+                <a class="admin-nav-link @Active("VendorDashboard")" asp-area="" asp-controller="VendorDashboard" asp-action="Index">
+                    <i class="fas fa-gauge-high"></i><span>لوحة التحكم</span>
+                </a>
+
+                <span class="admin-nav-label">إدارة المتجر</span>
+                <a class="admin-nav-link @Active("VendorProduct")" asp-area="" asp-controller="VendorProduct" asp-action="Index">
+                    <i class="fas fa-box-open"></i><span>منتجاتي</span>
+                </a>
+                <a class="admin-nav-link" asp-area="" asp-controller="VendorProduct" asp-action="Create">
+                    <i class="fas fa-plus"></i><span>إضافة منتج</span>
+                </a>
+                <a class="admin-nav-link @Active("VendorOrder")" asp-area="" asp-controller="VendorOrder" asp-action="Index">
+                    <i class="fas fa-truck-fast"></i><span>طلبات متجري</span>
+                </a>
+                <a class="admin-nav-link @Active("VendorWallet")" asp-area="" asp-controller="VendorWallet" asp-action="Index">
+                    <i class="fas fa-wallet"></i><span>المحفظة والأرباح</span>
+                </a>
+            </nav>
+
+            <div class="admin-sidebar-footer">
+                <a class="admin-nav-link" asp-area="" asp-controller="Home" asp-action="Store">
+                    <i class="fas fa-store"></i><span>زيارة المتجر</span>
+                </a>
+                <form asp-area="" asp-controller="Account" asp-action="Logout" method="post">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="admin-nav-link admin-logout">
+                        <i class="fas fa-right-from-bracket"></i><span>تسجيل الخروج</span>
+                    </button>
+                </form>
+            </div>
+        </aside>
+
+        <div class="admin-backdrop" id="vendorBackdrop" hidden></div>
+
+        <!-- المحتوى -->
+        <div class="admin-main">
+            <header class="admin-topbar">
+                <button type="button" class="admin-burger" id="vendorBurger" aria-label="فتح قائمة البائع" aria-controls="vendorSidebar" aria-expanded="false">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="admin-topbar-title">
+                    <strong>@(string.IsNullOrWhiteSpace(vendorPageTitle) ? "لوحة البائع" : vendorPageTitle)</strong>
+                </div>
+                <div class="admin-topbar-actions">
+                    <a class="btn btn-outline-warning btn-sm fw-bold d-none d-sm-inline-flex" asp-area="" asp-controller="Home" asp-action="Store">
+                        <i class="fas fa-store me-1"></i> المتجر
+                    </a>
+                    <span class="navbar-user">
+                        <i class="fas fa-circle-user"></i>
+                        <strong>@(User.Identity?.Name ?? "بائع")</strong>
+                        <span class="badge bg-warning text-dark ms-1">بائع</span>
+                    </span>
+                </div>
+            </header>
+
+            <main role="main" class="admin-content">
+                @RenderBody()
+            </main>
+
+            <footer class="admin-footer">
+                <small>&copy; @DateTime.Now.Year - TechXpress Vendor - جميع الحقوق محفوظة.</small>
+            </footer>
+        </div>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/lib/toastr/toastr.min.js"></script>
+    <script src="~/lib/datatables/js/jquery.dataTables.min.js"></script>
+
+    @Html.AntiForgeryToken()
+
+    <script>
+        if (typeof toastr !== "undefined") {
+            toastr.options.positionClass = "toast-top-right";
+            toastr.options.closeButton = true;
+            toastr.options.progressBar = true;
+            toastr.options.newestOnTop = true;
+        }
+
+        $.ajaxSetup({
+            beforeSend: function (xhr, settings) {
+                if (!/^(GET|HEAD|OPTIONS|TRACE)$/i.test(settings.type)) {
+                    var token = $('input[name="__RequestVerificationToken"]').first().val();
+                    if (token) {
+                        xhr.setRequestHeader("RequestVerificationToken", token);
+                    }
+                }
+            }
+        });
+
+        (function () {
+            var sidebar = document.getElementById("vendorSidebar");
+            var burger = document.getElementById("vendorBurger");
+            var backdrop = document.getElementById("vendorBackdrop");
+            if (!sidebar || !burger || !backdrop) { return; }
+
+            function close() {
+                sidebar.classList.remove("open");
+                backdrop.hidden = true;
+                burger.setAttribute("aria-expanded", "false");
+            }
+
+            burger.addEventListener("click", function () {
+                var open = sidebar.classList.toggle("open");
+                backdrop.hidden = !open;
+                burger.setAttribute("aria-expanded", open ? "true" : "false");
+            });
+            backdrop.addEventListener("click", close);
+        })();
+    </script>
+    @await Html.PartialAsync("_ToastrNotifications")
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

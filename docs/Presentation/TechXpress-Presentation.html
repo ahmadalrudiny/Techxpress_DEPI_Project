@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>TechXpress — العرض التقديمي</title>
+<title>TechXpress — Presentation</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -249,7 +249,7 @@
   .links{display:flex;flex-direction:column;gap:10px;margin-top:14px;}
   .link-row{display:flex;align-items:center;gap:11px;padding:11px 13px;border-radius:11px;background:rgba(255,255,255,.055);border:1px solid var(--line);font-size:12.5px;color:#d0dcee;direction:ltr;text-align:left;}
   .link-row i{color:var(--gold);font-size:15px;flex:0 0 auto;}
-  .link-row span{direction:rtl;text-align:right;}
+  .link-row span{direction:ltr;text-align:left;}
   .thank{font-size:44px;font-weight:900;margin:0 0 6px;}
   .thank span{color:var(--gold);}
 
@@ -272,13 +272,13 @@
         <div class="logo-mark">TX</div>
         <div>
           <div class="brand-name">TechXpress</div>
-          <div class="brand-sub">متجر الإلكترونيات الأول</div>
+          <div class="brand-sub">The leading electronics store</div>
         </div>
       </div>
       <div class="cover-copy">
-        <div class="badge"><i class="fa-solid fa-graduation-cap"></i> مشروع تخرج — DEPI 2026</div>
-        <h1>منصة تجارة إلكترونية <span>متكاملة</span></h1>
-        <p class="sub">دفع آمن عبر Stripe، محفظة قابلة للشحن للعملاء، محفظة أرباح للبائعين، عمولة منصة قابلة للتتبع، وتحليلات محافظات دقيقة.</p>
+        <div class="badge"><i class="fa-solid fa-graduation-cap"></i> Graduation Project — DEPI 2026</div>
+        <h1>An <span>end-to-end</span> e&#8209;commerce platform</h1>
+        <p class="sub">Secure Stripe payments, a top-up wallet for customers, an earnings wallet for vendors, a fully traceable platform commission, and precise governorate-level analytics.</p>
         <div class="chips">
           <span class="pill"><i class="fa-brands fa-microsoft gold"></i> ASP.NET Core MVC 8</span>
           <span class="pill"><i class="fa-solid fa-database gold"></i> EF Core + SQL Server</span>
@@ -287,7 +287,7 @@
         </div>
       </div>
       <div class="cover-meta">
-        <div>إعداد: <b>أحمد الروديني</b> — الدفعة الرابعة</div>
+        <div>Team: <b>Ahmed Alaa El-Din Ahmed, Alaa Essam, Yostina Osama, Wesam Ashraf, Awad Karim</b></div>
         <div>github.com/ahmadalrudiny/Techxpress_DEPI_Project</div>
       </div>
     </div>
@@ -295,115 +295,115 @@
 
   <!-- 2 · PROBLEM & GOALS -->
   <section class="slide">
-    <div class="kicker">01 · المشكلة والفرصة</div>
-    <h2>سوق يحتاج منصة واحدة <span class="thin">تجمع البائع والعميل والثقة</span></h2>
-    <p class="lead">التجارة الإلكترونية المحلية تعاني من تشتت البائعين وضعف أدوات المتابعة، بينما يحتاج العميل إلى دفع آمن وتعويض عادل وسهل عند الإلغاء أو الإرجاع.</p>
+    <div class="kicker">01 · The Problem &amp; The Opportunity</div>
+    <h2>A market that needs one platform <span class="thin">uniting vendor, customer, and trust</span></h2>
+    <p class="lead">Local e-commerce suffers from fragmented vendors and weak tracking tools, while customers need secure payment and fair, effortless compensation when an order is cancelled or returned.</p>
 
     <div class="split-problem">
       <div class="card">
-        <h3><i class="fa-solid fa-triangle-exclamation red"></i> نقاط الألم</h3>
+        <h3><i class="fa-solid fa-triangle-exclamation red"></i> Pain points</h3>
         <ul class="clean problem-list">
-          <li>بائعون متعددون بلا متجر موحّد أو محفظة أرباح واضحة.</li>
-          <li>دفع تقليدي بلا بوابة آمنة أو تأكيد فوري للعملية.</li>
-          <li>صعوبة تتبع الطلب على مستوى البائع والعميل والإدارة.</li>
-          <li>تعويض الإلغاء والإرجاع غير مرن ولا يمكن إعادة استخدامه.</li>
+          <li>Multiple vendors with no unified storefront or clear earnings wallet.</li>
+          <li>Conventional checkout with no secure gateway or instant confirmation.</li>
+          <li>Order tracking is difficult for the vendor, the customer, and the admin alike.</li>
+          <li>Cancellation and return compensation is inflexible and cannot be reused.</li>
         </ul>
       </div>
       <div class="card">
-        <h3><i class="fa-solid fa-bullseye gold"></i> أهداف المشروع</h3>
+        <h3><i class="fa-solid fa-bullseye gold"></i> Project goals</h3>
         <ul class="clean">
-          <li>متجر واحد للبائعين المعتمدين مع إدارة كاملة للمنتجات والطلبات.</li>
-          <li>دفع Stripe آمن، وتأكيد دفع لا يُنشئ طلبات مكررة.</li>
-          <li>محفظة أرباح للبائع وعمولة منصة محسوبة على كل بند.</li>
-          <li>محفظة رصيد قابلة للشحن 1:1 بالدولار تُستخدم في أي شراء لاحق.</li>
+          <li>One storefront for approved vendors, with full product and order management.</li>
+          <li>Secure Stripe payment, and a confirmation flow that never creates duplicate orders.</li>
+          <li>A vendor earnings wallet and a platform commission calculated per line item.</li>
+          <li>A top-up wallet with 1:1 dollar credit, usable on any later purchase.</li>
         </ul>
       </div>
     </div>
 
     <div class="metrics">
-      <div class="metric"><div class="num">3</div><div class="lbl">أدوار رئيسية: عميل · بائع · إدارة</div></div>
-      <div class="metric"><div class="num">10%</div><div class="lbl">عمولة منصة على قيمة البنود</div></div>
-      <div class="metric"><div class="num">1:1</div><div class="lbl">نقطة استرداد = دولار أمريكي</div></div>
-      <div class="metric"><div class="num">165</div><div class="lbl">اختبارًا آليًا ناجحًا</div></div>
+      <div class="metric"><div class="num">3</div><div class="lbl">Core roles: Customer · Vendor · Admin</div></div>
+      <div class="metric"><div class="num">10%</div><div class="lbl">Platform commission on line-item value</div></div>
+      <div class="metric"><div class="num">1:1</div><div class="lbl">One credit point = one US dollar</div></div>
+      <div class="metric"><div class="num">177</div><div class="lbl">Automated tests passing</div></div>
     </div>
-    <div class="slide-foot"><div><b>TechXpress</b> · العرض التقديمي</div><div>02 / 12</div></div>
+    <div class="slide-foot"><div><b>TechXpress</b> · Presentation</div><div>02 / 12</div></div>
   </section>
 
   <!-- 3 · ROLES -->
   <section class="slide">
-    <div class="kicker">02 · أصحاب المصلحة</div>
-    <h2>ثلاث تجارب <span class="thin">مصممة حول احتياج كل دور</span></h2>
+    <div class="kicker">02 · Stakeholders</div>
+    <h2>Three experiences <span class="thin">built around what each role needs</span></h2>
     <div class="roles">
       <div class="card role-card">
         <div class="icon-badge"><i class="fa-solid fa-user"></i></div>
-        <h3>العميل</h3>
+        <h3>Customer</h3>
         <div class="role-en">Customer</div>
         <ul class="clean">
-          <li>تصفح وبحث وسلة ومفضلة وتقييمات.</li>
-          <li>دفع آمن أو استخدام رصيد المحفظة.</li>
-          <li>تتبع الطلب وإلغاؤه أو إرجاعه.</li>
+          <li>Browse, search, cart, wishlist, and reviews.</li>
+          <li>Pay securely or spend wallet credit.</li>
+          <li>Track an order, cancel it, or return it.</li>
         </ul>
-        <span class="pill"><i class="fa-solid fa-wallet gold"></i> محفظة قابلة للشحن وشفافية كاملة</span>
+        <span class="pill"><i class="fa-solid fa-wallet gold"></i> Top-up wallet with full transparency</span>
       </div>
       <div class="card role-card vendor">
         <div class="icon-badge" style="background:rgba(96,165,250,.12);border-color:rgba(96,165,250,.26);color:var(--blue)"><i class="fa-solid fa-store"></i></div>
-        <h3>البائع</h3>
+        <h3>Vendor</h3>
         <div class="role-en">Vendor</div>
         <ul class="clean">
-          <li>إدارة منتجاته ومخزونه وطلباته.</li>
-          <li>تحديث شحن كل بند على حدة.</li>
-          <li>متابعة محفظة الأرباح والعمولات.</li>
+          <li>Manage products, stock, and orders.</li>
+          <li>Update shipping for each line item separately.</li>
+          <li>Follow the earnings wallet and commissions.</li>
         </ul>
-        <span class="pill"><i class="fa-solid fa-truck-fast blue"></i> شحن دقيق لكل OrderDetail</span>
+        <span class="pill"><i class="fa-solid fa-truck-fast blue"></i> Precise shipping per OrderDetail</span>
       </div>
       <div class="card role-card admin">
         <div class="icon-badge" style="background:rgba(52,211,153,.12);border-color:rgba(52,211,153,.26);color:var(--green)"><i class="fa-solid fa-user-shield"></i></div>
-        <h3>الإدارة</h3>
+        <h3>Administrator</h3>
         <div class="role-en">Administrator</div>
         <ul class="clean">
-          <li>اعتماد البائعين وإدارة المستخدمين والكتالوج.</li>
-          <li>مراجعة الطلبات وحالاتها والمرتجعات.</li>
-          <li>متابعة المبيعات وعمولة المنصة.</li>
+          <li>Approve vendors and manage users and the catalog.</li>
+          <li>Review orders, their statuses, and returns.</li>
+          <li>Monitor sales and the platform commission.</li>
         </ul>
-        <span class="pill"><i class="fa-solid fa-chart-line green"></i> رقابة تشغيلية ومالية</span>
+        <span class="pill"><i class="fa-solid fa-chart-line green"></i> Operational and financial oversight</span>
       </div>
     </div>
     <div class="permission-strip">
-      <div class="perm"><i class="fa-solid fa-lock"></i><div><b>عزل الصلاحيات</b><span>كل دور يرى بياناته فقط: العميل طلباته، والبائع بنوده، والإدارة الجميع.</span></div></div>
-      <div class="perm"><i class="fa-solid fa-user-check"></i><div><b>حساب موقوف = لا دخول</b><span>يُمنع تسجيل الدخول بكلمة المرور أو Google، مع رسالة واضحة.</span></div></div>
-      <div class="perm"><i class="fa-solid fa-shield-halved"></i><div><b>تحقق ملكية الموارد</b><span>لا يمكن الوصول لطلب أو منتج بائع آخر عبر تغيير المعرّف.</span></div></div>
+      <div class="perm"><i class="fa-solid fa-lock"></i><div><b>Permission isolation</b><span>Each role sees only its own data: customers their orders, vendors their line items, admins everything.</span></div></div>
+      <div class="perm"><i class="fa-solid fa-user-check"></i><div><b>Suspended account = no access</b><span>Sign-in is blocked for both password and Google, with a clear message.</span></div></div>
+      <div class="perm"><i class="fa-solid fa-shield-halved"></i><div><b>Resource ownership checks</b><span>No other vendor's order or product can be reached by changing the identifier.</span></div></div>
     </div>
-    <div class="slide-foot"><div><b>TechXpress</b> · تحليل أصحاب المصلحة</div><div>03 / 12</div></div>
+    <div class="slide-foot"><div><b>TechXpress</b> · Stakeholder Analysis</div><div>03 / 12</div></div>
   </section>
 
   <!-- 4 · ARCHITECTURE -->
   <section class="slide">
-    <div class="kicker">03 · البنية المعمارية</div>
-    <h2>فصل واضح للمسؤوليات <span class="thin">من الواجهة إلى قاعدة البيانات</span></h2>
+    <div class="kicker">03 · Architecture</div>
+    <h2>Clear separation of concerns <span class="thin">from the UI down to the database</span></h2>
     <div class="arch-wrap">
       <div>
-        <div class="layer"><div class="n">01</div><div><div class="t">MVC Controllers + Razor Views</div><div class="s">واجهة عربية RTL · Bootstrap · jQuery · Toastr</div></div></div>
+        <div class="layer"><div class="n">01</div><div><div class="t">MVC Controllers + Razor Views</div><div class="s">Arabic RTL UI · Bootstrap · jQuery · Toastr</div></div></div>
         <div class="arrow"><i class="fa-solid fa-arrow-down"></i></div>
-        <div class="layer"><div class="n">02</div><div><div class="t">Service Layer</div><div class="s">قواعد العمل · التحقق · إرجاع (Success, Message)</div></div></div>
+        <div class="layer"><div class="n">02</div><div><div class="t">Service Layer</div><div class="s">Business rules · Validation · Result (Success, Message)</div></div></div>
         <div class="arrow"><i class="fa-solid fa-arrow-down"></i></div>
-        <div class="layer"><div class="n">03</div><div><div class="t">Unit of Work</div><div class="s">معاملة واحدة لكل عملية · حفظ منسّق</div></div></div>
+        <div class="layer"><div class="n">03</div><div><div class="t">Unit of Work</div><div class="s">One transaction per operation · Coordinated save</div></div></div>
         <div class="arrow"><i class="fa-solid fa-arrow-down"></i></div>
-        <div class="layer"><div class="n">04</div><div><div class="t">Repositories</div><div class="s">قراءات AsNoTracking · استعلامات معزولة</div></div></div>
+        <div class="layer"><div class="n">04</div><div><div class="t">Repositories</div><div class="s">AsNoTracking reads · Isolated queries</div></div></div>
         <div class="arrow"><i class="fa-solid fa-arrow-down"></i></div>
-        <div class="layer"><div class="n">05</div><div><div class="t">EF Core 8 → SQL Server</div><div class="s">20 كيانًا · علاقات · فهارس فريدة</div></div></div>
+        <div class="layer"><div class="n">05</div><div><div class="t">EF Core 8 → SQL Server</div><div class="s">20 entities · Relationships · Unique indexes</div></div></div>
       </div>
       <div>
         <div class="card">
-          <h3><i class="fa-solid fa-circle-check green"></i> التزامات معمارية</h3>
+          <h3><i class="fa-solid fa-circle-check green"></i> Architectural commitments</h3>
           <ul class="clean">
-            <li>لا وصول مباشر إلى <code style="color:var(--gold2)">DbContext</code> أو UoW من Controllers.</li>
-            <li>جميع القراءات غير المتتبعة تستخدم <code style="color:var(--gold2)">AsNoTracking()</code>.</li>
-            <li>كل POST محمي بـ <code style="color:var(--gold2)">[ValidateAntiForgeryToken]</code>.</li>
-            <li>صلاحيات <code style="color:var(--gold2)">[Authorize(Roles=...)]</code> لكل مسار إداري أو بائع.</li>
-            <li>الأسرار في User Secrets / Azure App Settings فقط.</li>
+            <li>No direct access to <code style="color:var(--gold2)">DbContext</code> or the UoW from controllers.</li>
+            <li>Every untracked read uses <code style="color:var(--gold2)">AsNoTracking()</code>.</li>
+            <li>Every POST is protected by <code style="color:var(--gold2)">[ValidateAntiForgeryToken]</code>.</li>
+            <li><code style="color:var(--gold2)">[Authorize(Roles=...)]</code> on every admin or vendor route.</li>
+            <li>Secrets live only in User Secrets / Azure App Settings.</li>
           </ul>
         </div>
-        <div class="arch-note"><i class="fa-solid fa-diagram-project gold"></i> نمط الاعتماد: DI عبر الواجهات، وخدمات غير مترابطة، وقابلية اختبار عالية عبر Moq و SQLite in-memory.</div>
+        <div class="arch-note"><i class="fa-solid fa-diagram-project gold"></i> Dependency style: DI through interfaces, loosely coupled services, and high testability through Moq and SQLite in-memory.</div>
       </div>
     </div>
     <div class="slide-foot"><div><b>TechXpress</b> · Controller → Service → UoW → Repository</div><div>04 / 12</div></div>
@@ -411,46 +411,46 @@
 
   <!-- 5 · JOURNEY -->
   <section class="slide">
-    <div class="kicker">04 · رحلة العميل</div>
-    <h2>من التصفح إلى ما بعد الشراء <span class="thin">تجربة واحدة متماسكة</span></h2>
+    <div class="kicker">04 · The Customer Journey</div>
+    <h2>From browsing to after-sales <span class="thin">one coherent experience</span></h2>
     <div class="journey">
-      <div class="step"><div class="step-no">01</div><div class="step-ico"><i class="fa-solid fa-magnifying-glass"></i></div><h3>تصفح واختيار</h3><p>بحث وفلترة حسب الفئة والسعر، وصفحة منتج غنية بالتقييمات.</p></div>
-      <div class="step"><div class="step-no">02</div><div class="step-ico"><i class="fa-solid fa-cart-shopping"></i></div><h3>سلة ومفضلة</h3><p>تعديل الكميات، كود خصم، وحفظ المنتجات في قائمة الرغبات.</p></div>
-      <div class="step"><div class="step-no">03</div><div class="step-ico"><i class="fa-solid fa-credit-card"></i></div><h3>دفع مرن</h3><p>Stripe للبطاقة، أو رصيد المحفظة، أو الجمع بينهما — مع اختيار المحافظة.</p></div>
-      <div class="step"><div class="step-no">04</div><div class="step-ico"><i class="fa-solid fa-receipt"></i></div><h3>تأكيد الطلب</h3><p>تأكيد فوري بعد نجاح الدفع، وتفريغ السلة في هذه المرحلة فقط.</p></div>
-      <div class="step"><div class="step-no">05</div><div class="step-ico"><i class="fa-solid fa-rotate-left"></i></div><h3>تتبع وإرجاع</h3><p>متابعة الشحن، إلغاء أو إرجاع، واسترداد تلقائي إلى المحفظة.</p></div>
+      <div class="step"><div class="step-no">01</div><div class="step-ico"><i class="fa-solid fa-magnifying-glass"></i></div><h3>Browse &amp; choose</h3><p>Search and filter by category and price, plus a product page rich with reviews.</p></div>
+      <div class="step"><div class="step-no">02</div><div class="step-ico"><i class="fa-solid fa-cart-shopping"></i></div><h3>Cart &amp; wishlist</h3><p>Adjust quantities, apply a discount code, and save products to the wishlist.</p></div>
+      <div class="step"><div class="step-no">03</div><div class="step-ico"><i class="fa-solid fa-credit-card"></i></div><h3>Flexible checkout</h3><p>Stripe for cards, wallet credit, or both combined — with governorate selection.</p></div>
+      <div class="step"><div class="step-no">04</div><div class="step-ico"><i class="fa-solid fa-receipt"></i></div><h3>Order confirmation</h3><p>Instant confirmation once payment succeeds, and the cart is cleared only at this stage.</p></div>
+      <div class="step"><div class="step-no">05</div><div class="step-ico"><i class="fa-solid fa-rotate-left"></i></div><h3>Tracking &amp; returns</h3><p>Follow shipping, cancel or return, and receive an automatic refund to the wallet.</p></div>
     </div>
     <div class="journey-note">
       <i class="fa-solid fa-lock" style="font-size:18px;color:var(--green)"></i>
-      <span><b>السلة لا تُفرَّغ عند فشل الدفع أو الإلغاء.</b> يتم تفريغها فقط بعد تأكيد Stripe المؤكد، مع صفحة خطأ مخصصة عند تعذر التحويل إلى Stripe.</span>
+      <span><b>The cart is never cleared on a failed payment or cancellation.</b> It is cleared only after a confirmed Stripe response, with a dedicated error page when the redirect to Stripe cannot be created.</span>
     </div>
-    <div class="cases-title">أربع حالات دفع مغطاة في الاختبارات</div>
+    <div class="cases-title">Four payment paths covered by the tests</div>
     <div class="cases">
-      <div class="case"><i class="fa-solid fa-credit-card green"></i><div><b>بطاقة كاملة</b><span>Stripe Checkout ثم تأكيد فوري</span></div></div>
-      <div class="case"><i class="fa-solid fa-wallet gold"></i><div><b>محفظة فقط</b><span>طلب مدفوع فورًا بلا Stripe</span></div></div>
-      <div class="case"><i class="fa-solid fa-scale-balanced blue"></i><div><b>رصيد + بطاقة</b><span>خصم الرصيد ثم دفع الفرق</span></div></div>
-      <div class="case"><i class="fa-solid fa-rotate-right red"></i><div><b>إعادة المحاولة</b><span>استئناف الجلسة أو تأكيدها</span></div></div>
+      <div class="case"><i class="fa-solid fa-credit-card green"></i><div><b>Full card payment</b><span>Stripe Checkout, then instant confirmation</span></div></div>
+      <div class="case"><i class="fa-solid fa-wallet gold"></i><div><b>Wallet only</b><span>Order paid instantly without Stripe</span></div></div>
+      <div class="case"><i class="fa-solid fa-scale-balanced blue"></i><div><b>Credit + card</b><span>Credit applied, remainder charged to the card</span></div></div>
+      <div class="case"><i class="fa-solid fa-rotate-right red"></i><div><b>Retry</b><span>Resume the session or confirm it</span></div></div>
     </div>
-    <div class="slide-foot"><div><b>TechXpress</b> · رحلة الشراء</div><div>05 / 12</div></div>
+    <div class="slide-foot"><div><b>TechXpress</b> · Purchase Journey</div><div>05 / 12</div></div>
   </section>
 
   <!-- 6 · STORE CREDIT -->
   <section class="slide">
-    <div class="kicker">05 · الابتكار الأول</div>
-    <h2>محفظة قابلة للشحن <span class="thin">رصيد يعود إليك وينمو باختيارك</span></h2>
+    <div class="kicker">05 · Innovation One</div>
+    <h2>A top-up wallet <span class="thin">whose credit returns to you and grows on your terms</span></h2>
     <div class="credit-wrap">
       <div class="rules">
-        <div class="rule"><div class="ico"><i class="fa-solid fa-plus"></i></div><div><b>شحن في أي وقت</b><span>من $1.00 إلى $1,000.00 عبر Stripe Checkout، دون انتظار طلب.</span></div></div>
-        <div class="rule"><div class="ico"><i class="fa-solid fa-dollar-sign"></i></div><div><b>رصيد ثابت القيمة</b><span>كل دولار تشحنه = دولار في محفظتك، بلا تعقيد أو أسعار صرف.</span></div></div>
-        <div class="rule"><div class="ico"><i class="fa-solid fa-cart-plus"></i></div><div><b>يُستخدم في أي شراء لاحق</b><span>يُخصم تلقائيًا أو عند اختياره في صفحة إتمام الطلب.</span></div></div>
-        <div class="rule"><div class="ico"><i class="fa-solid fa-rotate-left"></i></div><div><b>إلغاء مدفوع أو إرجاع مُسلّم</b><span>تُعاد كامل القيمة — نقدًا ورصيدًا — إلى المحفظة.</span></div></div>
-        <div class="rule"><div class="ico"><i class="fa-solid fa-bolt"></i></div><div><b>طلب مغطى بالكامل</b><span>يُسجَّل مدفوعًا فورًا دون فتح جلسة Stripe.</span></div></div>
+        <div class="rule"><div class="ico"><i class="fa-solid fa-plus"></i></div><div><b>Top up any time</b><span>From $1.00 to $1,000.00 through Stripe Checkout, with no order required.</span></div></div>
+        <div class="rule"><div class="ico"><i class="fa-solid fa-dollar-sign"></i></div><div><b>Fixed-value credit</b><span>Every dollar you top up is a dollar in your wallet — no complexity, no exchange rates.</span></div></div>
+        <div class="rule"><div class="ico"><i class="fa-solid fa-cart-plus"></i></div><div><b>Spendable on any later purchase</b><span>Applied automatically, or selected at the checkout page.</span></div></div>
+        <div class="rule"><div class="ico"><i class="fa-solid fa-rotate-left"></i></div><div><b>Cancellation and return refunds</b><span>The full value — cash and credit alike — returns to the wallet.</span></div></div>
+        <div class="rule"><div class="ico"><i class="fa-solid fa-bolt"></i></div><div><b>Fully covered order</b><span>Recorded as paid immediately, without opening a Stripe session.</span></div></div>
       </div>
       <div class="credit-visual">
         <figure class="shot">
-          <img src="assets/credit.png" alt="سجل رصيد المحفظة"><figcaption><i class="fa-solid fa-clock-rotate-left gold"></i> سجل شفاف: شحن، استخدام، استرداد، وتعديل إداري</figcaption>
+          <img src="assets/credit.png" alt="Wallet credit history"><figcaption><i class="fa-solid fa-clock-rotate-left gold"></i> Transparent history: top-ups, spending, refunds, and admin adjustments</figcaption>
         </figure>
-        <div class="due-float"><span>المبلغ المستحق بعد الرصيد</span><b>$0.00</b><small><i class="fa-solid fa-circle-check"></i> خصم كامل من المحفظة</small></div>
+        <div class="due-float"><span>Amount due after credit</span><b>$0.00</b><small><i class="fa-solid fa-circle-check"></i> Fully covered by the wallet</small></div>
       </div>
     </div>
     <div class="slide-foot"><div><b>TechXpress</b> · Wallet &amp; Refunds</div><div>06 / 12</div></div>
@@ -458,130 +458,130 @@
 
   <!-- 7 · COMMISSION -->
   <section class="slide">
-    <div class="kicker">06 · الابتكار الثاني</div>
-    <h2>عمولة منصة <span class="thin">محسوبة مرة واحدة، وقابلة للعكس بأمان</span></h2>
+    <div class="kicker">06 · Innovation Two</div>
+    <h2>A platform commission <span class="thin">calculated once and safely reversible</span></h2>
     <div class="commission">
       <div>
-        <p class="lead" style="font-size:16px">تُسجَّل العمولة على مستوى كل <b style="color:#fff">OrderDetail</b>، لا على إجمالي الطلب، لتبقى دقيقة حتى مع تعدد البائعين والبنود والمرتجعات.</p>
-        <div class="formula">العمولة = قيمة البند × <b>10%</b><br><span style="font-size:13px;color:#becee6">Platform:CommissionRate — قابلة للضبط من الإعدادات</span></div>
+        <p class="lead" style="font-size:16px">Commission is recorded per <b style="color:#fff">OrderDetail</b>, not on the order total, so it stays accurate even with multiple vendors, line items, and returns.</p>
+        <div class="formula">Commission = line-item value × <b>10%</b><br><span style="font-size:13px;color:#becee6">Platform:CommissionRate — configurable from settings</span></div>
         <ul class="clean">
-          <li>تُحتسب فقط على الطلبات المؤكدة (Paid / Shipped / Delivered).</li>
-          <li>عكس idempotent عند الإلغاء أو الإرجاع، بلا ازدواج.</li>
-          <li>لوحة الإدارة تعرض المبيعات، الأكثر مبيعًا، المحافظات، المصروفات وصافي الربح.</li>
+          <li>Charged only on confirmed orders (Paid / Shipped / Delivered).</li>
+          <li>Reversed idempotently on cancellation or return, never twice.</li>
+          <li>The admin dashboard shows sales, best sellers, governorates, expenses, and net profit.</li>
         </ul>
         <div class="stat-row">
-          <div class="stat"><div class="num">$3.51</div><div class="lbl">عمولة معروضة في العرض الحي</div></div>
-          <div class="stat"><div class="num">10.0%</div><div class="lbl">من إجمالي المبيعات المؤكدة</div></div>
-          <div class="stat"><div class="num">0</div><div class="lbl">عمولات مزدوجة أو يتيمة</div></div>
+          <div class="stat"><div class="num">$3.51</div><div class="lbl">Commission shown in the live demo</div></div>
+          <div class="stat"><div class="num">10.0%</div><div class="lbl">Of total confirmed sales</div></div>
+          <div class="stat"><div class="num">0</div><div class="lbl">Duplicate or orphaned commissions</div></div>
         </div>
       </div>
-      <figure class="shot-lg"><img src="assets/admin-dashboard.png" alt="لوحة تحكم الإدارة مع عمولة المنصة"><figcaption style="background:#0f1c32;color:#aebed8;font-size:11.5px;padding:8px 11px"><i class="fa-solid fa-chart-pie gold"></i> لوحة الإدارة: مبيعات حسب السنة، عمولة، مصروفات، صافي ربح، والأكثر مبيعًا</figcaption></figure>
+      <figure class="shot-lg"><img src="assets/admin-dashboard.png" alt="Admin dashboard with platform commission"><figcaption style="background:#0f1c32;color:#aebed8;font-size:11.5px;padding:8px 11px"><i class="fa-solid fa-chart-pie gold"></i> Admin dashboard: sales by year, commission, expenses, net profit, and best sellers</figcaption></figure>
     </div>
     <div class="slide-foot"><div><b>TechXpress</b> · Platform Earnings</div><div>07 / 12</div></div>
   </section>
 
   <!-- 8 · ORDERS & SHIPPING -->
   <section class="slide">
-    <div class="kicker">07 · التشغيل</div>
-    <h2>إدارة الطلبات والشحن <span class="thin">على مستوى البند والطلب معًا</span></h2>
-    <p class="lead" style="font-size:16px">البائع يحدّث شحن كل بند: Pending → Preparing → Shipped → Delivered. تتقدم حالة الطلب تلقائيًا فقط عندما تتقدم جميع بنوده، وتُدار المرتجعات والإلغاءات مركزيًا.</p>
+    <div class="kicker">07 · Operations</div>
+    <h2>Order and shipping management <span class="thin">at both line-item and order level</span></h2>
+    <p class="lead" style="font-size:16px">The vendor updates shipping for each line item: Pending → Preparing → Shipped → Delivered. The order status advances automatically only when all of its line items advance, while returns and cancellations are managed centrally.</p>
     <div class="order-shots">
-      <figure class="shot"><img src="assets/admin-orders.png" alt="إدارة الطلبات"><figcaption><i class="fa-solid fa-list-check gold"></i> إدارة الطلبات: حالات، إلغاء، وتحديث فوري</figcaption></figure>
-      <figure class="shot"><img src="assets/admin-order.png" alt="تفاصيل طلب مرتجع"><figcaption><i class="fa-solid fa-rotate-left red"></i> طلب مُرتجع: استرداد كامل القيمة إلى المحفظة</figcaption></figure>
+      <figure class="shot"><img src="assets/admin-orders.png" alt="Order management"><figcaption><i class="fa-solid fa-list-check gold"></i> Order management: statuses, cancellation, and instant updates</figcaption></figure>
+      <figure class="shot"><img src="assets/admin-order.png" alt="Returned order details"><figcaption><i class="fa-solid fa-rotate-left red"></i> Returned order: full value refunded to the wallet</figcaption></figure>
     </div>
     <div class="flowline">
-      <span class="fr"><i class="fa-solid fa-box"></i> بند: Pending</span><span class="fa">←</span>
-      <span class="fr">Preparing</span><span class="fa">←</span>
-      <span class="fr">Shipped</span><span class="fa">←</span>
+      <span class="fr"><i class="fa-solid fa-box"></i> Line item: Pending</span><span class="fa">→</span>
+      <span class="fr">Preparing</span><span class="fa">→</span>
+      <span class="fr">Shipped</span><span class="fa">→</span>
       <span class="fr">Delivered</span>
-      <span style="margin-inline-start:auto;font-size:11.5px;color:#8fa2bf">حالة الطلب تتقدم عندما تتقدم كل البنود</span>
+      <span style="margin-inline-start:auto;font-size:11.5px;color:#8fa2bf">The order advances when every line item advances</span>
     </div>
     <div class="slide-foot"><div><b>TechXpress</b> · Vendor Shipping &amp; Returns</div><div>08 / 12</div></div>
   </section>
 
   <!-- 9 · QUALITY -->
   <section class="slide">
-    <div class="kicker">08 · الأمان والجودة</div>
-    <h2>ثقة تُبنى في كل طبقة <span class="thin">من تسجيل الدخول إلى السجل</span></h2>
+    <div class="kicker">08 · Security &amp; Quality</div>
+    <h2>Trust built into every layer <span class="thin">from sign-in to the audit log</span></h2>
     <div class="quality">
-      <div class="q-card"><div class="qi"><i class="fa-solid fa-fingerprint"></i></div><h3>Identity &amp; Roles</h3><p>ثلاثة أدوار، حسابات موقوفة لا تسجل الدخول — بكلمة المرور أو Google.</p></div>
-      <div class="q-card"><div class="qi"><i class="fa-brands fa-google"></i></div><h3>Google OAuth</h3><p>تسجيل عبر Google من الإعدادات فقط، مع تعطيل واضح عند غياب الإعداد.</p></div>
-      <div class="q-card"><div class="qi"><i class="fa-solid fa-shield-halved"></i></div><h3>حماية الطلبات</h3><p>Anti-forgery لكل POST، وتحقق ملكية الموارد، ومنع الوصول غير المصرح.</p></div>
-      <div class="q-card"><div class="qi"><i class="fa-solid fa-key"></i></div><h3>إدارة الأسرار</h3><p>Stripe وGoogle في User Secrets محليًا وAzure App Settings عند النشر.</p></div>
-      <div class="q-card"><div class="qi"><i class="fa-solid fa-file-lines"></i></div><h3>Serilog + Middleware</h3><p>سجلات يومية، Request Logging، وتسجيل الاستثناءات مع الموقع الدقيق.</p></div>
-      <div class="q-card"><div class="qi"><i class="fa-solid fa-vial-circle-check"></i></div><h3>اختبارات موثوقة</h3><p>xUnit + Moq + SQLite in-memory، تغطي الدفع والرصيد والعمولة والإرجاع.</p></div>
+      <div class="q-card"><div class="qi"><i class="fa-solid fa-fingerprint"></i></div><h3>Identity &amp; Roles</h3><p>Three roles; suspended accounts cannot sign in — by password or by Google.</p></div>
+      <div class="q-card"><div class="qi"><i class="fa-brands fa-google"></i></div><h3>Google OAuth</h3><p>Google sign-in configured entirely from settings, with a clear fallback when it is absent.</p></div>
+      <div class="q-card"><div class="qi"><i class="fa-solid fa-shield-halved"></i></div><h3>Request protection</h3><p>Anti-forgery on every POST, ownership checks, and blocked unauthorized access.</p></div>
+      <div class="q-card"><div class="qi"><i class="fa-solid fa-key"></i></div><h3>Secrets management</h3><p>Stripe and Google keys in User Secrets locally and Azure App Settings in production.</p></div>
+      <div class="q-card"><div class="qi"><i class="fa-solid fa-file-lines"></i></div><h3>Serilog + Middleware</h3><p>Daily logs, request logging, and exception logging with the exact location.</p></div>
+      <div class="q-card"><div class="qi"><i class="fa-solid fa-vial-circle-check"></i></div><h3>Reliable tests</h3><p>xUnit + Moq + SQLite in-memory, covering payment, credit, commission, and returns.</p></div>
     </div>
-    <div class="test-strip"><i class="fa-solid fa-circle-check"></i> <span><b>165/165</b> اختبارًا ناجحًا · <b>0</b> أخطاء و<b>0</b> تحذيرات في البناء · دفع تجريبي مُختبر يدويًا من البداية للنهاية</span></div>
+    <div class="test-strip"><i class="fa-solid fa-circle-check"></i> <span><b>177/177</b> tests passing (17 Data.Tests + 160 Services.Tests) · <b>0</b> build errors and <b>0</b> warnings · test-mode payment verified manually end to end</span></div>
     <div class="slide-foot"><div><b>TechXpress</b> · Security &amp; Quality</div><div>09 / 12</div></div>
   </section>
 
   <!-- 10 · DATABASE -->
   <section class="slide">
-    <div class="kicker">09 · قاعدة البيانات</div>
-    <h2>تصميم <span class="thin">يحمي سلامة المال والطلب</span></h2>
+    <div class="kicker">09 · Database</div>
+    <h2>A schema that <span class="thin">protects money and order integrity</span></h2>
     <div class="db-wrap">
       <div class="db-group">
-        <h3><i class="fa-solid fa-users"></i> الهوية والوصول</h3>
+        <h3><i class="fa-solid fa-users"></i> Identity &amp; access</h3>
         <div class="entity"><span>AspNetUsers</span><small>Identity</small></div>
-        <div class="entity"><span>AspNetRoles</span><small>3 أدوار</small></div>
-        <div class="entity"><span>Vendors</span><small>1:1 مع المستخدم</small></div>
-        <div class="entity"><span>VendorRequests</span><small>طلب اعتماد</small></div>
-        <div class="entity"><span>ContactMessages</span><small>دعم</small></div>
+        <div class="entity"><span>AspNetRoles</span><small>3 roles</small></div>
+        <div class="entity"><span>Vendors</span><small>1:1 with user</small></div>
+        <div class="entity"><span>VendorRequests</span><small>Approval request</small></div>
+        <div class="entity"><span>ContactMessages</span><small>Support</small></div>
       </div>
       <div class="db-group">
-        <h3><i class="fa-solid fa-boxes-stacked"></i> الكتالوج والطلبات</h3>
+        <h3><i class="fa-solid fa-boxes-stacked"></i> Catalog &amp; orders</h3>
         <div class="entity"><span>Categories</span><small>1:N</small></div>
-        <div class="entity"><span>Products</span><small>حذف منطقي</small></div>
-        <div class="entity"><span>Orders</span><small>حالة + دفع</small></div>
-        <div class="entity"><span>OrderDetails</span><small>بند لكل بائع</small></div>
-        <div class="entity"><span>Reviews / Wishlists</span><small>تفاعل العميل</small></div>
+        <div class="entity"><span>Products</span><small>Soft delete</small></div>
+        <div class="entity"><span>Orders</span><small>Status + payment</small></div>
+        <div class="entity"><span>OrderDetails</span><small>Line item per vendor</small></div>
+        <div class="entity"><span>Reviews / Wishlists</span><small>Customer engagement</small></div>
       </div>
       <div class="db-group">
-        <h3><i class="fa-solid fa-wallet"></i> المال والمحفظة</h3>
+        <h3><i class="fa-solid fa-wallet"></i> Money &amp; wallet</h3>
         <div class="entity"><span>Payments</span><small>Stripe / Credit</small></div>
-        <div class="entity"><span>WalletTransactions</span><small>أرباح البائع</small></div>
-        <div class="entity"><span>PayoutRequests</span><small>سحب</small></div>
-        <div class="entity"><span>StoreCreditTransactions</span><small>سجل الرصيد</small></div>
-        <div class="entity"><span>PlatformEarnings</span><small>عمولة لكل بند</small></div>
-        <div class="entity"><span>PlatformExpenses</span><small>مصروفات تشغيلية</small></div>
+        <div class="entity"><span>WalletTransactions</span><small>Vendor earnings</small></div>
+        <div class="entity"><span>PayoutRequests</span><small>Withdrawal</small></div>
+        <div class="entity"><span>StoreCreditTransactions</span><small>Credit ledger</small></div>
+        <div class="entity"><span>PlatformEarnings</span><small>Commission per line item</small></div>
+        <div class="entity"><span>PlatformExpenses</span><small>Operating expenses</small></div>
       </div>
     </div>
     <div class="db-note">
       <span><i class="fa-solid fa-link"></i> Order 1 → N OrderDetails</span>
       <span><i class="fa-solid fa-link"></i> OrderDetail 1 → 1 PlatformEarning</span>
-      <span><i class="fa-solid fa-shield"></i> فهرس فريد للاسترداد ولكل جلسة شحن</span>
-      <span><i class="fa-solid fa-shield"></i> عكس العمولة مرة واحدة فقط</span>
+      <span><i class="fa-solid fa-shield"></i> Unique index per refund and per top-up session</span>
+      <span><i class="fa-solid fa-shield"></i> Commission reversed exactly once</span>
     </div>
     <div class="db-why">
-      <div class="dw"><i class="fa-solid fa-key"></i><div><b>فهارس فريدة</b><span>تمنع تكرار العمولة أو استرداد الرصيد لنفس الطلب أو شحن المحفظة مرتين.</span></div></div>
-      <div class="dw"><i class="fa-solid fa-calculator"></i><div><b>دقة مالية</b><span>Decimal(18,2) لكل المبالغ، ونسبة عمولة Decimal(9,4).</span></div></div>
-      <div class="dw"><i class="fa-solid fa-clock-rotate-left"></i><div><b>تاريخ كامل</b><span>تاريخ الإنشاء والعكس لكل عمولة ومصروف للمراجعة.</span></div></div>
-      <div class="dw"><i class="fa-solid fa-link-slash"></i><div><b>حذف آمن</b><span>Restrict على السجلات المالية، وحذف منطقي للمنتجات.</span></div></div>
+      <div class="dw"><i class="fa-solid fa-key"></i><div><b>Unique indexes</b><span>Prevent duplicate commission, duplicate credit refunds for the same order, and double wallet top-ups.</span></div></div>
+      <div class="dw"><i class="fa-solid fa-calculator"></i><div><b>Financial precision</b><span>Decimal(18,2) for all amounts, and Decimal(9,4) for the commission rate.</span></div></div>
+      <div class="dw"><i class="fa-solid fa-clock-rotate-left"></i><div><b>Full history</b><span>Creation and reversal timestamps on every commission and expense for auditing.</span></div></div>
+      <div class="dw"><i class="fa-solid fa-link-slash"></i><div><b>Safe deletion</b><span>Restrict on financial records, and soft delete for products.</span></div></div>
     </div>
     <div class="slide-foot"><div><b>TechXpress</b> · Database Design</div><div>10 / 12</div></div>
   </section>
 
   <!-- 11 · TECH & CONSTRAINTS -->
   <section class="slide">
-    <div class="kicker">10 · التقنيات والجاهزية</div>
-    <h2>مكدس تقني <span class="thin">ملتزم بالقيود ومهيأ للنشر</span></h2>
+    <div class="kicker">10 · Tech Stack &amp; Readiness</div>
+    <h2>A tech stack <span class="thin">that respects the constraints and is ready to deploy</span></h2>
     <div class="tech-wrap">
       <div>
-        <div class="tech-group"><h3>الواجهة</h3><div class="chips"><span class="chip"><b>Razor</b> MVC</span><span class="chip">Bootstrap 5</span><span class="chip">jQuery</span><span class="chip">DataTables</span><span class="chip">Toastr</span><span class="chip">RTL / عربي</span></div></div>
-        <div class="tech-group"><h3>الخلفية</h3><div class="chips"><span class="chip">ASP.NET Core <b>8</b></span><span class="chip">EF Core 8</span><span class="chip">LINQ</span><span class="chip">async / await</span><span class="chip">DI</span></div></div>
-        <div class="tech-group"><h3>البيانات والدفع</h3><div class="chips"><span class="chip">SQL Server</span><span class="chip">Identity</span><span class="chip">Stripe <b>Test</b></span><span class="chip">HttpClient</span></div></div>
-        <div class="tech-group"><h3>الجودة</h3><div class="chips"><span class="chip">xUnit</span><span class="chip">Moq</span><span class="chip">SQLite in-memory</span><span class="chip">Serilog</span></div></div>
-        <div class="chips" style="margin-top:4px"><span class="pill"><i class="fa-solid fa-ban red"></i> لا SignalR / Redis / Chart.js</span><span class="pill"><i class="fa-solid fa-ban red"></i> لا AutoMapper / MediatR</span></div>
+        <div class="tech-group"><h3>Frontend</h3><div class="chips"><span class="chip"><b>Razor</b> MVC</span><span class="chip">Bootstrap 5</span><span class="chip">jQuery</span><span class="chip">DataTables</span><span class="chip">Toastr</span><span class="chip">RTL / Arabic</span></div></div>
+        <div class="tech-group"><h3>Backend</h3><div class="chips"><span class="chip">ASP.NET Core <b>8</b></span><span class="chip">EF Core 8</span><span class="chip">LINQ</span><span class="chip">async / await</span><span class="chip">DI</span></div></div>
+        <div class="tech-group"><h3>Data &amp; payments</h3><div class="chips"><span class="chip">SQL Server</span><span class="chip">Identity</span><span class="chip">Stripe <b>Test</b></span><span class="chip">HttpClient</span></div></div>
+        <div class="tech-group"><h3>Quality</h3><div class="chips"><span class="chip">xUnit</span><span class="chip">Moq</span><span class="chip">SQLite in-memory</span><span class="chip">Serilog</span></div></div>
+        <div class="chips" style="margin-top:4px"><span class="pill"><i class="fa-solid fa-ban red"></i> No SignalR / Redis / Chart.js</span><span class="pill"><i class="fa-solid fa-ban red"></i> No AutoMapper / MediatR</span></div>
       </div>
       <div class="deploy">
         <div class="icon-badge" style="margin-bottom:12px"><i class="fa-brands fa-microsoft"></i></div>
-        <h3>جاهزية النشر على Azure</h3>
-        <p>التطبيق مهيأ للنشر على Azure App Service مع Azure SQL، ونقل الأسرار إلى App Settings بدل ملفات الإعداد.</p>
+        <h3>Azure deployment readiness</h3>
+        <p>The application is ready for Azure App Service with Azure SQL, with secrets moved to App Settings instead of configuration files.</p>
         <div class="row"><i class="fa-solid fa-circle-check"></i> App Service (Windows · .NET 8)</div>
         <div class="row"><i class="fa-solid fa-circle-check"></i> Azure SQL + Connection String</div>
-        <div class="row"><i class="fa-solid fa-circle-check"></i> Stripe / Google / Commission في App Settings</div>
-        <div class="row"><i class="fa-solid fa-circle-check"></i> سجلات Serilog على الخادم</div>
-        <div class="row" style="margin-top:12px;color:#8fa2bf"><i class="fa-solid fa-circle-info" style="color:var(--gold)"></i> النشر السحابي يُستكمل عند توفر بيانات الاشتراك.</div>
+        <div class="row"><i class="fa-solid fa-circle-check"></i> Stripe / Google / Commission in App Settings</div>
+        <div class="row"><i class="fa-solid fa-circle-check"></i> Serilog logs on the server</div>
+        <div class="row" style="margin-top:12px;color:#8fa2bf"><i class="fa-solid fa-circle-info" style="color:var(--gold)"></i> Cloud deployment is completed once subscription details are available.</div>
       </div>
     </div>
     <div class="slide-foot"><div><b>TechXpress</b> · Stack &amp; Deployment</div><div>11 / 12</div></div>
@@ -589,35 +589,36 @@
 
   <!-- 12 · CLOSING -->
   <section class="slide">
-    <div class="kicker">11 · العرض الحي والخاتمة</div>
-    <h2>ست دقائق <span class="thin">تُظهر الفكرة كاملة</span></h2>
+    <div class="kicker">11 · Live Demo &amp; Closing</div>
+    <h2>Six minutes <span class="thin">that show the whole idea</span></h2>
     <div class="closing">
       <div>
-        <div class="demo-step"><div class="time">0:00</div><div><b>تسجيل الدخول كعميل</b><span>إظهار رصيد المحفظة وخيارات الشحن وسجل الحركات.</span></div></div>
-        <div class="demo-step"><div class="time">0:45</div><div><b>تصفح وإضافة للسلة</b><span>بحث وفلترة، ثم الانتقال لإتمام الطلب.</span></div></div>
-        <div class="demo-step"><div class="time">1:30</div><div><b>دفع كامل من المحفظة</b><span>اختيار المحافظة، ثم المبلغ المستحق $0.00 دون تحويل إلى Stripe.</span></div></div>
-        <div class="demo-step"><div class="time">2:30</div><div><b>تحليلات لوحة الإدارة</b><span>فلتر السنة، الأكثر مبيعًا، المحافظات، المصروفات وصافي الربح.</span></div></div>
-        <div class="demo-step"><div class="time">3:45</div><div><b>إلغاء الطلب واسترداد الرصيد</b><span>عودة القيمة كاملة إلى محفظة العميل.</span></div></div>
-        <div class="demo-step"><div class="time">5:30</div><div><b>شحن البائع والخلاصة</b><span>تحديث شحن البند ثم ما يميز TechXpress والأسئلة.</span></div></div>
+        <div class="demo-step"><div class="time">0:00</div><div><b>Sign in as a customer</b><span>Show the wallet balance, top-up options, and transaction history.</span></div></div>
+        <div class="demo-step"><div class="time">0:45</div><div><b>Browse and add to cart</b><span>Search and filter, then move on to checkout.</span></div></div>
+        <div class="demo-step"><div class="time">1:30</div><div><b>Pay entirely from the wallet</b><span>Select a governorate, then an amount due of $0.00 with no redirect to Stripe.</span></div></div>
+        <div class="demo-step"><div class="time">2:30</div><div><b>Admin dashboard analytics</b><span>Year filter, best sellers, governorates, expenses, and net profit.</span></div></div>
+        <div class="demo-step"><div class="time">3:45</div><div><b>Cancel the order and refund the credit</b><span>The full value returns to the customer's wallet.</span></div></div>
+        <div class="demo-step"><div class="time">5:30</div><div><b>Vendor shipping and wrap-up</b><span>Update line-item shipping, then what sets TechXpress apart, and questions.</span></div></div>
+        <div style="margin-top:18px;padding-top:13px;border-top:1px dashed rgba(255,255,255,.1);color:#8fa2bf;font-size:11.5px;line-height:1.6">Team: <b style="color:#b9c7de;font-weight:700">Ahmed Alaa El-Din Ahmed, Alaa Essam, Yostina Osama, Wesam Ashraf, Awad Karim</b></div>
       </div>
       <div>
         <div class="card" style="padding:20px 22px">
-          <h3 style="font-size:17px"><i class="fa-solid fa-link gold"></i> روابط التسليم</h3>
+          <h3 style="font-size:17px"><i class="fa-solid fa-link gold"></i> Delivery links</h3>
           <div class="links">
             <div class="link-row"><i class="fa-brands fa-github"></i><span>github.com/ahmadalrudiny/Techxpress_DEPI_Project</span></div>
-            <div class="link-row"><i class="fa-solid fa-file-pdf"></i><span>docs/TechXpress-Documentation.pdf — 58 صفحة</span></div>
-            <div class="link-row"><i class="fa-solid fa-file-lines"></i><span>docs/TechXpress-Presentation.pdf — 12 شريحة</span></div>
-            <div class="link-row"><i class="fa-solid fa-video"></i><span>فيديو العرض التجريبي — 6 إلى 8 دقائق (مرفق)</span></div>
+            <div class="link-row"><i class="fa-solid fa-file-pdf"></i><span>docs/TechXpress-Documentation.pdf — Full documentation</span></div>
+            <div class="link-row"><i class="fa-solid fa-file-lines"></i><span>docs/TechXpress-Presentation.pdf — 12 slides</span></div>
+            <div class="link-row"><i class="fa-solid fa-video"></i><span>Demo video — 6 to 8 minutes (attached)</span></div>
           </div>
         </div>
         <div style="margin-top:18px;padding:15px 17px;border-radius:13px;background:rgba(245,179,1,.08);border:1px solid rgba(245,179,1,.24);font-size:12.5px;line-height:1.7;color:#e7d9a7">
-          <i class="fa-solid fa-lightbulb gold"></i> <b>الرسالة الأخيرة:</b> TechXpress لا يبيع منتجات فقط؛ بل يبني دورة ثقة كاملة بين العميل والبائع والمنصة — دفع آمن، عمولة عادلة، وتعويض قابل لإعادة الاستخدام.
+          <i class="fa-solid fa-lightbulb gold"></i> <b>Final message:</b> TechXpress does not just sell products; it builds a complete cycle of trust between the customer, the vendor, and the platform — secure payment, fair commission, and reusable compensation.
         </div>
-        <div class="thank" style="margin-top:20px">شكرًا <span>لكم</span></div>
-        <div style="color:#8fa2bf;font-size:12.5px">أسئلة؟ · TechXpress — DEPI 2026</div>
+        <div class="thank" style="margin-top:20px">Thank <span>you</span></div>
+        <div style="color:#8fa2bf;font-size:12.5px">Questions? · TechXpress — DEPI 2026</div>
       </div>
     </div>
-    <div class="slide-foot"><div><b>TechXpress</b> · شكرًا</div><div>12 / 12</div></div>
+    <div class="slide-foot"><div><b>TechXpress</b> · Thank You</div><div>12 / 12</div></div>
   </section>
 
 </div>

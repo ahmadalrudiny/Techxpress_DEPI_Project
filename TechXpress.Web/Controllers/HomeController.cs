@@ -37,6 +37,33 @@ public class HomeController : Controller
             return RedirectToAction("Login", "Account", new { returnUrl = Url.Action("Index", "Home") });
         }
 
+        // الأدمن والبائع يذهبان للوحة التحكم مباشرة بدلاً من المتجر
+        if (User.IsInRole("Admin"))
+            return RedirectToAction("Index", "Dashboard", new { area = "Admin" });
+
+        if (User.IsInRole("Vendor"))
+            return RedirectToAction("Index", "VendorDashboard");
+
+        return await StorefrontViewAsync();
+    }
+
+    /// <summary>
+    /// واجهة المتجر للعميل، وتُستخدم أيضاً من زر «زيارة المتجر» للأدمن والبائع
+    /// حتى لا يعيدهم <see cref="Index"/> إلى لوحة التحكم.
+    /// </summary>
+    [HttpGet]
+    public async Task<IActionResult> Store()
+    {
+        if (!User.Identity?.IsAuthenticated ?? true)
+        {
+            return RedirectToAction("Login", "Account", new { returnUrl = Url.Action("Store", "Home") });
+        }
+
+        return await StorefrontViewAsync();
+    }
+
+    private async Task<IActionResult> StorefrontViewAsync()
+    {
         // جلب أحدث 8 منتجات نشطة للعرض في الصفحة الرئيسية
         var (products, totalCount) = await _productService.GetPagedAsync(page: 1, pageSize: 8, sort: "newest");
 
@@ -49,7 +76,7 @@ public class HomeController : Controller
             TotalProducts = totalCount
         };
 
-        return View(viewModel);
+        return View("Index", viewModel);
     }
 
     public IActionResult Privacy()

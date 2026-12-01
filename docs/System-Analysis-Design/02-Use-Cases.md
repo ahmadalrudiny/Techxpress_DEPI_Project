@@ -1,5 +1,7 @@
 # TechXpress: Use Case Diagram & Descriptions
 
+**Team:** Ahmed Alaa El-Din Ahmed, Alaa Essam, Yostina Osama, Wesam Ashraf, Awad Karim
+
 ## 1. Actors
 
 | Actor | Description |
@@ -92,4 +94,4 @@ flowchart LR
 | UC-15 | View Wallet & Financial History | Approved Vendor | Logged in as Vendor |  1. Open Vendor Dashboard. 2. System displays current `WalletBalance` and ledger table of all deposit/withdrawal transactions. | Financial summary displayed |
 | UC-16 | Request Wallet Payout | Approved Vendor | Logged in as Vendor, `WalletBalance` > 0 | . Click "Request Payout". 2. Enter desired amount. 3. System validates amount against available balance. 4. System logs a Withdrawal transaction with status Pending. | Payout request submitted for admin review |
 | UC-17 | Process Vendor Payout Requests | Admin | Logged in as Admin | 1. Open Payout Requests tab. 2. Review pending requests and payout details. 3. Confirm manual bank transfer and Approve, or Reject with reason. 4. If approved, system deducts amount from vendor WalletBalance and marks transaction Completed. | Payout settled, vendor balance updated |
-| UC-18 | Top Up Customer Wallet | Customer | Logged in as Customer | 1. Open “محفظتي”. 2. Choose a quick amount or enter $1–$1,000. 3. System creates a Stripe Checkout session. 4. Customer pays. 5. System verifies the session, credits the wallet once, and logs a WalletTopUp transaction. | Wallet balance increased, ledger updated |
+| UC-18 | Top Up Customer Wallet | Customer | Logged in as Customer | 1. Open “My Wallet”. 2. Choose a quick amount or enter $1–$1,000. 3. System creates a Stripe Checkout session. 4. Customer pays. 5. System verifies the session, credits the wallet once, and logs a WalletTopUp transaction. | Wallet balance increased, ledger updated |
