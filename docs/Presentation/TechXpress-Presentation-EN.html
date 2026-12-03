@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>TechXpress — Presentation (English)</title>
+<link rel="stylesheet" href="presentation.css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+</head>
+<body dir="ltr">
+<div class="deck">
+
+  <!-- 01 COVER -->
+  <section class="slide cover">
+    <div class="cover-grid">
+      <div class="cover-copy">
+        <div class="eyebrow">DEPI Graduation Project · 2026</div>
+        <h1 class="cover-title">Tech<span>X</span>press</h1>
+        <p class="cover-sub">A multi-vendor e-commerce platform built for Egypt.</p>
+        <p class="cover-text">One storefront. Three roles. Secure EGP payments, a reusable wallet, and full operational control — from product discovery to vendor payouts.</p>
+        <div class="chips">
+          <span class="badge gold"><i class="fa-solid fa-code"></i> ASP.NET Core 8</span>
+          <span class="badge blue"><i class="fa-solid fa-database"></i> SQL Server</span>
+          <span class="badge green"><i class="fa-solid fa-credit-card"></i> Stripe EGP</span>
+          <span class="badge"><i class="fa-solid fa-location-dot"></i> 27 governorates</span>
+          <span class="badge"><i class="fa-solid fa-language"></i> Arabic-first</span>
+        </div>
+        <div class="cover-meta">
+          <span><b>3</b> roles</span>
+          <span>·</span>
+          <span><b>27</b> governorates</span>
+          <span>·</span>
+          <span><b>178</b> automated tests</span>
+        </div>
+      </div>
+      <div class="cover-visual">
+        <div class="shot cover-shot">
+          <div class="bar"><i></i><i></i><i></i><span class="url">techxpress.local</span></div>
+          <img src="assets/store.png" alt="TechXpress storefront" />
+        </div>
+        <div class="floating-badge badge-a">
+          <i class="fa-solid fa-shield-halved"></i>
+          <div><b>Stripe</b><span>EGP payments</span></div>
+        </div>
+        <div class="floating-badge badge-b">
+          <i class="fa-solid fa-wallet"></i>
+          <div><b>58,950 EGP</b><span>wallet balance</span></div>
+        </div>
+        <div class="floating-badge badge-c">
+          <i class="fa-solid fa-circle-check"></i>
+          <div><b>178 tests</b><span>all passing</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-foot"><div><b>TechXpress</b> · Graduation Project</div><div class="num">01 / 14</div></div>
+  </section>
+
+  <!-- 02 AT A GLANCE -->
+  <section class="slide light">
+    <div class="slide-head">
+      <div>
+        <div class="eyebrow">01 · At a glance</div>
+        <h2 class="title">One platform. Every moving part.</h2>
+        <p class="subtitle">TechXpress connects customers, vendors, and admins around a single commerce core — with money, orders, and delivery in one place.</p>
+      </div>
+      <div class="big-number">02</div>
+    </div>
+    <div class="grid cols-3">
+      <div class="metric"><div class="m-icon"><i class="fa-solid fa-users-gear"></i></div><div><b>3 roles</b><span>Customer · Vendor · Admin</span></div></div>
+      <div class="metric"><div class="m-icon"><i class="fa-solid fa-map-location-dot"></i></div><div><b>27</b><span>governorates covered</span></div></div>
+      <div class="metric"><div class="m-icon"><i class="fa-solid fa-vial-circle-check"></i></div><div><b>178</b><span>automated tests passing</span></div></div>
+      <div class="metric"><div class="m-icon"><i class="fa-solid fa-sterling-sign"></i></div><div><b>100% EGP</b><span>prices, wallet, payouts</span></div></div>
+      <div class="metric"><div class="m-icon"><i class="fa-solid fa-percent"></i></div><div><b>10%</b><span>platform commission per item</span></div></div>
+      <div class="metric"><div class="m-icon"><i class="fa-solid fa-arrow-up-right-dots"></i></div><div><b>50–50,000</b><span>EGP wallet top-up range</span></div></div>
+    </div>
+    <div class="card mt-20" style="display:flex;align-items:center;justify-content:space-between;gap:20px;">
+      <div>
+        <b style="font-size:14px;">Built with</b>
+        <p style="margin-top:4px;">ASP.NET Core 8 · EF Core · SQL Server · Stripe · Identity · Serilog · xUnit</p>
+      </div>
+      <span class="badge gold"><i class="fa-solid fa-check"></i> CI green</span>
+    </div>
+    <div class="strip-card mt-16">
+      <div><b>New in this release</b><p>EGP everywhere · redesigned wallet top-up · governorate-aware checkout · WhatsApp support</p></div>
+      <span class="badge green"><i class="fa-solid fa-circle-check"></i> Demo-ready</span>
+    </div>
+    <div class="slide-foot"><div><b>TechXpress</b> · At a glance</div><div class="num">02 / 14</div></div>
+  </section>
+
+  <!-- 03 PROBLEM -->
+  <section class="slide">
+    <div class="slide-head">
+      <div>
+        <div class="eyebrow">02 · The problem</div>
+        <h2 class="title">Local commerce is still fragmented.</h2>
+        <p class="subtitle">Customers want trust and speed. Vendors want control. Admins want visibility. Most tools solve only one of those.</p>
+      </div>
+      <div class="big-number">03</div>
+    </div>
+    <div class="grid cols-2">
+      <div class="card">
+        <div class="icon red"><i class="fa-solid fa-triangle-exclamation"></i></div>
+        <h3>What breaks today</h3>
+        <ul class="clean red">
+          <li><strong>Scattered vendors.</strong> No unified storefront, catalog, or profit wallet.</li>
+          <li><strong>Payment dead-ends.</strong> No reusable credit and no instant refund path.</li>
+          <li><strong>Invisible orders.</strong> Customer, vendor, and admin see different truths.</li>
+          <li><strong>Rigid returns.</strong> Cancellations and refunds are hard to track or audit.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="icon green"><i class="fa-solid fa-bullseye"></i></div>
+        <h3>What TechXpress fixes</h3>
+        <ul class="clean green">
+          <li><strong>One storefront.</strong> Approved vendors, one catalog, one checkout.</li>
+          <li><strong>One wallet.</strong> Stripe EGP plus reusable store credit.</li>
+          <li><strong>One timeline.</strong> Checkout, shipping, delivery, return.</li>
+          <li><strong>One control tower.</strong> Revenue, products, governorates, expenses.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="quote">“One trusted system, not five disconnected tools.”</div>
+    <div class="slide-foot"><div><b>TechXpress</b> · The problem</div><div class="num">03 / 14</div></div>
+  </section>
+
+  <!-- 04 SOLUTION -->
+  <section class="slide light">
+    <div class="slide-head">
+      <div>
+        <div class="eyebrow">03 · The solution</div>
+        <h2 class="title">One platform, four pillars.</h2>
+        <p class="subtitle">A complete operating system for a local marketplace — not a collection of screens.</p>
+      </div>
+      <div class="big-number">04</div>
+    </div>
+    <div class="grid cols-4 pillars">
+      <div class="card">
+        <div class="icon"><i class="fa-solid fa-bag-shopping"></i></div>
+        <h3>Storefront</h3>
+        <p>Browse, search, categories, reviews, wishlist, and a persistent cart.</p>
+        <span class="pillar-tag">Customer</span>
+      </div>
+      <div class="card">
+        <div class="icon green"><i class="fa-solid fa-wallet"></i></div>
+        <h3>Payments &amp; Wallet</h3>
+        <p>Stripe EGP checkout, store credit, top-ups, and automatic refunds.</p>
+        <span class="pillar-tag">Money</span>
+      </div>
+      <div class="card">
+        <div class="icon blue"><i class="fa-solid fa-store"></i></div>
+        <h3>Vendor OS</h3>
+        <p>Products, orders, shipping status, wallet, and payout requests.</p>
+        <span class="pillar-tag">Vendor</span>
+      </div>
+      <div class="card">
+        <div class="icon violet"><i class="fa-solid fa-chart-line"></i></div>
+        <h3>Admin Tower</h3>
+        <p>Orders, analytics, expenses, payouts, users, and vendor approvals.</p>
+        <span class="pillar-tag">Admin</span>
+      </div>
+    </div>
+    <div class="shot mt-16 store-hero" style="height:230px;">
+      <div class="bar"><i></i><i></i><i></i><span class="url">techxpress.local</span></div>
+      <img src="assets/store.png" alt="TechXpress storefront" />
+    </div>
+    <div class="slide-foot"><div><b>TechXpress</b> · The solution</div><div class="num">04 / 14</div></div>
+  </section>
+
+  <!-- 05 CUSTOMER JOURNEY -->
+  <section class="slide light">
+    <div class="slide-head">
+      <div>
+        <div class="eyebrow">04 · Customer journey</div>
+        <h2 class="title">From discovery to delivery.</h2>
+        <p class="subtitle">A single flow, with the wallet and governorate built in.</p>
+      </div>
+      <div class="big-number">05</div>
+    </div>
+    <div class="journey">
+      <div class="step"><span class="step-num">01</span><div><b>Discover</b><p>Search, filter, product pages, reviews.</p></div></div>
+      <div class="step"><span class="step-num">02</span><div><b>Cart</b><p>Persistent cart, promo codes, live EGP totals.</p></div></div>
+      <div class="step"><span class="step-num">03</span><div><b>Pay</b><p>Stripe or store credit; pay the rest securely.</p></div></div>
+      <div class="step"><span class="step-num">04</span><div><b>Track</b><p>Status, carrier, tracking, cancel or return.</p></div></div>
+    </div>
+    <div class="grid cols-4 shots-row">
+      <div>
+        <div class="shot"><div class="bar"><i></i><i></i><i></i><span class="url">/products</span></div><img src="assets/products-grid.png" alt="Product grid" /></div>
+        <div class="shot-label"><b>01</b> · Catalog</div>
+      </div>
+      <div>
+        <div class="shot"><div class="bar"><i></i><i></i><i></i><span class="url">/cart</span></div><img src="assets/cart.png" alt="Cart" /></div>
+        <div class="shot-label"><b>02</b> · Cart</div>
+      </div>
+      <div>
+        <div class="shot focus-right"><div class="bar"><i></i><i></i><i></i><span class="url">/checkout</span></div><img src="assets/checkout-wallet.png" alt="Checkout" /></div>
+        <div class="shot-label"><b>03</b> · Checkout</div>
+      </div>
+      <div>
+        <div class="shot"><div class="bar"><i></i><i></i><i></i><span class="url">/profile/orders</span></div><img src="assets/customer-orders.png" alt="Customer orders" /></div>
+        <div class="shot-label"><b>04</b> · Orders</div>
+      </div>
+    </div>
+    <div class="strip-card mt-16">
+      <div><b>Built in at every step</b><p>Governorate-aware delivery · wallet + Stripe · persistent cart · order timeline</p></div>
+      <span class="badge gold"><i class="fa-solid fa-wallet"></i> Wallet-ready checkout</span>
+    </div>
+    <div class="slide-foot"><div><b>TechXpress</b> · Customer journey</div><div class="num">05 / 14</div></div>
+  </section>
+
+  <!-- 06 WALLET -->
+  <section class="slide">
+    <div class="slide-head">
+      <div>
+        <div class="eyebrow">05 · Wallet &amp; payments</div>
+        <h2 class="title">A wallet that makes refunds feel instant.</h2>
+        <p class="subtitle">Top up once. Reuse the balance across orders. Refunds land back in the wallet — not in a support queue.</p>
+      </div>
+      <div class="big-number">06</div>
+    </div>
+    <div class="wallet-grid">
+      <div class="shot tall focus-right">
+        <div class="bar"><i></i><i></i><i></i><span class="url">/profile/credit</span></div>
+        <img src="assets/credit.png" alt="Wallet top-up" />
+      </div>
+      <div class="wallet-flow">
+        <div class="flow-row"><div class="f-icon"><i class="fa-solid fa-plus"></i></div><div><b>Top up with Stripe</b><span>50–50,000 EGP. Quick presets: 500 / 1,000 / 2,500 / 5,000.</span></div></div>
+        <div class="flow-row"><div class="f-icon"><i class="fa-solid fa-scale-balanced"></i></div><div><b>1 EGP = 1 credit</b><span>Prices and wallet share one currency — no conversion friction.</span></div></div>
+        <div class="flow-row"><div class="f-icon"><i class="fa-solid fa-cart-shopping"></i></div><div><b>Pay at checkout</b><span>Use any available balance; pay the remainder with Stripe.</span></div></div>
+        <div class="flow-row"><div class="f-icon"><i class="fa-solid fa-rotate-left"></i></div><div><b>Refunds return to wallet</b><span>Cancellations and returns credit the customer automatically.</span></div></div>
+        <div class="ledger">
+          <div class="l-head"><span>Live ledger — demo</span><span>Balance</span></div>
+          <div class="l-row"><span>Top-up · Stripe</span><b class="pos">+50,000</b><span class="bal">50,000</span></div>
+          <div class="l-row"><span>Order #1001 · wallet</span><b class="neg">−25,000</b><span class="bal">25,000</span></div>
+          <div class="l-row"><span>Order #1005 · refund</span><b class="pos">+33,950</b><span class="bal">58,950</span></div>
+        </div>
+        <div class="chips">
+          <span class="badge green"><i class="fa-solid fa-shield-halved"></i> Stripe EGP</span>
+          <span class="badge"><i class="fa-solid fa-bolt"></i> Webhook-confirmed</span>
+          <span class="badge"><i class="fa-solid fa-list-check"></i> Auditable ledger</span>
+        </div>
+      </div>
+    </div>
+    <div class="slide-foot"><div><b>TechXpress</b> · Wallet &amp; payments</div><div class="num">06 / 14</div></div>
+  </section>
+
+  <!-- 07 GOVERNORATES -->
+  <section class="slide light">
+    <div class="slide-head">
+      <div>
+        <div class="eyebrow">06 · Governorates &amp; delivery</div>
+        <h2 class="title">Built for Egypt, governorate by governorate.</h2>
+        <p class="subtitle">The governorate is captured at registration and checkout, then used for delivery and demand analytics.</p>
+      </div>
+      <div class="big-number">07</div>
+    </div>
+    <div class="two-col">
+      <div class="shot tall focus-right">
+        <div class="bar"><i></i><i></i><i></i><span class="url">/checkout</span></div>
+        <img src="assets/checkout-wallet.png" alt="Checkout with governorate" />
+      </div>
+      <div class="region-card">
+        <div class="region-hero">
+          <div class="big">27</div>
+          <div><b>governorates covered</b><span>One address model from signup to delivery.</span></div>
+        </div>
+        <div class="bar-row"><span>Cairo</span><div class="bar"><i style="width:100%"></i></div><b>77,400</b></div>
+        <div class="bar-row"><span>Alexandria</span><div class="bar"><i style="width:71%"></i></div><b>54,950</b></div>
+        <div class="bar-row"><span>Giza</span><div class="bar"><i style="width:49%"></i></div><b>37,710</b></div>
+        <div class="bar-row"><span>Dakahlia</span><div class="bar"><i style="width:58%"></i></div><b>44,950</b></div>
+        <div class="ship-line">
+          <span class="pill">Pending</span><span class="arrow">→</span>
+          <span class="pill">Preparing</span><span class="arrow">→</span>
+          <span class="pill">Shipped</span><span class="arrow">→</span>
+          <span class="pill">Delivered</span>
+        </div>
+        <div class="card" style="padding:14px 15px;">
+          <h3 style="font-size:12px;"><i class="fa-solid fa-chart-simple gold"></i> Analytics by region</h3>
+          <p>Revenue, order count, and product demand grouped by governorate — with highest and lowest regions surfaced automatically.</p>
+        </div>
+      </div>
+    </div>
+    <div class="slide-foot"><div><b>TechXpress</b> · Governorates &amp; delivery</div><div class="num">07 / 14</div></div>
+  </section>
+
+  <!-- 08 VENDOR -->
+  <section class="slide">
+    <div class="slide-head">
+      <div>
+        <div class="eyebrow">07 · Vendor experience</div>
+        <h2 class="title">A vendor operating system, not a dashboard.</h2>
+        <p class="subtitle">Vendors manage the full loop: catalog, orders, shipping, wallet, and payouts.</p>
+      </div>
+      <div class="big-number">08</div>
+    </div>
+    <div class="two-col" style="grid-template-columns:1.2fr .8fr;">
+      <div class="shot tall">
+        <div class="bar"><i></i><i></i><i></i><span class="url">/vendor-dashboard</span></div>
+        <img src="assets/vendor-dashboard.png" alt="Vendor dashboard" />
+      </div>
+      <div class="list-tight">
+        <div class="callout"><b><i class="fa-solid fa-box"></i> Product control</b><span>Create, edit, activate, and track stock — with vendor-owned catalog entries.</span></div>
+        <div class="callout"><b><i class="fa-solid fa-truck-fast"></i> Order fulfillment</b><span>See paid orders, prepare shipments, add carrier and tracking number.</span></div>
+        <div class="callout"><b><i class="fa-solid fa-wallet"></i> Wallet &amp; payouts</b><span>Watch earnings, request withdrawals, and see admin decisions.</span></div>
+        <div class="callout"><b><i class="fa-solid fa-credit-card"></i> Store credit visibility</b><span>Know when an order is paid partly by the customer's wallet.</span></div>
+        <div class="callout"><b><i class="fa-solid fa-list-check"></i> Payout lifecycle</b><span>Request → admin review → approval or rejection → wallet ledger update.</span></div>
+        <div class="kpi-row">
+          <span class="badge"><i class="fa-solid fa-box"></i> 4 demo products</span>
+          <span class="badge"><i class="fa-solid fa-receipt"></i> 5 demo orders</span>
+          <span class="badge green"><i class="fa-solid fa-wallet"></i> 136,825 EGP wallet</span>
+        </div>
+      </div>
+    </div>
+    <div class="slide-foot"><div><b>TechXpress</b> · Vendor experience</div><div class="num">08 / 14</div></div>
+  </section>
+
+  <!-- 09 ADMIN -->
+  <section class="slide light">
+    <div class="slide-head">
+      <div>
+        <div class="eyebrow">08 · Admin control tower</div>
+        <h2 class="title">The whole marketplace in one control tower.</h2>
+        <p class="subtitle">Live KPIs, order operations, governorate demand, expenses, payouts, and users — without switching tools.</p>
+      </div>
+      <div class="big-number">09</div>
+    </div>
+    <div class="admin-grid">
+      <div class="shot tall">
+        <div class="bar"><i></i><i></i><i></i><span class="url">/admin/dashboard</span></div>
+        <img src="assets/admin-dashboard.png" alt="Admin dashboard" />
+      </div>
+      <div class="admin-callouts">
+        <div class="callout"><b><i class="fa-solid fa-chart-pie"></i> Live KPIs</b><span>Confirmed sales, platform commission, net profit, expenses, and wallet liabilities.</span></div>
+        <div class="callout"><b><i class="fa-solid fa-ranking-star"></i> Top products</b><span>Ranked by units and revenue, with share of total sales.</span></div>
+        <div class="callout"><b><i class="fa-solid fa-map-location-dot"></i> Governorate demand</b><span>Highest and lowest regions at a glance, ready for logistics decisions.</span></div>
+        <div class="callout"><b><i class="fa-solid fa-money-bill-transfer"></i> Money operations</b><span>Operating expenses, vendor withdrawal requests, approvals, and rejections.</span></div>
+        <div class="module-pills">
+          <span class="badge">Orders</span><span class="badge">Analytics</span><span class="badge">Expenses</span>
+          <span class="badge">Payouts</span><span class="badge">Users</span><span class="badge">Vendor requests</span>
+        </div>
+        <span class="badge gold"><i class="fa-solid fa-chart-line"></i> 170,060 EGP confirmed sales · demo</span>
+      </div>
+    </div>
+    <div class="slide-foot"><div><b>TechXpress</b> · Admin control tower</div><div class="num">09 / 14</div></div>
+  </section>
+
+  <!-- 10 ARCHITECTURE -->
+  <section class="slide">
+    <div class="slide-head">
+      <div>
+        <div class="eyebrow">09 · Architecture</div>
+        <h2 class="title">Clean architecture, production habits.</h2>
+        <p class="subtitle">Thin controllers, testable services, and a data layer that owns the money rules.</p>
+      </div>
+      <div class="big-number">10</div>
+    </div>
+    <div class="two-col" style="grid-template-columns:1.05fr .95fr;">
+      <div class="arch">
+        <div class="layer"><div class="l-tag">Web</div><div><b>ASP.NET Core MVC</b><span>Razor views, Areas, Identity, Serilog</span></div></div>
+        <div class="arch-arrow">▼</div>
+        <div class="layer"><div class="l-tag">Services</div><div><b>Business logic</b><span>Orders, payments, wallet, analytics</span></div></div>
+        <div class="arch-arrow">▼</div>
+        <div class="layer"><div class="l-tag">Data</div><div><b>EF Core + repositories</b><span>Unit of Work, migrations, transactions</span></div></div>
+        <div class="arch-arrow">▼</div>
+        <div class="layer"><div class="l-tag">SQL Server</div><div><b>Relational persistence</b><span>Schema, indexes, constraints</span></div></div>
+        <div class="arch-code">Controller → Service → Unit of Work → Repository → SQL Server</div>
+      </div>
+      <div class="arch-side">
+        <div class="eng-card"><b><i class="fa-solid fa-cubes gold"></i> DTOs at the boundary</b><span>Views stay thin; services stay testable.</span></div>
+        <div class="eng-card"><b><i class="fa-solid fa-layer-group gold"></i> Repository + Unit of Work</b><span>One transaction boundary per use case.</span></div>
+        <div class="eng-card"><b><i class="fa-solid fa-code-branch gold"></i> EF Core migrations</b><span>Schema and data changes are versioned.</span></div>
+        <div class="eng-card"><b><i class="fa-solid fa-flask-vial gold"></i> xUnit quality gate</b><span>178 tests across data and services.</span></div>
+        <div class="eng-card"><b><i class="fa-solid fa-credit-card gold"></i> Stripe integration</b><span>Payment intents + webhook confirmation.</span></div>
+      </div>
+    </div>
+    <div class="slide-foot"><div><b>TechXpress</b> · Architecture</div><div class="num">10 / 14</div></div>
+  </section>
+
+  <!-- 11 DATA MODEL -->
+  <section class="slide light">
+    <div class="slide-head">
+      <div>
+        <div class="eyebrow">10 · Data model</div>
+        <h2 class="title">A schema that supports money movement.</h2>
+        <p class="subtitle">Every order, wallet entry, refund, commission, and expense has a home.</p>
+      </div>
+      <div class="big-number">11</div>
+    </div>
+    <div class="entity-grid">
+      <div class="entity"><b><i class="fa-solid fa-user"></i> ApplicationUser</b><span>Roles, governorate, cart, store credit.</span><div class="fields"><em>Id</em><em>Governorate</em><em>CartJson</em><em>StoreCreditBalance</em></div></div>
+      <div class="entity"><b><i class="fa-solid fa-store"></i> Vendor</b><span>Store identity, approval status, wallet.</span><div class="fields"><em>StoreName</em><em>Status</em><em>WalletBalance</em></div></div>
+      <div class="entity"><b><i class="fa-solid fa-box"></i> Product</b><span>EGP price, stock, category, vendor.</span><div class="fields"><em>Price</em><em>StockQuantity</em><em>VendorId</em></div></div>
+      <div class="entity"><b><i class="fa-solid fa-receipt"></i> Order</b><span>Total, status, governorate, Stripe session.</span><div class="fields"><em>TotalAmount</em><em>Status</em><em>StoreCreditUsed</em><em>ShippingGovernorate</em></div></div>
+      <div class="entity"><b><i class="fa-solid fa-list-check"></i> OrderDetail</b><span>Unit price, shipping status, vendor, tracking.</span><div class="fields"><em>UnitPrice</em><em>ShippingStatus</em><em>TrackingNumber</em></div></div>
+      <div class="entity"><b><i class="fa-solid fa-coins"></i> Money trail</b><span>Wallet, store credit, earnings, expenses.</span><div class="fields"><em>WalletTransaction</em><em>StoreCreditTransaction</em><em>PlatformEarning</em><em>PlatformExpense</em></div></div>
+    </div>
+    <div class="card mt-16" style="display:flex;align-items:flex-start;gap:14px;">
+      <div class="icon" style="margin:0;"><i class="fa-solid fa-database"></i></div>
+      <div>
+        <h3 style="margin-bottom:4px;">One migration converted every stored amount to EGP</h3>
+        <p><span class="latin">20261202172358_ConvertPricesToEgp</span> multiplied products, orders, order details, earnings, expenses, store credit, vendor wallets, and wallet transactions by 50 — a fixed 1 USD = 50 EGP conversion for existing data.</p>
+      </div>
+    </div>
+    <div class="grid cols-3 mini-cards mt-16">
+      <div class="card"><div class="icon green"><i class="fa-solid fa-arrows-rotate"></i></div><h3>Atomic money changes</h3><p>Wallet, order, and earnings update inside one unit of work.</p></div>
+      <div class="card"><div class="icon blue"><i class="fa-solid fa-list-check"></i></div><h3>Audit-ready ledger</h3><p>Every credit and debit stores a balance-after snapshot.</p></div>
+      <div class="card"><div class="icon violet"><i class="fa-solid fa-code-branch"></i></div><h3>Versioned schema</h3><p>EF Core migrations keep local and demo databases aligned.</p></div>
+    </div>
+    <div class="slide-foot"><div><b>TechXpress</b> · Data model</div><div class="num">11 / 14</div></div>
+  </section>
+
+  <!-- 12 SECURITY -->
+  <section class="slide">
+    <div class="slide-head">
+      <div>
+        <div class="eyebrow">11 · Security &amp; quality</div>
+        <h2 class="title">Trust is a feature.</h2>
+        <p class="subtitle">Identity, authorization, and payment security are part of the product — not an afterthought.</p>
+      </div>
+      <div class="big-number">12</div>
+    </div>
+    <div class="two-col" style="grid-template-columns:1.12fr .88fr;">
+      <div class="grid cols-2 security-cards">
+        <div class="card"><div class="icon"><i class="fa-solid fa-id-badge"></i></div><h3>Identity &amp; roles</h3><p>Customer, Vendor, Admin with role-based experiences.</p></div>
+        <div class="card"><div class="icon blue"><i class="fa-solid fa-lock"></i></div><h3>Authorization</h3><p>Role-protected routes, areas, and vendor-owned data.</p></div>
+        <div class="card"><div class="icon green"><i class="fa-solid fa-shield-halved"></i></div><h3>Anti-forgery</h3><p>CSRF tokens on state-changing forms and checkout actions.</p></div>
+        <div class="card"><div class="icon violet"><i class="fa-solid fa-credit-card"></i></div><h3>PCI via Stripe</h3><p>Card data never touches the application; Stripe hosts payment.</p></div>
+        <div class="card"><div class="icon red"><i class="fa-solid fa-key"></i></div><h3>Secrets management</h3><p>Keys stay in user secrets or environment variables — never source.</p></div>
+        <div class="card"><div class="icon"><i class="fa-solid fa-check-double"></i></div><h3>Validation</h3><p>Server-side checks, safe redirects, and guarded money flows.</p></div>
+      </div>
+      <div class="quality-panel">
+        <div class="q-big">178</div>
+        <div class="q-label">automated tests passing</div>
+        <div class="quality-list">
+          <div class="q-row"><span>Data tests</span><b>17</b></div>
+          <div class="q-row"><span>Service tests</span><b>161</b></div>
+          <div class="q-row"><span>Build warnings</span><b>0</b></div>
+          <div class="q-row"><span>Build errors</span><b>0</b></div>
+          <div class="q-row"><span>CI pipeline</span><b class="green">Green</b></div>
+        </div>
+        <div class="mt-16"><span class="badge green"><i class="fa-solid fa-circle-check"></i> Ready to demo</span></div>
+      </div>
+    </div>
+    <div class="slide-foot"><div><b>TechXpress</b> · Security &amp; quality</div><div class="num">12 / 14</div></div>
+  </section>
+
+  <!-- 13 DEMO FLOW -->
+  <section class="slide light">
+    <div class="slide-head">
+      <div>
+        <div class="eyebrow">12 · Demo flow</div>
+        <h2 class="title">A seven-minute demo that tells the whole story.</h2>
+        <p class="subtitle">Follow the money and the order from registration to admin analytics.</p>
+      </div>
+      <div class="big-number">13</div>
+    </div>
+    <div class="demo-grid">
+      <div class="demo-steps">
+        <div class="demo-step"><span class="n">01</span><div><b>Register with governorate</b><span>Customer or vendor; governorate captured at signup.</span></div></div>
+        <div class="demo-step"><span class="n">02</span><div><b>Browse and filter products</b><span>Search, category, price, stock, and vendor.</span></div></div>
+        <div class="demo-step"><span class="n">03</span><div><b>Add to cart with promo</b><span>Persistent cart, live EGP totals, discount code.</span></div></div>
+        <div class="demo-step"><span class="n">04</span><div><b>Checkout with wallet</b><span>Governorate, address, store credit, remainder by Stripe.</span></div></div>
+        <div class="demo-step"><span class="n">05</span><div><b>Pay with Stripe EGP</b><span>Redirect, confirm, and create one order — no duplicates.</span></div></div>
+        <div class="demo-step"><span class="n">06</span><div><b>Track order or request return</b><span>Status, carrier, tracking, cancel or return.</span></div></div>
+        <div class="demo-step"><span class="n">07</span><div><b>Vendor ships, requests payout</b><span>Carrier + tracking; wallet ledger and admin approval.</span></div></div>
+        <div class="demo-step"><span class="n">08</span><div><b>Admin reviews analytics</b><span>Sales, commission, expenses, governorate demand.</span></div></div>
+      </div>
+      <div class="demo-shots">
+        <div>
+          <div class="shot focus-left"><div class="bar"><i></i><i></i><i></i><span class="url">/account/register</span></div><img src="assets/register.png" alt="Register" /></div>
+          <div class="shot-label">01 · Governorate-aware onboarding</div>
+        </div>
+        <div>
+          <div class="shot focus-right"><div class="bar"><i></i><i></i><i></i><span class="url">/checkout</span></div><img src="assets/checkout-wallet.png" alt="Checkout" /></div>
+          <div class="shot-label">02 · Wallet + Stripe at checkout</div>
+        </div>
+        <div>
+          <div class="shot"><div class="bar"><i></i><i></i><i></i><span class="url">/admin/analytics</span></div><img src="assets/admin-analytics.png" alt="Admin analytics" /></div>
+          <div class="shot-label">03 · Governorate and product analytics</div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-foot"><div><b>TechXpress</b> · Demo flow</div><div class="num">13 / 14</div></div>
+  </section>
+
+  <!-- 14 THANK YOU -->
+  <section class="slide">
+    <div class="slide-head">
+      <div>
+        <div class="eyebrow">13 · What's next</div>
+        <h2 class="title">Ship the next chapter.</h2>
+        <p class="subtitle">The core is working. The next step is production readiness and reach.</p>
+      </div>
+      <div class="big-number">14</div>
+    </div>
+    <div class="roadmap">
+      <div class="card"><div class="icon green"><i class="fa-solid fa-credit-card"></i></div><h3>Production Stripe EGP</h3><p>Live EGP account, production keys, and a real end-to-end top-up test.</p></div>
+      <div class="card"><div class="icon blue"><i class="fa-solid fa-envelope"></i></div><h3>Email &amp; SMS</h3><p>Order confirmations, shipping updates, and refund notifications.</p></div>
+      <div class="card"><div class="icon violet"><i class="fa-solid fa-mobile-screen"></i></div><h3>Mobile app</h3><p>A companion experience for customers and vendors.</p></div>
+      <div class="card"><div class="icon"><i class="fa-solid fa-language"></i></div><h3>Bilingual UI</h3><p>Full English and Arabic switch across the storefront and dashboards.</p></div>
+      <div class="card"><div class="icon"><i class="fa-solid fa-chart-column"></i></div><h3>Vendor analytics</h3><p>Deeper product, conversion, and payout insights for vendors.</p></div>
+      <div class="card"><div class="icon red"><i class="fa-solid fa-money-bill-transfer"></i></div><h3>Automated payouts</h3><p>Hands-off settlement with reconciliation and audit trails.</p></div>
+    </div>
+    <div class="closing">
+      <div>
+        <h2>Thank you.</h2>
+        <p>TechXpress — commerce that works for everyone.</p>
+      </div>
+      <a class="repo-link" href="https://github.com/ahmadalrudiny/Techxpress_DEPI_Project" target="_blank" rel="noopener">
+        <i class="fa-brands fa-github"></i> github.com/ahmadalrudiny/Techxpress_DEPI_Project
+      </a>
+    </div>
+    <div class="slide-foot"><div><b>TechXpress</b> · Thank you</div><div class="num">14 / 14</div></div>
+  </section>
+
+</div>
+</body>
+</html>

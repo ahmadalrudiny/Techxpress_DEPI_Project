@@ -3,7 +3,7 @@
 **المدة المستهدفة:** 6–7 دقائق  
 **الرابط المحلي:** `http://localhost:5163`  
 **نمط العرض:** عربي RTL — سطح مكتب بعرض 1440px  
-**النسخة الاحتياطية:** فيديو مسجّل + `docs/TechXpress-Presentation.pdf`
+**النسخة الاحتياطية:** فيديو مسجّل + `docs/TechXpress-Presentation-AR.pdf` (أو `TechXpress-Presentation-EN.pdf`)
 
 ---
 
@@ -149,7 +149,7 @@ dotnet run --project TechXpress.Web
 ```powershell
 Get-Process TechXpress.Web -ErrorAction SilentlyContinue | Stop-Process -Force
 ```
-- أرفق الفيديو و`TechXpress-Presentation.pdf` مع روابط التسليم.
+- أرفق الفيديو و`TechXpress-Presentation-AR.pdf` (و`TechXpress-Presentation-EN.pdf`) مع روابط التسليم.
 
 ---
 

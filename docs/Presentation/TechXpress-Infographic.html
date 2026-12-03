@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=2560, initial-scale=1" />
+<title>TechXpress — DEPI Project Infographic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+<style>
+  :root{
+    --ink:#0B1B3A;
+    --ink-2:#20345C;
+    --muted:#5C6C86;
+    --line:rgba(11,27,58,.10);
+    --card:rgba(255,255,255,.84);
+    --blue:#1D4ED8;
+    --purple:#7C3AED;
+    --cyan:#06B6D4;
+    --orange:#F97316;
+    --green:#10B981;
+    --gold:#F59E0B;
+    --shadow:0 24px 70px rgba(11,27,58,.10);
+    --shadow-soft:0 12px 34px rgba(11,27,58,.08);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:#EEF3FB;}
+  body{
+    width:2560px;
+    height:1440px;
+    overflow:hidden;
+    color:var(--ink);
+    font-family:'Manrope',Segoe UI,Tahoma,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .canvas{
+    position:relative;
+    width:2560px;
+    height:1440px;
+    overflow:hidden;
+    background:
+      radial-gradient(circle at 9% 12%, rgba(34,211,238,.18), transparent 28%),
+      radial-gradient(circle at 92% 7%, rgba(124,58,237,.15), transparent 30%),
+      radial-gradient(circle at 84% 96%, rgba(249,115,22,.11), transparent 30%),
+      radial-gradient(circle at 18% 92%, rgba(16,185,129,.10), transparent 26%),
+      linear-gradient(135deg,#F9FBFF 0%,#EEF3FB 52%,#F8FAFF 100%);
+  }
+  .canvas::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background-image:
+      linear-gradient(rgba(11,27,58,.035) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(11,27,58,.035) 1px,transparent 1px);
+    background-size:48px 48px;
+    mask-image:linear-gradient(to bottom,rgba(0,0,0,.55),transparent 72%);
+    pointer-events:none;
+  }
+  .topbar{
+    position:absolute;left:0;right:0;top:0;height:10px;z-index:20;
+    background:linear-gradient(90deg,var(--cyan),var(--blue) 34%,var(--purple) 64%,var(--orange));
+  }
+  .blob{position:absolute;border-radius:50%;filter:blur(2px);pointer-events:none;opacity:.55;}
+  .blob-a{width:520px;height:520px;left:-220px;top:-210px;background:radial-gradient(circle,rgba(34,211,238,.34),transparent 66%);}
+  .blob-b{width:560px;height:560px;right:-240px;top:-250px;background:radial-gradient(circle,rgba(124,58,237,.24),transparent 66%);}
+  .blob-c{width:560px;height:560px;right:-260px;bottom:-280px;background:radial-gradient(circle,rgba(249,115,22,.18),transparent 66%);}
+  .blob-d{width:480px;height:480px;left:-220px;bottom:-240px;background:radial-gradient(circle,rgba(16,185,129,.16),transparent 66%);}
+
+  /* ---------- header ---------- */
+  .header{position:absolute;left:96px;top:52px;width:2368px;height:202px;z-index:4;}
+  .brand{position:absolute;left:0;top:-8px;width:410px;height:132px;display:flex;align-items:center;gap:18px;}
+  .brand-logo{
+    width:132px;height:132px;border-radius:26px;flex:0 0 132px;
+    background:#fff;border:1px solid rgba(11,27,58,.10);
+    box-shadow:0 16px 34px rgba(11,27,58,.13), inset 0 1px 0 rgba(255,255,255,.9);
+    display:flex;align-items:center;justify-content:center;padding:10px;
+  }
+  .brand-logo img{width:100%;height:100%;object-fit:contain;display:block;}
+  .brand-copy{min-width:0;}
+  .brand-copy .depi{font-family:'Sora',sans-serif;font-size:31px;font-weight:800;line-height:1;letter-spacing:.01em;}
+  .brand-copy .desc{margin-top:7px;font-size:11.5px;font-weight:700;letter-spacing:.145em;text-transform:uppercase;color:var(--muted);white-space:nowrap;}
+  .track-chip{
+    display:inline-flex;align-items:center;gap:9px;margin-top:10px;padding:6px 11px;border-radius:999px;
+    background:rgba(34,211,238,.12);border:1px solid rgba(6,182,212,.28);color:#0E4B63;
+    font-size:12.5px;font-weight:800;letter-spacing:.01em;
+  }
+  .track-chip i{color:var(--cyan);font-size:12px;}
+
+  .title-block{position:absolute;left:430px;top:-8px;width:1190px;}
+  .eyebrow{
+    display:flex;align-items:center;gap:12px;
+    font-size:13px;font-weight:800;letter-spacing:.19em;text-transform:uppercase;color:var(--blue);
+  }
+  .eyebrow::before{content:"";width:34px;height:3px;border-radius:99px;background:linear-gradient(90deg,var(--orange),var(--gold));}
+  h1{
+    margin:12px 0 5px;font-family:'Sora',sans-serif;font-size:94px;line-height:.94;letter-spacing:-.055em;
+    background:linear-gradient(110deg,#0B1B3A 20%,#173A73 47%,#1D4ED8 72%,#7C3AED 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  h1 .dot{color:var(--orange);-webkit-text-fill-color:var(--orange);}
+  .subtitle{font-size:29px;line-height:1.16;font-weight:700;color:var(--ink-2);letter-spacing:-.015em;}
+  .summary{margin-top:12px;width:1070px;font-size:19px;line-height:1.42;font-weight:500;color:var(--muted);}
+  .summary b{color:var(--ink);font-weight:800;}
+
+  .metrics{position:absolute;right:0;top:3px;width:690px;display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .metric{
+    height:92px;border-radius:20px;background:var(--card);border:1px solid var(--line);
+    box-shadow:var(--shadow-soft);backdrop-filter:blur(16px);
+    display:flex;align-items:center;gap:14px;padding:0 18px;overflow:hidden;position:relative;
+  }
+  .metric::after{content:"";position:absolute;right:-26px;top:-26px;width:84px;height:84px;border-radius:50%;background:var(--soft,rgba(29,78,216,.08));}
+  .metric .m-icon{
+    width:44px;height:44px;border-radius:13px;flex:0 0 44px;display:flex;align-items:center;justify-content:center;
+    color:var(--accent,var(--blue));background:var(--soft,rgba(29,78,216,.09));font-size:17px;
+  }
+  .metric .m-copy{position:relative;z-index:1;min-width:0;}
+  .metric .num{font-family:'Sora',sans-serif;font-size:39px;line-height:1;font-weight:800;letter-spacing:-.04em;color:var(--ink);}
+  .metric .lbl{margin-top:5px;font-size:10.5px;line-height:1.18;font-weight:800;letter-spacing:.085em;text-transform:uppercase;color:var(--muted);white-space:nowrap;}
+  .m-blue{--accent:var(--blue);--soft:rgba(29,78,216,.09);}
+  .m-cyan{--accent:#0891B2;--soft:rgba(6,182,212,.11);}
+  .m-purple{--accent:var(--purple);--soft:rgba(124,58,237,.10);}
+  .m-orange{--accent:var(--orange);--soft:rgba(249,115,22,.11);}
+
+  /* ---------- roadmap ---------- */
+  .section-label{
+    position:absolute;left:96px;top:276px;width:2368px;display:flex;align-items:center;gap:18px;
+    font-size:12.5px;font-weight:800;letter-spacing:.21em;text-transform:uppercase;color:var(--blue);
+  }
+  .section-label .line{width:118px;height:2px;border-radius:99px;background:linear-gradient(90deg,var(--blue),rgba(29,78,216,0));}
+  .section-label .note{margin-left:auto;font-size:12.5px;letter-spacing:.02em;text-transform:none;font-weight:600;color:var(--muted);}
+  .section-label .note b{color:var(--ink);}
+
+  .roadmap-line{
+    position:absolute;left:150px;top:345px;width:2260px;height:3px;border-radius:99px;
+    background:linear-gradient(90deg,var(--orange),var(--cyan) 18%,var(--purple) 42%,var(--blue) 63%,var(--green) 82%,var(--gold));
+    opacity:.38;
+  }
+  .road-arrows{position:absolute;left:0;top:337px;width:2560px;height:18px;z-index:2;pointer-events:none;}
+  .road-arrows i{position:absolute;top:0;transform:translateX(-50%);font-size:15px;color:rgba(29,78,216,.55);}
+  .roadmap{
+    position:absolute;left:96px;top:313px;width:2368px;
+    display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:28px;
+    z-index:3;
+  }
+  .stage{position:relative;padding-top:73px;}
+  .node{
+    position:absolute;left:50%;top:0;transform:translateX(-50%);
+    width:64px;height:64px;border-radius:50%;background:#fff;border:2px solid var(--accent);
+    display:flex;align-items:center;justify-content:center;z-index:5;
+    box-shadow:0 10px 26px rgba(11,27,58,.12), 0 0 0 7px rgba(255,255,255,.78);
+    color:var(--accent);font-family:'Sora',sans-serif;font-size:15px;font-weight:800;letter-spacing:.01em;
+  }
+  .node::after{content:"";position:absolute;left:50%;top:100%;transform:translateX(-50%);width:2px;height:9px;background:var(--accent);opacity:.55;}
+  .card{
+    position:relative;height:440px;border-radius:24px;background:var(--card);border:1px solid var(--line);
+    box-shadow:var(--shadow);backdrop-filter:blur(18px);padding:27px 25px 24px;overflow:hidden;
+    display:flex;flex-direction:column;
+  }
+  .card::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:linear-gradient(90deg,var(--accent),rgba(255,255,255,0));}
+  .card::after{
+    content:"";position:absolute;right:-60px;top:-70px;width:190px;height:190px;border-radius:50%;
+    background:radial-gradient(circle,var(--soft),transparent 68%);pointer-events:none;
+  }
+  .card-head{display:flex;align-items:center;gap:14px;position:relative;z-index:1;}
+  .card-icon{
+    width:54px;height:54px;border-radius:16px;flex:0 0 54px;display:flex;align-items:center;justify-content:center;
+    color:var(--accent);background:var(--soft);border:1px solid var(--line-strong);font-size:21px;
+  }
+  .kicker{font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);line-height:1.15;}
+  .card h3{margin:4px 0 0;font-family:'Sora',sans-serif;font-size:28px;line-height:1.02;letter-spacing:-.035em;color:var(--ink);}
+  .card-body{position:relative;z-index:1;margin-top:18px;flex:1;min-height:0;display:flex;flex-direction:column;}
+  .clean,.chips,.mini-stack,.timeline,.checklist{flex:0 0 auto;}
+
+  .clean{list-style:none;margin:0;padding:0;display:grid;gap:14px;}
+  .clean li{position:relative;padding-left:23px;font-size:19px;line-height:1.34;font-weight:600;color:var(--ink-2);}
+  .clean li::before{content:"";position:absolute;left:0;top:8px;width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--soft);}
+  .clean li b{color:var(--ink);font-weight:800;}
+
+  .chips{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
+  .chip{
+    min-height:57px;border-radius:14px;background:rgba(124,58,237,.055);border:1px solid rgba(124,58,237,.13);
+    padding:9px 10px;display:flex;align-items:center;gap:9px;font-size:14px;font-weight:800;line-height:1.14;color:var(--ink-2);
+  }
+  .chip i{flex:0 0 17px;width:17px;text-align:center;color:var(--purple);font-size:15px;}
+  .feature-note,.card-note{margin-top:auto;padding-top:13px;border-top:1px dashed rgba(11,27,58,.13);font-size:12.5px;line-height:1.3;font-weight:700;color:var(--muted);}
+  .feature-note b,.card-note b{color:var(--ink);}
+  .card-note b{color:var(--accent);}
+
+  .mini-stack{display:grid;gap:8px;}
+  .mini-layer{
+    height:52px;border-radius:12px;background:rgba(29,78,216,.055);border:1px solid rgba(29,78,216,.12);
+    display:flex;align-items:center;gap:10px;padding:0 12px;
+  }
+  .mini-layer .ml-icon{width:25px;height:25px;border-radius:8px;background:rgba(29,78,216,.10);color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:11px;flex:0 0 25px;}
+  .mini-layer b{display:block;font-size:13.5px;line-height:1.1;font-weight:800;color:var(--ink);}
+  .mini-layer span{display:block;margin-top:2px;font-size:10.5px;line-height:1.15;font-weight:600;color:var(--muted);}
+  .stack-note{margin-top:auto;padding-top:12px;border-top:1px dashed rgba(11,27,58,.13);font-size:11.5px;line-height:1.3;font-weight:700;color:var(--muted);}
+  .stack-note b{color:var(--blue);}
+
+  .timeline{display:grid;gap:9px;position:relative;}
+  .t-item{display:flex;gap:10px;align-items:flex-start;min-height:52px;}
+  .t-dot{position:relative;flex:0 0 13px;width:13px;height:13px;border-radius:50%;background:var(--green);margin-top:4px;box-shadow:0 0 0 4px rgba(16,185,129,.12);}
+  .t-item:not(:last-child) .t-dot::after{content:"";position:absolute;left:50%;top:17px;transform:translateX(-50%);width:2px;height:39px;background:rgba(16,185,129,.22);}
+  .t-copy b{display:block;font-size:14px;line-height:1.12;font-weight:800;color:var(--ink);}
+  .t-copy span{display:block;margin-top:2px;font-size:10.5px;line-height:1.2;font-weight:700;color:var(--muted);}
+  .delivery-note{margin-top:auto;padding-top:12px;border-top:1px dashed rgba(11,27,58,.13);font-size:11.5px;line-height:1.3;font-weight:700;color:var(--muted);}
+  .delivery-note b{color:var(--green);}
+
+  .checklist{display:grid;gap:9px;}
+  .check-row{display:flex;align-items:center;gap:9px;font-size:14.5px;line-height:1.18;font-weight:800;color:var(--ink-2);}
+  .check-row i{color:var(--green);font-size:15px;flex:0 0 16px;text-align:center;}
+  .outcome-badge{
+    margin-top:auto;display:inline-flex;align-items:center;gap:8px;align-self:flex-start;
+    padding:8px 12px;border-radius:999px;background:rgba(16,185,129,.10);border:1px solid rgba(16,185,129,.24);
+    color:#087A55;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
+  }
+
+  .stage-1{--accent:var(--orange);--soft:rgba(249,115,22,.11);--line-strong:rgba(249,115,22,.20);}
+  .stage-2{--accent:var(--cyan);--soft:rgba(6,182,212,.11);--line-strong:rgba(6,182,212,.22);}
+  .stage-3{--accent:var(--purple);--soft:rgba(124,58,237,.10);--line-strong:rgba(124,58,237,.20);}
+  .stage-4{--accent:var(--blue);--soft:rgba(29,78,216,.09);--line-strong:rgba(29,78,216,.20);}
+  .stage-5{--accent:var(--green);--soft:rgba(16,185,129,.10);--line-strong:rgba(16,185,129,.22);}
+  .stage-6{--accent:var(--gold);--soft:rgba(245,158,11,.12);--line-strong:rgba(245,158,11,.24);}
+  .stage-3 .chip{background:rgba(124,58,237,.055);border-color:rgba(124,58,237,.13);}
+  .stage-4 .mini-layer{background:rgba(29,78,216,.055);border-color:rgba(29,78,216,.12);}
+
+  /* ---------- architecture ---------- */
+  .arch-panel{
+    position:absolute;left:96px;top:858px;width:1454px;height:392px;border-radius:28px;overflow:hidden;
+    background:linear-gradient(135deg,#0A1933 0%,#0F2448 48%,#132E5C 100%);
+    box-shadow:0 30px 80px rgba(11,27,58,.24);color:#fff;padding:28px 32px 26px;
+    border:1px solid rgba(255,255,255,.10);
+  }
+  .arch-panel::before{
+    content:"";position:absolute;inset:0;
+    background-image:
+      linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+    background-size:38px 38px;
+    mask-image:linear-gradient(to bottom,rgba(0,0,0,.65),transparent 88%);
+    pointer-events:none;
+  }
+  .arch-panel::after{
+    content:"";position:absolute;right:-120px;top:-160px;width:520px;height:520px;border-radius:50%;
+    background:radial-gradient(circle,rgba(34,211,238,.18),transparent 65%);pointer-events:none;
+  }
+  .arch-content{position:relative;z-index:2;}
+  .panel-eyebrow{display:flex;align-items:center;gap:10px;font-size:11px;font-weight:800;letter-spacing:.19em;text-transform:uppercase;color:#8DEAF5;}
+  .panel-eyebrow::before{content:"";width:28px;height:2px;border-radius:99px;background:#22D3EE;}
+  .arch-title{margin-top:8px;font-family:'Sora',sans-serif;font-size:28px;line-height:1.08;letter-spacing:-.03em;font-weight:800;color:#fff;}
+  .arch-title span{color:#8DEAF5;}
+  .arch-sub{margin-top:5px;font-size:13px;line-height:1.3;font-weight:600;color:rgba(255,255,255,.56);}
+  .pipeline{display:flex;align-items:center;gap:12px;margin-top:20px;}
+  .pipe{
+    flex:1 1 0;min-width:0;height:123px;border-radius:16px;padding:12px 12px 10px;
+    background:linear-gradient(180deg,rgba(255,255,255,.085),rgba(255,255,255,.045));
+    border:1px solid rgba(255,255,255,.12);display:flex;flex-direction:column;justify-content:center;
+  }
+  .pipe-icon{
+    width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;
+    background:rgba(34,211,238,.12);color:#67E8F9;font-size:14px;margin-bottom:7px;
+  }
+  .pipe b{font-family:'Sora',sans-serif;font-size:16px;line-height:1.1;font-weight:700;color:#fff;}
+  .pipe span{margin-top:4px;font-size:10.5px;line-height:1.3;font-weight:600;color:rgba(255,255,255,.56);}
+  .pipe-arrow{flex:0 0 16px;text-align:center;color:#22D3EE;font-size:15px;opacity:.9;}
+  .ext-row{display:flex;align-items:center;gap:8px;margin-top:17px;flex-wrap:wrap;}
+  .ext-label{font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:800;color:rgba(255,255,255,.42);margin-right:2px;}
+  .ext-pill{
+    display:inline-flex;align-items:center;gap:6px;padding:6px 9px;border-radius:999px;
+    background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);
+    font-size:10.5px;font-weight:700;color:rgba(255,255,255,.78);
+  }
+  .ext-pill i{font-size:10px;color:#8DEAF5;}
+
+  /* ---------- stack ---------- */
+  .stack-panel{
+    position:absolute;left:1578px;top:858px;width:886px;height:252px;border-radius:24px;
+    background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow-soft);backdrop-filter:blur(18px);
+    padding:22px 24px;overflow:hidden;
+  }
+  .stack-panel::after{content:"";position:absolute;right:-50px;top:-70px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(29,78,216,.09),transparent 68%);}
+  .panel-head{display:flex;align-items:flex-end;justify-content:space-between;position:relative;z-index:1;}
+  .panel-head h4{margin:0;font-family:'Sora',sans-serif;font-size:16px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:var(--blue);}
+  .panel-head span{font-size:10.5px;font-weight:700;color:var(--muted);}
+  .badges{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px;position:relative;z-index:1;}
+  .badge{
+    display:inline-flex;align-items:center;gap:5px;padding:6px 9px;border-radius:999px;
+    background:rgba(255,255,255,.72);border:1px solid rgba(11,27,58,.10);
+    font-size:10.5px;line-height:1;font-weight:800;color:var(--ink-2);white-space:nowrap;
+  }
+  .badge i{font-size:8px;color:var(--cyan);}
+  .badge.b-blue i{color:var(--blue);}
+  .badge.b-purple i{color:var(--purple);}
+  .badge.b-orange i{color:var(--orange);}
+  .stack-foot{margin-top:12px;padding-top:9px;border-top:1px dashed rgba(11,27,58,.12);position:relative;z-index:1;display:grid;gap:3px;}
+  .stack-foot div{font-size:10px;line-height:1.35;font-weight:700;color:var(--muted);}
+  .stack-foot b{color:var(--ink);font-weight:800;}
+  .stack-foot i{color:var(--purple);font-size:9px;margin-right:4px;}
+
+  /* ---------- outcomes / next ---------- */
+  .next-panel{
+    position:absolute;left:1578px;top:1130px;width:886px;height:200px;border-radius:24px;
+    background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow-soft);backdrop-filter:blur(18px);
+    padding:20px 24px;overflow:hidden;
+  }
+  .next-panel::after{content:"";position:absolute;right:-60px;bottom:-90px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(16,185,129,.10),transparent 68%);}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:22px;position:relative;z-index:1;height:100%;}
+  .mini-title{font-size:9.5px;font-weight:800;letter-spacing:.17em;text-transform:uppercase;color:var(--muted);}
+  .delivered{display:grid;gap:5px;margin-top:9px;}
+  .delivered .check-row{font-size:12px;gap:7px;}
+  .delivered .check-row i{font-size:12px;flex:0 0 13px;}
+  .next-copy{margin-top:3px;font-size:10.5px;line-height:1.3;font-weight:600;color:var(--muted);}
+  .next-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px;}
+  .next-chip{
+    display:inline-flex;align-items:center;gap:5px;padding:6px 8px;border-radius:9px;
+    background:rgba(249,115,22,.07);border:1px solid rgba(249,115,22,.16);
+    font-size:10px;font-weight:800;line-height:1.15;color:#9A4A11;
+  }
+  .next-chip i{font-size:9px;color:var(--orange);}
+  .next-foot{
+    position:absolute;left:24px;right:24px;bottom:15px;z-index:2;
+    padding-top:8px;border-top:1px dashed rgba(11,27,58,.12);
+    font-size:10px;line-height:1.25;font-weight:700;color:var(--muted);
+  }
+  .next-foot i{color:var(--green);font-size:10px;margin-right:5px;}
+
+  /* ---------- footer ---------- */
+  .footer{
+    position:absolute;left:96px;right:96px;bottom:26px;height:34px;
+    display:flex;align-items:center;justify-content:space-between;
+    border-top:1px solid rgba(11,27,58,.10);padding-top:12px;
+    font-size:11.5px;font-weight:700;color:var(--muted);z-index:8;
+  }
+  .footer .left b{color:var(--ink);font-weight:800;}
+  .footer .center{display:flex;align-items:center;gap:8px;color:var(--blue);font-weight:800;letter-spacing:.02em;}
+  .footer .center i{color:var(--orange);font-size:10px;}
+  .footer .right{display:flex;align-items:center;gap:7px;color:var(--ink-2);}
+  .footer .right i{font-size:13px;color:var(--ink);}
+  .footer .right b{font-weight:800;}
+
+  @page{size:13.333in 7.5in;margin:0;}
+  @media print{
+    html,body{width:1280px;height:720px;overflow:hidden;background:#EEF3FB;}
+    .canvas{zoom:.5;}
+  }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <div class="topbar"></div>
+  <div class="blob blob-a"></div>
+  <div class="blob blob-b"></div>
+  <div class="blob blob-c"></div>
+  <div class="blob blob-d"></div>
+
+  <!-- ================= HEADER ================= -->
+  <header class="header">
+    <div class="brand">
+      <div class="brand-logo"><img src="assets/depi-logo.png" alt="DEPI — Digital Egypt Pioneers Initiative" /></div>
+      <div class="brand-copy">
+        <div class="depi">DEPI</div>
+        <div class="desc">Digital Egypt Pioneers Initiative</div>
+        <div class="track-chip"><i class="fa-solid fa-code"></i> Track: Full Stack .NET</div>
+      </div>
+    </div>
+
+    <div class="title-block">
+      <div class="eyebrow">DEPI Graduation Project · 2026</div>
+      <h1>TechXpress<span class="dot">.</span></h1>
+      <div class="subtitle">Multi-vendor electronics marketplace for Egypt — for customers, vendors, and admins.</div>
+      <div class="summary">
+        A production-minded platform that unifies <b>catalog, EGP checkout, vendor wallets, governorate analytics, and admin control</b> in one system.
+      </div>
+    </div>
+
+    <div class="metrics">
+      <div class="metric m-blue">
+        <div class="m-icon"><i class="fa-solid fa-users"></i></div>
+        <div class="m-copy"><div class="num">3</div><div class="lbl">Roles served</div></div>
+      </div>
+      <div class="metric m-cyan">
+        <div class="m-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+        <div class="m-copy"><div class="num">27</div><div class="lbl">Governorates</div></div>
+      </div>
+      <div class="metric m-purple">
+        <div class="m-icon"><i class="fa-solid fa-vial-circle-check"></i></div>
+        <div class="m-copy"><div class="num">178</div><div class="lbl">Automated tests</div></div>
+      </div>
+      <div class="metric m-orange">
+        <div class="m-icon"><i class="fa-solid fa-percent"></i></div>
+        <div class="m-copy"><div class="num">10%</div><div class="lbl">Platform commission</div></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= ROADMAP ================= -->
+  <div class="section-label">
+    <span>The project roadmap</span><span class="line"></span>
+    <span class="note"><b>From problem to production</b> — one system, every moving part.</span>
+  </div>
+  <div class="roadmap-line"></div>
+  <div class="road-arrows">
+    <i class="fa-solid fa-chevron-right" style="left:480px;"></i>
+    <i class="fa-solid fa-chevron-right" style="left:878px;"></i>
+    <i class="fa-solid fa-chevron-right" style="left:1276px;"></i>
+    <i class="fa-solid fa-chevron-right" style="left:1674px;"></i>
+    <i class="fa-solid fa-chevron-right" style="left:2072px;"></i>
+  </div>
+
+  <div class="roadmap">
+    <!-- 01 -->
+    <div class="stage stage-1">
+      <div class="node">01</div>
+      <div class="card">
+        <div class="card-head">
+          <div class="card-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+          <div><div class="kicker">The starting point</div><h3>Problem</h3></div>
+        </div>
+        <div class="card-body">
+          <ul class="clean">
+            <li><b>Fragmented sellers.</b> No unified storefront or trusted catalog.</li>
+            <li><b>Manual operations.</b> Stock, orders, and payments lack a single source of truth.</li>
+            <li><b>No financial control.</b> Vendor trust, commission, and payouts are opaque.</li>
+          </ul>
+          <div class="card-note"><b>Impact:</b> lost orders, weak trust, and no audit trail.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 02 -->
+    <div class="stage stage-2">
+      <div class="node">02</div>
+      <div class="card">
+        <div class="card-head">
+          <div class="card-icon"><i class="fa-solid fa-lightbulb"></i></div>
+          <div><div class="kicker">The response</div><h3>Solution</h3></div>
+        </div>
+        <div class="card-body">
+          <ul class="clean">
+            <li><b>One verified marketplace.</b> Approved vendors, one catalog, one checkout.</li>
+            <li><b>EGP checkout + wallet.</b> Stripe, reusable credit, and automatic wallet refunds.</li>
+            <li><b>Governorate-aware delivery.</b> Shipping captured at checkout and analyzed by region.</li>
+          </ul>
+          <div class="card-note"><b>Outcome:</b> one source of truth for money, orders, and delivery.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 03 -->
+    <div class="stage stage-3">
+      <div class="node">03</div>
+      <div class="card">
+        <div class="card-head">
+          <div class="card-icon"><i class="fa-solid fa-layer-group"></i></div>
+          <div><div class="kicker">What it does</div><h3>Core features</h3></div>
+        </div>
+        <div class="card-body">
+          <div class="chips">
+            <div class="chip"><i class="fa-solid fa-magnifying-glass"></i>Catalog &amp; search</div>
+            <div class="chip"><i class="fa-solid fa-cart-shopping"></i>Cart &amp; checkout</div>
+            <div class="chip"><i class="fa-solid fa-credit-card"></i>Stripe EGP + credit</div>
+            <div class="chip"><i class="fa-solid fa-wallet"></i>Vendor wallet</div>
+            <div class="chip"><i class="fa-solid fa-location-dot"></i>Governorates</div>
+            <div class="chip"><i class="fa-solid fa-chart-line"></i>Admin tower</div>
+          </div>
+          <div class="feature-note"><b>Also included:</b> returns, refunds, vendor payouts, and WhatsApp support.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 04 -->
+    <div class="stage stage-4">
+      <div class="node">04</div>
+      <div class="card">
+        <div class="card-head">
+          <div class="card-icon"><i class="fa-solid fa-sitemap"></i></div>
+          <div><div class="kicker">How it is built</div><h3>Architecture</h3></div>
+        </div>
+        <div class="card-body">
+          <div class="mini-stack">
+            <div class="mini-layer"><div class="ml-icon"><i class="fa-solid fa-display"></i></div><div><b>Presentation</b><span>MVC · Razor · Areas</span></div></div>
+            <div class="mini-layer"><div class="ml-icon"><i class="fa-solid fa-gears"></i></div><div><b>Business</b><span>Services · DTOs · rules</span></div></div>
+            <div class="mini-layer"><div class="ml-icon"><i class="fa-solid fa-database"></i></div><div><b>Data</b><span>UoW · Repositories · EF Core</span></div></div>
+            <div class="mini-layer"><div class="ml-icon"><i class="fa-solid fa-server"></i></div><div><b>Database</b><span>SQL Server · Azure SQL</span></div></div>
+          </div>
+          <div class="stack-note"><b>External:</b> Stripe API · ASP.NET Identity · Azure</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 05 -->
+    <div class="stage stage-5">
+      <div class="node">05</div>
+      <div class="card">
+        <div class="card-head">
+          <div class="card-icon"><i class="fa-solid fa-calendar-check"></i></div>
+          <div><div class="kicker">How it shipped</div><h3>Delivery</h3></div>
+        </div>
+        <div class="card-body">
+          <div class="timeline">
+            <div class="t-item"><div class="t-dot"></div><div class="t-copy"><b>Foundation</b><span>Oct 12–25 · architecture, auth, catalog</span></div></div>
+            <div class="t-item"><div class="t-dot"></div><div class="t-copy"><b>Commerce core</b><span>Oct 26–Nov 8 · cart, RBAC, admin</span></div></div>
+            <div class="t-item"><div class="t-dot"></div><div class="t-copy"><b>Orders &amp; payments</b><span>Nov 9–22 · checkout, Stripe, profile</span></div></div>
+            <div class="t-item"><div class="t-dot"></div><div class="t-copy"><b>Polish &amp; deploy</b><span>Nov 23–Dec 4 · QA, docs, Azure</span></div></div>
+          </div>
+          <div class="delivery-note"><b>5-member team</b> · PR reviews · CI on every push</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 06 -->
+    <div class="stage stage-6">
+      <div class="node">06</div>
+      <div class="card">
+        <div class="card-head">
+          <div class="card-icon"><i class="fa-solid fa-trophy"></i></div>
+          <div><div class="kicker">What is delivered</div><h3>Outcomes</h3></div>
+        </div>
+        <div class="card-body">
+          <div class="checklist">
+            <div class="check-row"><i class="fa-solid fa-circle-check"></i>Working ASP.NET Core app</div>
+            <div class="check-row"><i class="fa-solid fa-circle-check"></i>Source code + CI pipeline</div>
+            <div class="check-row"><i class="fa-solid fa-circle-check"></i>178 automated tests</div>
+            <div class="check-row"><i class="fa-solid fa-circle-check"></i>Technical docs + demo</div>
+            <div class="check-row"><i class="fa-solid fa-circle-check"></i>Azure-ready deployment</div>
+          </div>
+          <div class="outcome-badge"><i class="fa-solid fa-rocket"></i> Ship-ready</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= ARCHITECTURE ================= -->
+  <section class="arch-panel">
+    <div class="arch-content">
+      <div class="panel-eyebrow">System architecture</div>
+      <div class="arch-title">From browser to database, <span>atomic by design.</span></div>
+      <div class="arch-sub">Controllers never touch the database. Every layer knows only the layer below it.</div>
+
+      <div class="pipeline">
+        <div class="pipe">
+          <div class="pipe-icon"><i class="fa-solid fa-display"></i></div>
+          <b>Client</b><span>Razor · Bootstrap · jQuery</span>
+        </div>
+        <div class="pipe-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+        <div class="pipe">
+          <div class="pipe-icon"><i class="fa-solid fa-window-restore"></i></div>
+          <b>Web</b><span>Controllers · Areas · DTOs</span>
+        </div>
+        <div class="pipe-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+        <div class="pipe">
+          <div class="pipe-icon"><i class="fa-solid fa-gears"></i></div>
+          <b>Services</b><span>Orders · Payments · Wallet</span>
+        </div>
+        <div class="pipe-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+        <div class="pipe">
+          <div class="pipe-icon"><i class="fa-solid fa-layer-group"></i></div>
+          <b>Data</b><span>UoW · Repositories · EF Core 8</span>
+        </div>
+        <div class="pipe-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+        <div class="pipe">
+          <div class="pipe-icon"><i class="fa-solid fa-database"></i></div>
+          <b>Database</b><span>SQL Server · Azure SQL · 12 core tables</span>
+        </div>
+      </div>
+
+      <div class="ext-row">
+        <span class="ext-label">External</span>
+        <span class="ext-pill"><i class="fa-solid fa-credit-card"></i>Stripe API</span>
+        <span class="ext-pill"><i class="fa-solid fa-user-shield"></i>ASP.NET Identity</span>
+        <span class="ext-pill"><i class="fa-solid fa-cloud"></i>Azure App Service</span>
+        <span class="ext-pill"><i class="fa-brands fa-github"></i>GitHub Actions CI</span>
+        <span class="ext-pill"><i class="fa-solid fa-server"></i>Azure SQL</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TECH STACK ================= -->
+  <section class="stack-panel">
+    <div class="panel-head">
+      <h4>Tech stack</h4>
+      <span>Only technologies used in the build</span>
+    </div>
+    <div class="badges">
+      <span class="badge b-blue"><i class="fa-solid fa-circle"></i>.NET 8</span>
+      <span class="badge b-blue"><i class="fa-solid fa-circle"></i>C#</span>
+      <span class="badge b-blue"><i class="fa-solid fa-circle"></i>ASP.NET Core MVC</span>
+      <span class="badge b-blue"><i class="fa-solid fa-circle"></i>Razor</span>
+      <span class="badge b-purple"><i class="fa-solid fa-circle"></i>EF Core 8</span>
+      <span class="badge b-purple"><i class="fa-solid fa-circle"></i>SQL Server</span>
+      <span class="badge b-purple"><i class="fa-solid fa-circle"></i>Azure SQL</span>
+      <span class="badge b-blue"><i class="fa-solid fa-circle"></i>ASP.NET Identity</span>
+      <span class="badge b-orange"><i class="fa-solid fa-circle"></i>Stripe API</span>
+      <span class="badge b-cyan"><i class="fa-solid fa-circle"></i>Bootstrap</span>
+      <span class="badge b-cyan"><i class="fa-solid fa-circle"></i>jQuery</span>
+      <span class="badge b-cyan"><i class="fa-solid fa-circle"></i>DataTables</span>
+      <span class="badge b-cyan"><i class="fa-solid fa-circle"></i>Toastr</span>
+      <span class="badge b-purple"><i class="fa-solid fa-circle"></i>Serilog</span>
+      <span class="badge b-purple"><i class="fa-solid fa-circle"></i>xUnit</span>
+      <span class="badge b-purple"><i class="fa-solid fa-circle"></i>Moq</span>
+      <span class="badge b-purple"><i class="fa-solid fa-circle"></i>SQLite (tests)</span>
+      <span class="badge b-orange"><i class="fa-brands fa-github"></i>GitHub Actions</span>
+      <span class="badge b-orange"><i class="fa-brands fa-github"></i>GitHub</span>
+      <span class="badge b-blue"><i class="fa-solid fa-cloud"></i>Azure App Service</span>
+    </div>
+    <div class="stack-foot">
+      <div><i class="fa-solid fa-diagram-project"></i><b>Patterns:</b> N-Tier · Repository · Unit of Work · Dependency Injection</div>
+      <div><i class="fa-solid fa-cloud-arrow-up"></i><b>Deploy:</b> Azure App Service + Azure SQL · CI via GitHub Actions</div>
+    </div>
+  </section>
+
+  <!-- ================= DELIVERED / NEXT ================= -->
+  <section class="next-panel">
+    <div class="two-col">
+      <div>
+        <div class="mini-title">Delivered</div>
+        <div class="delivered">
+          <div class="check-row"><i class="fa-solid fa-circle-check"></i>Working system</div>
+          <div class="check-row"><i class="fa-solid fa-circle-check"></i>Source code + CI</div>
+          <div class="check-row"><i class="fa-solid fa-circle-check"></i>178 tests</div>
+          <div class="check-row"><i class="fa-solid fa-circle-check"></i>Docs + demo</div>
+          <div class="check-row"><i class="fa-solid fa-circle-check"></i>Azure-ready</div>
+        </div>
+      </div>
+      <div>
+        <div class="mini-title">What’s next</div>
+        <div class="next-copy">Production readiness and reach.</div>
+        <div class="next-chips">
+          <span class="next-chip"><i class="fa-solid fa-credit-card"></i>Production Stripe EGP</span>
+          <span class="next-chip"><i class="fa-solid fa-envelope"></i>Email &amp; SMS</span>
+          <span class="next-chip"><i class="fa-solid fa-mobile-screen"></i>Mobile app</span>
+          <span class="next-chip"><i class="fa-solid fa-money-bill-transfer"></i>Automated payouts</span>
+        </div>
+      </div>
+    </div>
+    <div class="next-foot"><i class="fa-solid fa-circle-play"></i>Demo-ready · source code, documentation, and a 7-minute walkthrough.</div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="left"><b>TechXpress</b> · DEPI Full Stack .NET · 2026</div>
+    <div class="center"><i class="fa-solid fa-bolt"></i> One system. Every moving part.</div>
+    <div class="right"><i class="fa-brands fa-github"></i><b>github.com/ahmadalrudiny/Techxpress_DEPI_Project</b></div>
+  </footer>
+</div>
+</body>
+</html>

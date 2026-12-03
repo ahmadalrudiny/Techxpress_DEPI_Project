@@ -22,7 +22,11 @@ TechXpress هو موقع تجارة إلكترونية للأجهزة الإلك
   - [Behavior Diagrams](docs/System-Analysis-Design/04-Behavior-Diagrams.md)
   - [UI/UX Design](docs/System-Analysis-Design/05-UI-UX-Design.md)
 - [Combined Documentation (PDF)](docs/TechXpress-Documentation.pdf)
-- [Presentation (PDF)](docs/TechXpress-Presentation.pdf)
+- [Presentation (English PDF)](docs/TechXpress-Presentation-EN.pdf)
+- [Presentation (Arabic PDF)](docs/TechXpress-Presentation-AR.pdf)
+- [Presentation (English HTML)](docs/Presentation/TechXpress-Presentation-EN.html) · [Arabic HTML](docs/Presentation/TechXpress-Presentation-AR.html)
+- [Project Infographic (PNG)](docs/TechXpress-Infographic.png)
+- [Project Infographic (PDF)](docs/TechXpress-Infographic.pdf)
 - [Demo Script](docs/Presentation/Demo-Script.md)
 
 ## الميزات الرئيسية
