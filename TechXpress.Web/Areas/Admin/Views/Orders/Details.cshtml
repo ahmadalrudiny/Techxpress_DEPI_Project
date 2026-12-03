@@ -45,6 +45,490 @@
     };
 }
 
+<style>
+    :root {
+        --beige: #FAF7F2;
+        --beige-hover: #EDE6DB;
+        --cream: #F4F6FA;
+        --navy: #0C223F;
+        --navy-dark: #071528;
+        --navy-light: #153359;
+        --border: #E3D9C9;
+        --white: #FFFFFF;
+        --text-dark: #0C223F;
+        --text-muted: #64748b;
+        --gold: #f59e0b;
+    }
+
+    body {
+        background-color: var(--cream);
+        color: var(--navy);
+    }
+
+    /* ===== هيدر الصفحة ===== */
+    .page-head {
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        box-shadow: 0 4px 16px rgba(12,34,63,.04);
+    }
+
+    .page-head-icon {
+        background: var(--beige);
+        border: 1px solid var(--border);
+        color: var(--navy);
+    }
+
+    .page-head-text h1 {
+        color: var(--navy);
+        font-weight: 800;
+    }
+
+    .page-head-text p {
+        color: var(--text-muted);
+    }
+
+    .page-head-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    /* ===== الكروت (هيدر أبيض) ===== */
+    .card {
+        background: var(--white);
+        border: 1px solid var(--border) !important;
+        border-radius: 16px !important;
+        box-shadow: 0 4px 16px rgba(12,34,63,.04) !important;
+        overflow: hidden;
+        transition: border-color .25s ease, box-shadow .25s ease;
+    }
+
+    .card:hover {
+        border-color: var(--navy) !important;
+        box-shadow: 0 10px 24px rgba(12,34,63,.08) !important;
+    }
+
+    .card-header {
+        background: var(--white) !important;
+        border-bottom: 1px solid var(--border) !important;
+        padding: 18px 24px !important;
+    }
+
+    .card-header h2 {
+        color: var(--navy) !important;
+        font-size: 16px !important;
+        font-weight: 800;
+    }
+
+    .card-header h2 i {
+        color: var(--navy) !important;
+        font-size: 15px;
+    }
+
+    .card-body {
+        color: var(--navy);
+    }
+
+    /* ===== معلومات الطلب (صفوف: العنوان يمين، القيمة شمال) ===== */
+    .info-list {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .info-row {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 13px 0;
+        border-bottom: 1px solid #EEF0F4;
+    }
+
+        .info-row:first-child {
+            padding-top: 0;
+        }
+
+        .info-row:last-child {
+            border-bottom: 0;
+            padding-bottom: 0;
+        }
+
+    .info-label {
+        flex: 0 0 120px;
+        color: var(--text-muted);
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+    .info-value {
+        flex: 1;
+        min-width: 0;
+        color: var(--navy);
+        font-size: 13.5px;
+        font-weight: 600;
+        text-align: end;
+        overflow-wrap: anywhere;
+    }
+
+        .info-value small {
+            display: block;
+            margin-top: 2px;
+            color: var(--text-muted);
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+    /* ===== الإجماليات ===== */
+    .sum-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 8px 0;
+        font-size: 13.5px;
+    }
+
+        .sum-row .lbl {
+            color: var(--text-muted);
+            font-weight: 700;
+        }
+
+        .sum-row .val {
+            color: var(--navy);
+            font-weight: 800;
+        }
+
+        .sum-row .val.green {
+            color: #15803d;
+        }
+
+    .sum-total {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin: 10px 0 22px;
+        padding: 14px 16px;
+        background: var(--beige);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+    }
+
+        .sum-total .lbl {
+            color: var(--navy);
+            font-size: 14px;
+            font-weight: 800;
+        }
+
+        .sum-total .val {
+            color: var(--navy);
+            font-size: 22px;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+    /* ===== تحديث الحالة ===== */
+    .form-label {
+        color: var(--navy);
+        font-size: 13.5px;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .status-row {
+        display: flex;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    /* القائمة: السهم على الشمال والنص على اليمين، فما يتداخلوش */
+    .form-select {
+        background-color: var(--white);
+        color: var(--navy);
+        border: 1.5px solid var(--border);
+        border-radius: 10px;
+        font-size: 13.5px;
+        font-weight: 700;
+        min-height: 44px;
+        padding: 8px 14px 8px 38px !important;
+        background-position: left 12px center !important;
+        background-size: 14px 10px !important;
+        text-align: start;
+    }
+
+    .form-select:focus {
+        background-color: var(--white);
+        color: var(--navy);
+        border-color: var(--navy);
+        box-shadow: 0 0 0 3px rgba(12,34,63,.08);
+    }
+
+    .status-row .form-select {
+        flex: 1;
+        min-width: 0;
+    }
+
+    /* ===== الأزرار ===== */
+    .btn {
+        border-radius: 10px;
+        font-weight: 700;
+        font-size: 13px;
+        transition: all .2s ease;
+    }
+
+    .btn-add {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        min-height: 44px;
+        padding: 0 20px !important;
+        font-size: 13.5px;
+        font-weight: 800 !important;
+        line-height: 1;
+        white-space: nowrap;
+        background: var(--beige) !important;
+        color: var(--navy) !important;
+        border: 1.5px solid var(--border) !important;
+        border-radius: 12px !important;
+        box-shadow: 0 6px 16px rgba(245, 179, 1, .28) !important;
+    }
+
+        .btn-add .btn-add-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            background: var(--navy);
+            color: var(--white);
+            flex-shrink: 0;
+            transition: all .2s ease;
+        }
+
+        .btn-add:hover {
+            background: var(--navy) !important;
+            color: var(--white) !important;
+            border-color: var(--navy) !important;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 22px rgba(245, 179, 1, .38) !important;
+        }
+
+            .btn-add:hover .btn-add-icon {
+                background: var(--white);
+                color: var(--navy);
+            }
+
+    .btn-outline-warning {
+        background: var(--white) !important;
+        color: var(--navy) !important;
+        border: 1.5px solid var(--border) !important;
+        padding: 8px 18px;
+    }
+
+    .btn-outline-warning:hover {
+        background: var(--navy) !important;
+        color: var(--white) !important;
+        border-color: var(--navy) !important;
+    }
+
+    .btn-outline-danger {
+        background: var(--white) !important;
+        border: 1.5px solid #fecaca !important;
+        color: #b91c1c !important;
+        padding: 8px 18px;
+    }
+
+    .btn-outline-danger:hover {
+        background: #fef2f2 !important;
+        border-color: #fca5a5 !important;
+        color: #b91c1c !important;
+    }
+
+    .order-actions {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding-top: 18px;
+        border-top: 1px solid #EEF0F4;
+    }
+
+        .order-actions form {
+            margin: 0;
+        }
+
+    /* ===== جدول عناصر الطلب (أبيض) ===== */
+    .table-responsive {
+        background: var(--white);
+    }
+
+    .table {
+        color: var(--navy);
+        font-size: 13.5px;
+        width: 100% !important;
+        min-width: 820px;
+        table-layout: fixed;
+        --bs-table-bg: var(--white);
+        --bs-table-color: var(--navy);
+        --bs-table-hover-color: var(--navy);
+        --bs-table-hover-bg: #F8FAFC;
+        --bs-table-border-color: #EEF0F4;
+    }
+
+        .table th,
+        .table td {
+            box-sizing: border-box !important;
+            text-align: start !important;
+            vertical-align: middle !important;
+        }
+
+            .table th.text-center,
+            .table td.text-center {
+                text-align: center !important;
+            }
+
+        .table thead th {
+            background: #F8FAFC !important;
+            color: var(--navy) !important;
+            font-size: 12.5px;
+            font-weight: 800;
+            padding: 14px 16px !important;
+            white-space: nowrap;
+            border-top: 0 !important;
+            border-bottom: 1px solid var(--border) !important;
+        }
+
+        .table tbody td {
+            background: var(--white);
+            color: var(--navy);
+            padding: 16px !important;
+            overflow-wrap: anywhere;
+            border-bottom: 1px solid #EEF0F4 !important;
+        }
+
+        .table tbody tr:last-child td {
+            border-bottom: 0 !important;
+        }
+
+        .table tbody tr:hover td {
+            background: #F8FAFC;
+        }
+
+    /* ===== البادجات ===== */
+    .badge {
+        font-weight: 700;
+        font-size: 12px !important;
+        padding: 6px 11px;
+        border-radius: 8px;
+    }
+
+    .badge.bg-warning {
+        background: var(--beige) !important;
+        color: var(--navy) !important;
+        border: 1px solid var(--border);
+    }
+
+    .badge.bg-primary {
+        background: var(--navy) !important;
+        color: var(--white) !important;
+        border: 1px solid var(--navy);
+    }
+
+    .badge.bg-info {
+        background: #f1f5f9 !important;
+        color: var(--navy) !important;
+        border: 1px solid #e2e8f0;
+    }
+
+    .badge.bg-success {
+        background: #ecfdf5 !important;
+        color: #15803d !important;
+        border: 1px solid #bbf7d0;
+    }
+
+    .badge.bg-danger {
+        background: #fef2f2 !important;
+        color: #b91c1c !important;
+        border: 1px solid #fecaca;
+    }
+
+    .badge.bg-secondary {
+        background: #f1f5f9 !important;
+        color: var(--navy) !important;
+        border: 1px solid #e2e8f0;
+    }
+
+    /* ===== ألوان النصوص ===== */
+    .text-warning {
+        color: var(--navy) !important;
+    }
+
+    .text-dark {
+        color: var(--navy) !important;
+    }
+
+    .text-muted {
+        color: var(--text-muted) !important;
+    }
+
+    .text-success {
+        color: #15803d !important;
+    }
+
+    /* ===== تأكيد الأبيض: لاي أوت الأدمن بيفرض بيج على هيدر الكروت وهيدر الجدول،
+       فبنكتب نفس الـ selectors هنا (وبعده في الترتيب) عشان نغلبه ===== */
+    .admin-content .card .card-header {
+        background: var(--white) !important;
+        border-bottom: 1px solid var(--border) !important;
+    }
+
+    /* هيدر الكارت أبيض، وسطر عناوين الأعمدة بس بيج، وصفوف الطلبات أبيض */
+    .admin-content .items-card .card-body,
+    .admin-content .items-card .table-responsive {
+        background: var(--white) !important;
+    }
+
+    .admin-content .items-card .table {
+        --bs-table-bg: var(--white);
+    }
+
+        .admin-content .items-card .table thead th {
+            background: var(--beige) !important;
+            color: var(--navy) !important;
+            border-color: var(--border) !important;
+        }
+
+        .admin-content .items-card .table tbody td {
+            background: var(--white) !important;
+            color: var(--navy) !important;
+            border-color: #EEF0F4 !important;
+        }
+
+        .admin-content .items-card .table tbody tr:hover td {
+            background: #FAFBFD !important;
+        }
+
+    @@media (max-width: 575px) {
+        .info-row {
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .info-value {
+            text-align: start;
+        }
+
+        .status-row {
+            flex-direction: column;
+        }
+    }
+</style>
+
 <div class="page-head mb-4">
     <div class="page-head-icon"><i class="fas fa-receipt"></i></div>
     <div class="page-head-text">
@@ -52,7 +536,7 @@
         <p>مراجعة بيانات الطلب وتحديث حالته</p>
     </div>
     <div class="page-head-actions">
-        <span class="badge @StatusBadge(Model.Status) fs-6 px-3 py-2">@StatusText(Model.Status)</span>
+        <span class="badge @StatusBadge(Model.Status)">@StatusText(Model.Status)</span>
         <a asp-action="Index" class="btn btn-outline-warning btn-sm fw-bold">
             <i class="fas fa-arrow-right me-1"></i>الرجوع للطلبات
         </a>
@@ -61,76 +545,87 @@
 
 <div class="row g-4 mb-4">
     <div class="col-lg-6">
-        <div class="card border-secondary shadow-sm h-100">
-            <div class="card-header bg-dark border-secondary py-3">
-                <h2 class="h5 fw-bold text-white mb-0"><i class="fas fa-circle-info me-2 text-warning"></i>معلومات الطلب</h2>
+        <div class="card shadow-sm h-100">
+            <div class="card-header py-3">
+                <h2 class="h5 fw-bold mb-0"><i class="fas fa-circle-info me-2 text-warning"></i>معلومات الطلب</h2>
             </div>
             <div class="card-body p-4">
-                <dl class="row mb-0">
-                    <dt class="col-sm-5 text-muted">رقم الطلب</dt>
-                    <dd class="col-sm-7 fw-bold text-dark">#@Model.Id</dd>
+                <div class="info-list">
+                    <div class="info-row">
+                        <span class="info-label">رقم الطلب</span>
+                        <span class="info-value">#@Model.Id</span>
+                    </div>
 
-                    <dt class="col-sm-5 text-muted">العميل</dt>
-                    <dd class="col-sm-7 text-dark">
-                        @(string.IsNullOrWhiteSpace(Model.CustomerName) ? "غير محدد" : Model.CustomerName)
-                        @if (!string.IsNullOrWhiteSpace(Model.CustomerEmail))
-                        {
-                            <small class="text-muted d-block">@Model.CustomerEmail</small>
-                        }
-                    </dd>
+                    <div class="info-row">
+                        <span class="info-label">العميل</span>
+                        <span class="info-value">
+                            @(string.IsNullOrWhiteSpace(Model.CustomerName) ? "غير محدد" : Model.CustomerName)
+                            @if (!string.IsNullOrWhiteSpace(Model.CustomerEmail))
+                            {
+                                <small>@Model.CustomerEmail</small>
+                            }
+                        </span>
+                    </div>
 
-                    <dt class="col-sm-5 text-muted">تاريخ الطلب</dt>
-                    <dd class="col-sm-7 text-dark" dir="ltr">@Model.OrderDate.ToString("yyyy/MM/dd HH:mm")</dd>
+                    <div class="info-row">
+                        <span class="info-label">تاريخ الطلب</span>
+                        <span class="info-value"><bdi dir="ltr">@Model.OrderDate.ToString("yyyy/MM/dd HH:mm")</bdi></span>
+                    </div>
 
-                    <dt class="col-sm-5 text-muted">الحالة الحالية</dt>
-                    <dd class="col-sm-7"><span class="badge @StatusBadge(Model.Status)">@StatusText(Model.Status)</span></dd>
+                    <div class="info-row">
+                        <span class="info-label">الحالة الحالية</span>
+                        <span class="info-value"><span class="badge @StatusBadge(Model.Status)">@StatusText(Model.Status)</span></span>
+                    </div>
 
-                    <dt class="col-sm-5 text-muted">المحافظة</dt>
-                    <dd class="col-sm-7 text-dark">@(string.IsNullOrWhiteSpace(Model.ShippingGovernorate) ? "غير محددة" : Model.ShippingGovernorate)</dd>
+                    <div class="info-row">
+                        <span class="info-label">عنوان الشحن</span>
+                        <span class="info-value">@(string.IsNullOrWhiteSpace(Model.ShippingAddress) ? "غير متاح" : Model.ShippingAddress)</span>
+                    </div>
 
-                    <dt class="col-sm-5 text-muted">عنوان الشحن</dt>
-                    <dd class="col-sm-7 text-dark">@(string.IsNullOrWhiteSpace(Model.ShippingAddress) ? "غير متاح" : Model.ShippingAddress)</dd>
+                    <div class="info-row">
+                        <span class="info-label">كود الخصم</span>
+                        <span class="info-value">@(string.IsNullOrEmpty(Model.PromoCode) ? "لا يوجد" : Model.PromoCode)</span>
+                    </div>
 
-                    <dt class="col-sm-5 text-muted">كود الخصم</dt>
-                    <dd class="col-sm-7 text-dark">@(string.IsNullOrEmpty(Model.PromoCode) ? "لا يوجد" : Model.PromoCode)</dd>
-
-                    <dt class="col-sm-5 text-muted">معرّف الدفع</dt>
-                    <dd class="col-sm-7 text-dark text-break">@(string.IsNullOrEmpty(Model.PaymentIntentId) ? "لم يتم الدفع" : Model.PaymentIntentId)</dd>
-                </dl>
+                    <div class="info-row">
+                        <span class="info-label">معرّف الدفع</span>
+                        <span class="info-value">@(string.IsNullOrEmpty(Model.PaymentIntentId) ? "لم يتم الدفع" : Model.PaymentIntentId)</span>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
 
     <div class="col-lg-6">
-        <div class="card border-secondary shadow-sm h-100">
-            <div class="card-header bg-dark border-secondary py-3">
-                <h2 class="h5 fw-bold text-white mb-0"><i class="fas fa-calculator me-2 text-warning"></i>الإجماليات وتحديث الحالة</h2>
+        <div class="card shadow-sm h-100">
+            <div class="card-header py-3">
+                <h2 class="h5 fw-bold mb-0"><i class="fas fa-calculator me-2 text-warning"></i>الإجماليات وتحديث الحالة</h2>
             </div>
             <div class="card-body p-4">
-                <div class="d-flex justify-content-between mb-2">
-                    <span class="text-muted">المجموع الفرعي</span>
-                    <span class="fw-bold text-dark">$@(Model.OrderDetails.Sum(d => d.UnitPrice * d.Quantity).ToString("F2"))</span>
+                <div class="sum-row">
+                    <span class="lbl">المجموع الفرعي</span>
+                    <span class="val">ج.م @(Model.OrderDetails.Sum(d => d.UnitPrice * d.Quantity).ToString("F2"))</span>
                 </div>
-                <div class="d-flex justify-content-between mb-2">
-                    <span class="text-muted">الخصم</span>
-                    <span class="fw-bold text-success">- $@Model.DiscountAmount.ToString("F2")</span>
+                <div class="sum-row">
+                    <span class="lbl">الخصم</span>
+                    <span class="val green"><bdi dir="ltr">- ج.م @Model.DiscountAmount.ToString("F2")</bdi></span>
                 </div>
                 @if (Model.StoreCreditUsed > 0)
                 {
-                    <div class="d-flex justify-content-between mb-2">
-                        <span class="text-muted">رصيد المحفظة المستخدم</span>
-                        <span class="fw-bold text-success">- $@Model.StoreCreditUsed.ToString("F2")</span>
+                    <div class="sum-row">
+                        <span class="lbl">رصيد النقاط المستخدم</span>
+                        <span class="val green"><bdi dir="ltr">- ج.م @Model.StoreCreditUsed.ToString("F2")</bdi></span>
                     </div>
                 }
-                <div class="d-flex justify-content-between mb-4 pb-3 border-bottom fw-bold fs-5">
-                    <span class="text-dark">@(Model.StoreCreditUsed > 0 ? "المدفوع نقدًا" : "المبلغ الإجمالي")</span>
-                    <span class="text-warning">$@Model.TotalAmount.ToString("F2")</span>
+                <div class="sum-total">
+                    <span class="lbl">@(Model.StoreCreditUsed > 0 ? "المدفوع نقدًا" : "المبلغ الإجمالي")</span>
+                    <span class="val">ج.م @Model.TotalAmount.ToString("F2")</span>
                 </div>
 
-                <form asp-action="UpdateStatus" asp-route-id="@Model.Id" method="post" class="mb-3">
+                <form asp-action="UpdateStatus" asp-route-id="@Model.Id" method="post" class="mb-4">
                     @Html.AntiForgeryToken()
                     <label class="form-label" for="newStatus">تحديث حالة الطلب</label>
-                    <div class="input-group">
+                    <div class="status-row">
                         <select name="newStatus" id="newStatus" class="form-select">
                             @foreach (var status in Enum.GetValues<OrderStatus>())
                             {
@@ -150,46 +645,60 @@
                                 }
                             }
                         </select>
-                        <button type="submit" class="btn btn-warning fw-bold">
-                            <i class="fas fa-sync-alt me-1"></i>تحديث
+                        <button type="submit" class="btn btn-add">
+                            <span class="btn-add-icon"><i class="fas fa-sync-alt"></i></span>
+                            <span>تحديث</span>
                         </button>
                     </div>
                 </form>
 
-                @if (Model.Status != OrderStatus.Cancelled && Model.Status != OrderStatus.Delivered && Model.Status != OrderStatus.Returned)
+                @if ((Model.Status != OrderStatus.Cancelled && Model.Status != OrderStatus.Delivered && Model.Status != OrderStatus.Returned) || Model.Status == OrderStatus.Delivered)
                 {
-                    <form asp-action="Cancel" asp-route-id="@Model.Id" method="post"
-                          onsubmit="return confirm('هل أنت متأكد من إلغاء هذا الطلب؟ سيتم استعادة المخزون، وإذا كان مدفوعًا ستُضاف قيمته إلى محفظة العميل.');">
-                        @Html.AntiForgeryToken()
-                        <button type="submit" class="btn btn-outline-danger fw-bold">
-                            <i class="fas fa-times me-1"></i>إلغاء الطلب
-                        </button>
-                    </form>
-                }
-                @if (Model.Status == OrderStatus.Delivered)
-                {
-                    <form asp-action="Return" asp-route-id="@Model.Id" method="post"
-                          onsubmit="return confirm('هل تريد إرجاع هذا الطلب واسترداد قيمته إلى محفظة العميل؟ سيتم استعادة المخزون وإلغاء أرباح البائع وعمولة الموقع.');">
-                        @Html.AntiForgeryToken()
-                        <button type="submit" class="btn btn-outline-warning fw-bold">
-                            <i class="fas fa-rotate-left me-1"></i>إرجاع الطلب
-                        </button>
-                    </form>
+                    <div class="order-actions">
+                        @if (Model.Status != OrderStatus.Cancelled && Model.Status != OrderStatus.Delivered && Model.Status != OrderStatus.Returned)
+                        {
+                            <form asp-action="Cancel" asp-route-id="@Model.Id" method="post"
+                                  onsubmit="return confirm('هل أنت متأكد من إلغاء هذا الطلب؟ سيتم استعادة المخزون، وإذا كان مدفوعًا ستُضاف قيمته كنقاط لرصيد العميل.');">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn btn-outline-danger fw-bold">
+                                    <i class="fas fa-times me-1"></i>إلغاء الطلب
+                                </button>
+                            </form>
+                        }
+                        @if (Model.Status == OrderStatus.Delivered)
+                        {
+                            <form asp-action="Return" asp-route-id="@Model.Id" method="post"
+                                  onsubmit="return confirm('هل تريد إرجاع هذا الطلب واسترداد قيمته كنقاط لرصيد العميل؟ سيتم استعادة المخزون وإلغاء أرباح البائع وعمولة الموقع.');">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn btn-outline-warning fw-bold">
+                                    <i class="fas fa-rotate-left me-1"></i>إرجاع الطلب
+                                </button>
+                            </form>
+                        }
+                    </div>
                 }
             </div>
         </div>
     </div>
 </div>
 
-<div class="card border-secondary shadow-sm">
-    <div class="card-header bg-dark border-secondary py-3 d-flex justify-content-between align-items-center">
-        <h2 class="h5 fw-bold text-white mb-0"><i class="fas fa-box me-2 text-warning"></i>عناصر الطلب</h2>
+<div class="card shadow-sm items-card">
+    <div class="card-header py-3 d-flex justify-content-between align-items-center">
+        <h2 class="h5 fw-bold mb-0"><i class="fas fa-box me-2 text-warning"></i>عناصر الطلب</h2>
         <span class="badge bg-secondary">@Model.OrderDetails.Count() عنصر</span>
     </div>
     <div class="card-body p-0">
         <div class="table-responsive">
             <table class="table table-hover align-middle mb-0">
-                <thead class="bg-secondary text-white">
+                <colgroup>
+                    <col style="width: 30%;" />
+                    <col style="width: 10%;" />
+                    <col style="width: 14%;" />
+                    <col style="width: 14%;" />
+                    <col style="width: 14%;" />
+                    <col style="width: 18%;" />
+                </colgroup>
+                <thead>
                     <tr>
                         <th>المنتج</th>
                         <th class="text-center">الكمية</th>
@@ -205,8 +714,8 @@
                         <tr>
                             <td class="fw-bold text-dark">@d.ProductName</td>
                             <td class="text-center">@d.Quantity</td>
-                            <td class="text-center">$@d.UnitPrice.ToString("F2")</td>
-                            <td class="text-center fw-bold">$@((d.UnitPrice * d.Quantity).ToString("F2"))</td>
+                            <td class="text-center">ج.م @d.UnitPrice.ToString("F2")</td>
+                            <td class="text-center fw-bold">ج.م @((d.UnitPrice * d.Quantity).ToString("F2"))</td>
                             <td class="text-muted small">@(string.IsNullOrWhiteSpace(d.VendorStoreName) ? "-" : d.VendorStoreName)</td>
                             <td class="text-center">
                                 <span class="badge @ShipBadge(d.ShippingStatus)">@ShipText(d.ShippingStatus)</span>

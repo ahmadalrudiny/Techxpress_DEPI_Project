@@ -34,6 +34,9 @@
         _ => "wallet-badge-default"
     };
 }
+
+<partial name="_VendorNav" />
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -434,7 +437,7 @@
                         <div class="d-flex justify-content-between align-items-start">
                             <div>
                                 <p class="text-muted small mb-1">الرصيد المتاح</p>
-                                <h2 class="mb-0">$@Model.Balance.ToString("N2")</h2>
+                                <h2 class="mb-0">ج.م @Model.Balance.ToString("N2")</h2>
                             </div>
                             <div class="stat-icon-wrap">
                                 <i class="fas fa-sack-dollar"></i>
@@ -524,9 +527,9 @@
                                         <td><span class="badge @TypeBadge(t.Type)">@TypeText(t.Type)</span></td>
                                         <td class="text-center"><span class="badge @StatusBadge(t.Status)">@StatusText(t.Status)</span></td>
                                         <td class="text-center fw-bold @(t.Type == "Withdrawal" ? "text-danger" : "text-success")">
-                                            @(t.Type == "Withdrawal" ? "-" : "+")$@t.Amount.ToString("N2")
+                                            @(t.Type == "Withdrawal" ? "-" : "+") ج.م @t.Amount.ToString("N2")
                                         </td>
-                                        <td class="text-center fw-bold" style="color: var(--navy);">$@t.BalanceAfter.ToString("N2")</td>
+                                        <td class="text-center fw-bold" style="color: var(--navy);">ج.م @t.BalanceAfter.ToString("N2")</td>
                                         <td>
                                             <span class="text-muted small">@(string.IsNullOrEmpty(t.Description) ? "-" : t.Description)</span>
                                             @if (!string.IsNullOrEmpty(t.RejectionReason))

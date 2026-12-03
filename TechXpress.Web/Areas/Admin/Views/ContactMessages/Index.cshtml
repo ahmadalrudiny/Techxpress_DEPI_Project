@@ -10,6 +10,230 @@
     <link rel="stylesheet" href="~/lib/datatables/css/jquery.dataTables.min.css" />
 }
 
+<style>
+    :root {
+        --beige: #FAF7F2;
+        --beige-hover: #EDE6DB;
+        --cream: #FAF7F2;
+        --navy: #0C223F;
+        --navy-dark: #071528;
+        --navy-light: #153359;
+        --border: #E3D9C9;
+        --white: #FFFFFF;
+        --text-dark: #0C223F;
+        --text-muted: #64748b;
+        --gold: #f59e0b;
+    }
+
+    body {
+        background-color: var(--cream);
+    }
+
+    .page-head {
+        background: var(--white);
+        border: 1px solid var(--border);
+        box-shadow: 0 4px 16px rgba(12,34,63,.04);
+    }
+
+    .page-head-icon {
+        background: var(--beige);
+        border: 1px solid var(--border);
+        color: var(--navy);
+    }
+
+    .page-head-text h1 {
+        color: var(--navy);
+    }
+
+    .page-head-text p {
+        color: var(--text-muted);
+    }
+
+    .chip {
+        background: var(--beige);
+        border: 1px solid var(--border);
+        color: var(--navy);
+    }
+
+    .chip-gold {
+        background: #ecfdf5;
+        border-color: #bbf7d0;
+        color: #15803d;
+    }
+
+    .card {
+        background: var(--white);
+        border: 1px solid var(--border) !important;
+        border-radius: 16px !important;
+        box-shadow: 0 4px 16px rgba(12,34,63,.04) !important;
+        overflow: hidden;
+    }
+
+    .card-header {
+        background: var(--beige) !important;
+        border-bottom: 1px solid var(--border) !important;
+    }
+
+    .card-header h2 {
+        color: var(--navy) !important;
+    }
+
+    .card-header h2 i {
+        color: var(--navy) !important;
+    }
+
+    .card-body {
+        color: var(--navy);
+    }
+
+    .card-body h2 {
+        color: var(--navy);
+    }
+
+    .result-icon.result-success {
+        background: #ecfdf5;
+        border: 1px solid #bbf7d0;
+        color: #15803d;
+    }
+
+    /* ===== الجدول ===== */
+    .table {
+        color: var(--navy);
+        --bs-table-color: var(--navy);
+        --bs-table-hover-color: var(--navy);
+        --bs-table-hover-bg: var(--beige);
+        --bs-table-border-color: var(--border);
+    }
+
+    .table thead {
+        background: var(--beige) !important;
+        color: var(--navy) !important;
+    }
+
+    .table thead th {
+        background: var(--beige) !important;
+        color: var(--navy) !important;
+        font-size: 12px;
+        font-weight: 800;
+        padding: 13px 10px;
+        white-space: nowrap;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .table tbody td {
+        color: var(--navy);
+        font-size: 13px;
+        padding: 13px 10px;
+    }
+
+    .table tbody tr:hover {
+        background: var(--beige);
+    }
+
+    /* الرسائل غير المقروءة */
+    .table-warning,
+    .table > tbody > tr.table-warning {
+        --bs-table-bg: var(--beige-hover);
+        --bs-table-striped-bg: var(--beige-hover);
+        --bs-table-active-bg: var(--beige-hover);
+        --bs-table-hover-bg: #e5dccd;
+        --bs-table-color: var(--navy);
+        --bs-table-hover-color: var(--navy);
+        --bs-table-border-color: var(--border);
+        color: var(--navy);
+    }
+
+    /* ===== البادجات ===== */
+    .badge {
+        font-weight: 700;
+        border-radius: 6px;
+        padding: 5px 9px;
+        font-size: 11px;
+    }
+
+    .badge.bg-warning {
+        background: var(--navy) !important;
+        color: var(--white) !important;
+        border: 1px solid var(--navy);
+    }
+
+    .badge.bg-secondary {
+        background: #f1f5f9 !important;
+        color: var(--navy) !important;
+        border: 1px solid #e2e8f0;
+    }
+
+    /* ===== الأزرار ===== */
+    .btn-outline-success {
+        background: var(--white) !important;
+        border-color: #bbf7d0 !important;
+        color: #15803d !important;
+    }
+
+    .btn-outline-success:hover {
+        background: #ecfdf5 !important;
+        border-color: #86efac !important;
+        color: #15803d !important;
+    }
+
+    .btn-outline-danger {
+        background: var(--white) !important;
+        border-color: #fecaca !important;
+        color: #b91c1c !important;
+    }
+
+    .btn-outline-danger:hover {
+        background: #fef2f2 !important;
+        border-color: #fca5a5 !important;
+        color: #b91c1c !important;
+    }
+
+    /* ===== ألوان النصوص ===== */
+    .text-warning {
+        color: var(--navy) !important;
+    }
+
+    .text-muted {
+        color: var(--text-muted) !important;
+    }
+
+    a.text-muted:hover {
+        color: var(--navy) !important;
+    }
+
+    /* ===== DataTables ===== */
+    .dataTables_wrapper,
+    .dataTables_wrapper .dataTables_info,
+    .dataTables_wrapper .dataTables_length,
+    .dataTables_wrapper .dataTables_filter {
+        color: var(--navy) !important;
+    }
+
+    .dataTables_wrapper .dataTables_filter input,
+    .dataTables_wrapper .dataTables_length select {
+        background: var(--white);
+        color: var(--navy);
+        border: 1px solid var(--border);
+    }
+
+    .dataTables_wrapper .dataTables_paginate .paginate_button {
+        color: var(--navy) !important;
+    }
+
+    .dataTables_wrapper .dataTables_paginate .paginate_button.current,
+    .dataTables_wrapper .dataTables_paginate .paginate_button.current:hover {
+        background: var(--navy) !important;
+        color: var(--white) !important;
+        border: 1px solid var(--navy) !important;
+    }
+
+    .dataTables_wrapper .dataTables_paginate .paginate_button:hover {
+        background: var(--beige) !important;
+        color: var(--navy) !important;
+        border: 1px solid var(--border) !important;
+    }
+</style>
+
 <!-- Page Header -->
 <div class="page-head mb-4">
     <div class="page-head-icon"><i class="fas fa-envelope-open-text"></i></div>
@@ -26,9 +250,9 @@
     </div>
 </div>
 
-<div class="card border-secondary shadow-sm">
-    <div class="card-header bg-dark border-secondary py-3">
-        <h2 class="h5 fw-bold text-white mb-0"><i class="fas fa-inbox me-2 text-warning"></i>صندوق الوارد</h2>
+<div class="card shadow-sm">
+    <div class="card-header py-3">
+        <h2 class="h5 fw-bold mb-0"><i class="fas fa-inbox me-2 text-warning"></i>صندوق الوارد</h2>
     </div>
     <div class="card-body p-0">
         @if (!Model.Any())
@@ -43,7 +267,7 @@
         {
             <div class="table-responsive">
                 <table id="messagesTable" class="table table-hover align-middle mb-0">
-                    <thead class="bg-secondary text-white">
+                    <thead>
                         <tr>
                             <th scope="col" class="text-center">الحالة</th>
                             <th scope="col">المرسل</th>

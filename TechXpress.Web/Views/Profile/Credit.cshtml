@@ -18,7 +18,7 @@
         StoreCreditTransactionType.OrderRefund => "fa-rotate-left",
         StoreCreditTransactionType.OrderPayment => "fa-cart-shopping",
         StoreCreditTransactionType.AdminAdjustment => "fa-sliders",
-        StoreCreditTransactionType.WalletTopUp => "fa-plus-circle",
+        StoreCreditTransactionType.WalletTopUp => "fa-plus",
         _ => "fa-circle-info"
     };
 }
@@ -117,179 +117,6 @@
         flex-shrink: 0;
     }
 
-    .credit-topup {
-        display: grid;
-        grid-template-columns: minmax(0, 1.15fr) minmax(280px, .85fr);
-        gap: 20px;
-        margin-bottom: 26px;
-    }
-
-    .topup-card,
-    .topup-info {
-        background: var(--white);
-        border: 1px solid var(--border);
-        border-radius: 18px;
-        box-shadow: 0 6px 20px rgba(12, 34, 63, 0.04);
-    }
-
-    .topup-card { padding: 24px; }
-
-    .topup-head {
-        display: flex;
-        align-items: flex-start;
-        gap: 12px;
-        margin-bottom: 18px;
-    }
-
-    .topup-head-icon {
-        width: 44px;
-        height: 44px;
-        border-radius: 12px;
-        background: var(--navy);
-        color: var(--beige);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 18px;
-        flex-shrink: 0;
-    }
-
-    .topup-head h2 {
-        color: var(--navy);
-        font-size: 18px;
-        font-weight: 800;
-        margin: 0 0 3px;
-    }
-
-    .topup-head p {
-        color: var(--text-muted);
-        font-size: 13px;
-        margin: 0;
-        line-height: 1.7;
-    }
-
-    .topup-label {
-        display: block;
-        color: var(--navy);
-        font-size: 13px;
-        font-weight: 800;
-        margin-bottom: 8px;
-    }
-
-    .topup-presets {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-        margin-bottom: 12px;
-    }
-
-    .topup-preset {
-        border: 1.5px solid var(--border);
-        background: var(--beige);
-        color: var(--navy);
-        border-radius: 10px;
-        padding: 7px 15px;
-        font-size: 13px;
-        font-weight: 800;
-        transition: all .18s ease;
-    }
-
-    .topup-preset:hover,
-    .topup-preset.active {
-        background: var(--navy);
-        border-color: var(--navy);
-        color: var(--white);
-    }
-
-    .topup-input-row {
-        display: flex;
-        align-items: stretch;
-        border: 1.5px solid var(--border);
-        border-radius: 12px;
-        overflow: hidden;
-        background: #fff;
-        margin-bottom: 10px;
-    }
-
-    .topup-currency {
-        display: flex;
-        align-items: center;
-        padding: 0 14px;
-        background: #F5F0E8;
-        color: var(--navy);
-        font-weight: 800;
-        border-left: 1px solid var(--border);
-    }
-
-    .topup-input {
-        width: 100%;
-        border: 0;
-        outline: 0;
-        padding: 12px 14px;
-        color: var(--navy);
-        font-size: 17px;
-        font-weight: 800;
-        background: transparent;
-    }
-
-    .topup-hint {
-        color: var(--text-muted);
-        font-size: 12px;
-        margin-bottom: 14px;
-    }
-
-    .btn-topup {
-        width: 100%;
-        border: 0;
-        border-radius: 12px;
-        background: var(--navy);
-        color: var(--white);
-        padding: 12px 18px;
-        font-size: 14px;
-        font-weight: 800;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 8px;
-        transition: background .18s ease, transform .18s ease;
-    }
-
-    .btn-topup:hover {
-        background: var(--navy-light);
-        transform: translateY(-1px);
-    }
-
-    .topup-info {
-        padding: 24px;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        gap: 14px;
-        background: linear-gradient(145deg, #F5F0E8 0%, #FAF7F2 100%);
-    }
-
-    .topup-info-item {
-        display: flex;
-        align-items: flex-start;
-        gap: 10px;
-        color: var(--navy);
-        font-size: 13px;
-        line-height: 1.7;
-    }
-
-    .topup-info-item i {
-        width: 30px;
-        height: 30px;
-        border-radius: 9px;
-        background: rgba(12, 34, 63, .08);
-        color: var(--navy);
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        flex-shrink: 0;
-        font-size: 13px;
-    }
-
     .credit-card {
         background: var(--white);
         border: 1px solid var(--border);
@@ -382,18 +209,244 @@
         color: var(--navy) !important;
     }
 
-    @@media (max-width: 991px) {
-        .credit-topup { grid-template-columns: 1fr; }
-        .topup-info { flex-direction: row; flex-wrap: wrap; }
-        .topup-info-item { flex: 1 1 240px; }
+    .wallet-topup-card { margin-bottom: 26px; }
+
+    .wallet-topup-head {
+        background: var(--navy);
+        color: var(--white);
+        padding: 20px 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
     }
 
+    .wallet-topup-head-main {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+    }
+
+    .wallet-topup-head-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        background: rgba(250, 247, 242, .14);
+        border: 1px solid rgba(250, 247, 242, .22);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--tx-gold, #f5b301);
+        font-size: 18px;
+        flex-shrink: 0;
+    }
+
+    .wallet-topup-head h2 {
+        color: var(--white);
+        font-size: 17px;
+        font-weight: 800;
+        margin: 0 0 2px;
+    }
+
+    .wallet-topup-head p {
+        color: rgba(255, 255, 255, .72);
+        font-size: 12.5px;
+        margin: 0;
+    }
+
+    .wallet-topup-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: rgba(250, 247, 242, .10);
+        border: 1px solid rgba(250, 247, 242, .20);
+        color: var(--white);
+        border-radius: 999px;
+        padding: 6px 12px;
+        font-size: 12px;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .wallet-topup-badge i { color: var(--tx-gold, #f5b301); }
+
+    .wallet-topup-body {
+        display: grid;
+        grid-template-columns: minmax(0, 1.25fr) minmax(260px, .75fr);
+        gap: 24px;
+        padding: 24px;
+    }
+
+    .wallet-topup-main { min-width: 0; }
+
+    .wallet-topup-label {
+        display: block;
+        color: var(--navy);
+        font-size: 13px;
+        font-weight: 800;
+        margin-bottom: 10px;
+    }
+
+    .wallet-topup-amount {
+        display: flex;
+        align-items: center;
+        background: var(--cream);
+        border: 1.5px solid var(--border);
+        border-radius: 14px;
+        padding: 0 16px;
+        transition: border-color .2s ease, box-shadow .2s ease;
+    }
+
+    .wallet-topup-amount:focus-within {
+        border-color: var(--navy);
+        box-shadow: 0 0 0 4px rgba(12, 34, 63, .08);
+    }
+
+    .wallet-topup-amount input {
+        border: 0;
+        outline: 0;
+        background: transparent;
+        width: 100%;
+        padding: 16px 0;
+        font-size: 26px;
+        font-weight: 800;
+        color: var(--navy);
+        text-align: right;
+    }
+
+    .wallet-topup-amount span {
+        color: var(--text-muted);
+        font-size: 13px;
+        font-weight: 700;
+        padding-right: 10px;
+        white-space: nowrap;
+    }
+
+    .wallet-topup-presets {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 12px;
+    }
+
+    .wallet-topup-preset {
+        border: 1px solid var(--border);
+        background: var(--white);
+        color: var(--navy);
+        border-radius: 999px;
+        padding: 7px 14px;
+        font-size: 12.5px;
+        font-weight: 700;
+        transition: background .2s ease, border-color .2s ease, color .2s ease;
+    }
+
+    .wallet-topup-preset:hover {
+        background: var(--navy);
+        border-color: var(--navy);
+        color: var(--white);
+    }
+
+    .wallet-topup-hint {
+        margin: 12px 0 0;
+        color: var(--text-muted);
+        font-size: 12px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .wallet-topup-hint i { color: var(--navy-light); }
+
+    .wallet-topup-side {
+        background: linear-gradient(180deg, #F7F3EC 0%, #FAF7F2 100%);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .wallet-topup-side-icon {
+        width: 38px;
+        height: 38px;
+        border-radius: 11px;
+        background: var(--navy);
+        color: var(--tx-gold, #f5b301);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 15px;
+    }
+
+    .wallet-topup-side h3 {
+        color: var(--navy);
+        font-size: 14px;
+        font-weight: 800;
+        margin: 0;
+    }
+
+    .wallet-topup-side p {
+        color: var(--text-muted);
+        font-size: 12px;
+        line-height: 1.8;
+        margin: 0;
+    }
+
+    .wallet-topup-summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 12px 0;
+        border-top: 1px dashed var(--border);
+        border-bottom: 1px dashed var(--border);
+        margin-top: 2px;
+    }
+
+    .wallet-topup-summary span {
+        color: var(--text-muted);
+        font-size: 12px;
+    }
+
+    .wallet-topup-summary strong {
+        color: var(--navy);
+        font-size: 18px;
+        font-weight: 800;
+    }
+
+    .wallet-topup-submit {
+        margin-top: auto;
+        width: 100%;
+        border: 0;
+        border-radius: 12px;
+        background: var(--navy);
+        color: var(--white);
+        padding: 12px 16px;
+        font-size: 13.5px;
+        font-weight: 800;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        transition: background .2s ease, transform .2s ease;
+    }
+
+    .wallet-topup-submit:hover {
+        background: var(--navy-light);
+        transform: translateY(-1px);
+    }
+
+    .wallet-topup-submit i { color: var(--tx-gold, #f5b301); }
+
     @@media (max-width: 767px) {
+        .wallet-topup-head { padding: 18px; }
+        .wallet-topup-body { grid-template-columns: 1fr; padding: 18px; }
+        .wallet-topup-amount input { font-size: 22px; }
         .credit-hero { padding: 24px 20px; }
         .credit-hero-value { font-size: 34px; }
         .credit-hero-icon { display: none; }
-        .topup-card { padding: 20px; }
-        .topup-info { padding: 20px; }
         .credit-table thead { display: none; }
         .credit-table tbody td { display: block; text-align: right; border-bottom: none; padding: 6px 18px; }
         .credit-table tbody tr { display: block; border-bottom: 1px solid #F1ECE3; padding: 10px 0; }
@@ -404,10 +457,10 @@
     <div class="container">
         <div class="page-head">
             <div class="page-head-start">
-                <div class="page-head-icon"><i class="fas fa-wallet"></i></div>
+                <div class="page-head-icon"><i class="fas fa-coins"></i></div>
                 <div class="page-head-text">
                     <h1>محفظتي</h1>
-                    <p>اشحن رصيدك في أي وقت واستخدمه في كل مشترياتك</p>
+                    <p>رصيد المحفظة من الشحن والاسترداد، واستخدامه في المشتريات</p>
                 </div>
             </div>
             <div class="page-head-actions d-flex gap-2">
@@ -422,80 +475,69 @@
 
         <div class="credit-hero">
             <div>
-                <div class="credit-hero-label"><i class="fas fa-wallet"></i> الرصيد المتاح في محفظتك</div>
-                <div class="credit-hero-value">$@Model.Balance.ToString("F2")</div>
+                <div class="credit-hero-label"><i class="fas fa-wallet"></i> الرصيد المتاح الآن</div>
+                <div class="credit-hero-value">ج.م @Model.Balance.ToString("F2")</div>
                 <p class="credit-hero-note">
-                    يمكنك شحن المحفظة في أي وقت عبر Stripe، ثم استخدام الرصيد في أي عملية شراء.
-                    يُضاف الرصيد أيضًا تلقائيًا عند إلغاء طلب مدفوع أو إرجاع طلب تم توصيله.
+                    كل 1 ج.م = وحدة واحدة. يُضاف الرصيد عند شحن المحفظة أو إلغاء/إرجاع طلب مدفوع،
+                    ويُخصم تلقائيًا عند اختيار «استخدام رصيد المحفظة» في صفحة إتمام الطلب.
                 </p>
             </div>
-            <div class="credit-hero-icon"><i class="fas fa-hand-holding-dollar"></i></div>
+            <div class="credit-hero-icon"><i class="fas fa-money-bill-wave"></i></div>
         </div>
 
         @if (User.IsInRole("Customer"))
         {
-            <div class="credit-topup">
-                <div class="topup-card">
-                    <div class="topup-head">
-                        <div class="topup-head-icon"><i class="fas fa-plus"></i></div>
+            <div class="credit-card wallet-topup-card">
+                <div class="wallet-topup-head">
+                    <div class="wallet-topup-head-main">
+                        <div class="wallet-topup-head-icon"><i class="fas fa-wallet"></i></div>
                         <div>
-                            <h2>اشحن محفظتك</h2>
-                            <p>اختر مبلغًا سريعًا أو أدخل المبلغ الذي تريده، ثم أكمل الدفع بأمان عبر Stripe.</p>
+                            <h2>شحن المحفظة</h2>
+                            <p>اختر مبلغ الشحن وأتمم الدفع بأمان عبر Stripe</p>
                         </div>
                     </div>
+                    <span class="wallet-topup-badge"><i class="fas fa-shield-halved"></i> دفع آمن</span>
+                </div>
 
-                    <form asp-action="TopUp" method="post" id="walletTopUpForm">
-                        @Html.AntiForgeryToken()
-                        <label class="topup-label" for="topupAmount">مبلغ الشحن</label>
+                <form asp-action="TopUp" method="post" class="wallet-topup-body" id="walletTopUpForm">
+                    @Html.AntiForgeryToken()
 
-                        <div class="topup-presets" role="group" aria-label="مبالغ شحن سريعة">
-                            @foreach (var preset in new[] { 5m, 10m, 25m, 50m, 100m })
-                            {
-                                <button type="button" class="topup-preset" data-amount="@preset">
-                                    $@preset.ToString("0")
-                                </button>
-                            }
+                    <div class="wallet-topup-main">
+                        <label for="topupAmount" class="wallet-topup-label">المبلغ المراد شحنه</label>
+                        <div class="wallet-topup-amount">
+                            <input id="topupAmount" name="amount" type="number" min="50" max="50000"
+                                   step="0.01" value="500" inputmode="decimal" required />
+                            <span>ج.م</span>
                         </div>
 
-                        <div class="topup-input-row">
-                            <span class="topup-currency">$</span>
-                            <input id="topupAmount"
-                                   name="amount"
-                                   class="topup-input"
-                                   type="number"
-                                   min="1"
-                                   max="1000"
-                                   step="0.01"
-                                   value="25"
-                                   inputmode="decimal"
-                                   required
-                                   aria-describedby="topupHint" />
-                        </div>
-                        <div class="topup-hint" id="topupHint">
-                            الحد الأدنى $1.00 والحد الأقصى $1,000.00 لكل عملية شحن.
+                        <div class="wallet-topup-presets" aria-label="مبالغ سريعة">
+                            <button type="button" class="wallet-topup-preset" data-topup-preset="500">500</button>
+                            <button type="button" class="wallet-topup-preset" data-topup-preset="1000">1,000</button>
+                            <button type="button" class="wallet-topup-preset" data-topup-preset="2500">2,500</button>
+                            <button type="button" class="wallet-topup-preset" data-topup-preset="5000">5,000</button>
                         </div>
 
-                        <button type="submit" class="btn-topup">
-                            <i class="fas fa-lock"></i>
-                            الانتقال إلى الدفع الآمن
+                        <p class="wallet-topup-hint">
+                            <i class="fas fa-circle-info"></i>
+                            الحد الأدنى 50 ج.م والحد الأقصى 50,000 ج.م.
+                        </p>
+                    </div>
+
+                    <aside class="wallet-topup-side">
+                        <div class="wallet-topup-side-icon"><i class="fas fa-lock"></i></div>
+                        <h3>إتمام الشحن بأمان</h3>
+                        <p>سيتم تحويلك إلى Stripe لإتمام عملية الدفع، ثم يُضاف المبلغ إلى محفظتك مباشرة.</p>
+
+                        <div class="wallet-topup-summary">
+                            <span>المبلغ المختار</span>
+                            <strong><span id="topupPreview">500</span> ج.م</strong>
+                        </div>
+
+                        <button type="submit" class="wallet-topup-submit">
+                            <i class="fas fa-arrow-left"></i> شحن المحفظة الآن
                         </button>
-                    </form>
-                </div>
-
-                <div class="topup-info">
-                    <div class="topup-info-item">
-                        <i class="fas fa-bolt"></i>
-                        <span>الرصيد يظهر في محفظتك فور تأكيد الدفع، ويمكنك استخدامه مباشرة في إتمام الطلب.</span>
-                    </div>
-                    <div class="topup-info-item">
-                        <i class="fas fa-shield-halved"></i>
-                        <span>الدفع يتم عبر Stripe في وضع الاختبار، ولا نحتفظ ببيانات بطاقتك على خوادمنا.</span>
-                    </div>
-                    <div class="topup-info-item">
-                        <i class="fas fa-rotate-left"></i>
-                        <span>لو ألغيت الدفع أو فشل، لن يُخصم منك شيء وتبقى محفظتك كما هي.</span>
-                    </div>
-                </div>
+                    </aside>
+                </form>
             </div>
         }
 
@@ -538,10 +580,10 @@
                                             </a>
                                         }
                                     </td>
-                                    <td class="text-center fw-bold">$@tx.BalanceAfter.ToString("F2")</td>
+                                    <td class="text-center fw-bold">ج.م @tx.BalanceAfter.ToString("F2")</td>
                                     <td class="text-center">
                                         <span class="credit-amount @(positive ? "positive" : "negative")">
-                                            @(positive ? "+" : "-") $@Math.Abs(tx.Amount).ToString("F2")
+                                            @(positive ? "+" : "-") ج.م @Math.Abs(tx.Amount).ToString("F2")
                                         </span>
                                     </td>
                                 </tr>
@@ -553,10 +595,10 @@
             else
             {
                 <div class="credit-empty">
-                    <i class="fas fa-wallet"></i>
+                    <i class="fas fa-coins"></i>
                     <h3 class="h6 fw-bold mb-2">لا توجد حركات على المحفظة حتى الآن</h3>
                     <p class="mb-0 small">
-                        اشحن محفظتك من الأعلى، أو عند إلغاء طلب مدفوع أو إرجاع طلب تم توصيله ستظهر قيمته هنا.
+                        عند شحن المحفظة أو إلغاء/إرجاع طلب مدفوع، ستظهر القيمة هنا جاهزة للاستخدام.
                     </p>
                 </div>
             }
@@ -564,31 +606,25 @@
     </div>
 </section>
 
-@section Scripts {
-    <script>
-        (function () {
-            const amountInput = document.getElementById('topupAmount');
-            const presetButtons = document.querySelectorAll('.topup-preset');
-            if (!amountInput || !presetButtons.length) return;
+<script>
+    (function () {
+        var amountInput = document.getElementById('topupAmount');
+        var preview = document.getElementById('topupPreview');
+        if (!amountInput || !preview) return;
 
-            function syncActivePreset() {
-                const current = parseFloat(amountInput.value || '0');
-                presetButtons.forEach(function (button) {
-                    const value = parseFloat(button.dataset.amount || '0');
-                    button.classList.toggle('active', Math.abs(current - value) < 0.001);
-                });
-            }
+        function updatePreview() {
+            var value = Number(amountInput.value || 0);
+            preview.textContent = value.toLocaleString('en-US', { maximumFractionDigits: 2 });
+        }
 
-            presetButtons.forEach(function (button) {
-                button.addEventListener('click', function () {
-                    amountInput.value = button.dataset.amount;
-                    syncActivePreset();
-                    amountInput.focus();
-                });
+        document.querySelectorAll('[data-topup-preset]').forEach(function (button) {
+            button.addEventListener('click', function () {
+                amountInput.value = button.getAttribute('data-topup-preset');
+                updatePreview();
             });
+        });
 
-            amountInput.addEventListener('input', syncActivePreset);
-            syncActivePreset();
-        })();
-    </script>
-}
+        amountInput.addEventListener('input', updatePreview);
+        updatePreview();
+    })();
+</script>

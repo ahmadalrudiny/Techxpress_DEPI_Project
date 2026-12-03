@@ -1,7 +1,5 @@
 # TechXpress: UI/UX Design
 
-**Team:** Ahmed Alaa El-Din Ahmed, Alaa Essam, Yostina Osama, Wesam Ashraf, Awad Karim
-
 ## 1. Design Goals
 
 TechXpress is an Arabic-first marketplace for electronics. The interface is designed to make browsing, checkout, and order tracking feel fast and trustworthy for customers, while giving vendors and administrators dense but readable operational screens.
@@ -60,11 +58,9 @@ TechXpress is an Arabic-first marketplace for electronics. The interface is desi
 
 ### 3.2 Vendor Layout
 
-- Uses the same dark admin-style shell (`_VendorLayout`) as the administration area: RTL sidebar, grouped navigation, top bar, KPI cards, tables, and forms.
-- Sidebar groups: Overview (dashboard) and Store Management (products, add product, orders, wallet); footer links to the storefront and logout.
-- Top bar shows vendor identity and a vendor badge.
+- Left-side navigation (`_VendorNav`) with dashboard, products, orders, wallet, and store profile.
+- Top bar shows vendor identity and logout.
 - Operational tables use DataTables with Arabic search, pagination, and page-length controls.
-- `wwwroot/css/vendor-admin.css` aligns existing vendor page styles with the admin dark theme.
 
 ### 3.3 Admin Layout
 
@@ -101,16 +97,16 @@ TechXpress is an Arabic-first marketplace for electronics. The interface is desi
 | Products | Search, category filter, sorting, responsive product grid, pagination |
 | Product details | Image, price, stock, vendor, description, add-to-cart, reviews (verified buyers only) |
 | Cart | Item rows, quantity update, remove, subtotal, checkout CTA, empty state |
-| Checkout | Governorate dropdown (28 Egyptian governorates), shipping address prefilled from profile, promo code, optional wallet-credit box with available balance, live amount due, order summary |
+| Checkout | Governorate selector, shipping address, promo code, optional store-credit box with available balance, live amount due, order summary |
 | Stripe redirect | Full-page redirect; no card data stored by TechXpress |
 | Payment success | Confirmation, order number, links to order details and shopping |
 | Payment cancelled | Explanation, retained cart, retry action |
 | Payment error | Dedicated error page when Stripe session creation fails; retry and support links |
-| Login / Register | Split auth layout, Google button, governorate dropdown (28 governorates), inline alerts, vendor-application link |
-| Profile hub | User card, wallet balance card, quick actions, account navigation |
+| Login / Register | Split auth layout, Google button, inline alerts, vendor-application link, Egyptian governorate selector on registration |
+| Profile hub | User card, wallet/store-credit balance card, quick actions, account navigation, governorate in editable profile |
 | Orders | Status badges, total order value, cancel for Pending/Paid, return for Delivered |
 | Order details | Items, shipping status per vendor, payment method (Stripe or store credit), credit-used row, cancel/return actions |
-| Wallet (“My Wallet”) | Available balance hero, quick top-up amounts, custom amount ($1–$1,000), Stripe secure-payment panel, transaction table with type, description, balance after, signed amount |
+| Credit ledger / Wallet | Available balance hero, secure top-up card with amount input, quick amounts (500/1,000/2,500/5,000 EGP), live selected-amount summary, Stripe note, transaction table with type, description, balance after, signed amount |
 | Wishlist | Saved products with add-to-cart and remove |
 
 ### 5.2 Vendor Screens
@@ -159,26 +155,31 @@ TechXpress is an Arabic-first marketplace for electronics. The interface is desi
 4. If credit covers the full total, the order is created `Paid` with payment reference `STORE_CREDIT` and no Stripe redirect.
 5. Otherwise, only the remaining cash amount is sent to Stripe.
 
-### 6.3 Wallet Top-Up
-
-1. Customer opens **My Wallet** (`/Profile/Credit`) from the profile menu.
-2. Customer picks a quick amount or enters any amount from **$1.00 to $1,000.00**.
-3. The app creates a Stripe Checkout session and redirects the customer to Stripe test checkout.
-4. On success, the app verifies the paid session, credits the wallet exactly once, and logs a `WalletTopUp` ledger entry.
-5. Revisiting the same success URL is idempotent and shows an “already topped up” message instead of double-crediting.
-6. On cancel, the wallet is unchanged and the customer returns to the wallet page.
-
-### 6.4 Cancel and Return Refunds
+### 6.3 Cancel and Return Refunds
 
 - **Pending order:** cancel restores stock and returns only the reserved credit.
 - **Paid or Shipped order:** cancel restores stock, refunds the full order value (cash + used credit) as store credit, reverses vendor earnings and platform commission.
 - **Delivered order:** the customer uses **Return**; the full value is refunded as store credit, stock is restored, and vendor/platform earnings are reversed. The status becomes `Returned`.
 
-### 6.5 Vendor Shipping
+### 6.4 Vendor Shipping
 
 - Vendors advance each order item independently: Pending → Preparing → Shipped → Delivered.
 - The parent order advances automatically only when all items reach the same stage.
 - Cancelled and returned orders show a terminal notice and cannot be shipped.
+
+### 6.5 Wallet Top-Up
+
+1. Customer opens **My Wallet** and chooses an amount between 50 and 50,000 EGP, or selects a quick amount.
+2. The selected amount is previewed immediately and the customer submits the form.
+3. The system creates a Stripe Checkout session in EGP and redirects the customer.
+4. On the success return, the system verifies the paid session and adds the amount to the wallet once.
+5. The new `WalletTopUp` transaction appears at the top of the ledger with the new balance.
+
+### 6.6 Governorate Selection and Regional Analytics
+
+1. The customer selects an Egyptian governorate during registration, profile editing, or checkout.
+2. The checkout stores the governorate on the order as `ShippingGovernorate`.
+3. Admin analytics groups confirmed orders by governorate to show the highest and lowest purchasing regions.
 
 ## 7. Responsive Behaviour
 
@@ -213,5 +214,5 @@ TechXpress is an Arabic-first marketplace for electronics. The interface is desi
 - jQuery for cart updates, checkout totals, and confirmation dialogs.
 - DataTables for admin/vendor lists; Toastr for notifications; Font Awesome for icons.
 - No client-side SPA framework; navigation is server-rendered for reliability and SEO.
-- Shared layouts/partials: `_Layout`, `_VendorLayout`, `_AdminLayout`, `_ToastrNotifications`, `_ProductCardsPartial`, `_ProductResultsPartial`.
-- Design tokens are defined per page or in `wwwroot/css/site.css`; vendor pages are aligned to the admin shell through `wwwroot/css/vendor-admin.css`, while page-specific styles remain scoped in the Razor view.
+- Shared partials: `_Layout`, `_VendorNav`, `_ToastrNotifications`, `_ProductCardsPartial`, `_ProductResultsPartial`.
+- Design tokens are defined per page or in `wwwroot/css/site.css`; page-specific styles are scoped in the Razor view to avoid regressions.

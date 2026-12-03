@@ -2,7 +2,7 @@
     ViewData["Title"] = "إلغاء الدفع - TechXpress";
     int? retryOrderId = ViewData["RetryOrderId"] as int?;
     decimal? retryTotal = ViewData["RetryTotal"] as decimal?;
-    var retryAmountText = retryTotal.HasValue ? $" (${retryTotal.Value:F2})" : string.Empty;
+    var retryAmountText = retryTotal.HasValue ? $" (ج.م {retryTotal.Value:F2})" : string.Empty;
     var cartItemCount = ViewData["CartItemCount"] as int? ?? 0;
 }
 

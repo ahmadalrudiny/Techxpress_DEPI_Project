@@ -396,7 +396,7 @@
                                 <tr>
                                     <td><span class="fw-bold" style="color: var(--navy);">#@order.Id</span></td>
                                     <td><span class="text-muted small">@order.OrderDate.ToString("yyyy/MM/dd")</span></td>
-                                    <td><span class="fw-bold" style="color: var(--navy); font-size: 15px;">$@((order.TotalAmount + order.StoreCreditUsed).ToString("F2"))</span></td>
+                                    <td><span class="fw-bold" style="color: var(--navy); font-size: 15px;">ج.م @((order.TotalAmount + order.StoreCreditUsed).ToString("F2"))</span></td>
                                     <td>
                                         @switch (order.Status)
                                         {
@@ -437,7 +437,7 @@
                                                  order.Status == TechXpress.Data.Entities.OrderStatus.Paid)
                                             {
                                                 <form asp-action="CancelOrder" asp-route-id="@order.Id" method="post" class="d-inline"
-                                                      onsubmit="return confirm('هل أنت متأكد من إلغاء هذا الطلب؟ سيتم استرجاع الكميات إلى المخزون، وإذا كان مدفوعًا ستُضاف قيمته إلى محفظتك.');">
+                                                      onsubmit="return confirm('هل أنت متأكد من إلغاء هذا الطلب؟ سيتم استرجاع الكميات إلى المخزون، وإذا كان مدفوعًا ستُضاف قيمته إلى رصيد نقاطك.');">
                                                     @Html.AntiForgeryToken()
                                                     <button type="submit" class="btn-table-cancel">
                                                         <i class="fas fa-circle-xmark ms-1"></i>إلغاء
@@ -447,7 +447,7 @@
                                             @if (order.Status == TechXpress.Data.Entities.OrderStatus.Delivered)
                                             {
                                                 <form asp-action="ReturnOrder" asp-route-id="@order.Id" method="post" class="d-inline"
-                                                      onsubmit="return confirm('هل تريد إرجاع هذا الطلب؟ سيتم استرداد قيمته كاملة إلى محفظتك لاستخدامها في مشترياتك القادمة.');">
+                                                      onsubmit="return confirm('هل تريد إرجاع هذا الطلب؟ سيتم استرداد قيمته كاملة كنقاط في رصيدك لاستخدامها في مشترياتك القادمة.');">
                                                     @Html.AntiForgeryToken()
                                                     <button type="submit" class="btn-table-action">
                                                         <i class="fas fa-rotate-left ms-1"></i>إرجاع

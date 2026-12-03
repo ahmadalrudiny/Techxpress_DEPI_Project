@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -108,7 +108,7 @@ public static class DbInitializer
             {
                 Name = "Demo Laptop Pro",
                 Description = "لابتوب تجريبي للبائع التجريبي",
-                Price = 1200m,
+                Price = 60000m,
                 StockQuantity = 10,
                 CategoryId = laptops.Id,
                 VendorId = vendor.Id,
@@ -119,7 +119,7 @@ public static class DbInitializer
             {
                 Name = "Demo Mobile X",
                 Description = "هاتف محمول تجريبي للبائع التجريبي",
-                Price = 600m,
+                Price = 30000m,
                 StockQuantity = 15,
                 CategoryId = mobiles.Id,
                 VendorId = vendor.Id,
@@ -143,23 +143,23 @@ public static class DbInitializer
         context.Categories.AddRange(laptops, mobiles, cameras, accessories);
 
         context.Products.AddRange(
-            new Product { Name = "Dell XPS 13", Description = "13-inch ultrabook, 16GB RAM, 512GB SSD", Price = 1199, StockQuantity = 15, Category = laptops, ImageUrl = "/images/products/1.jpg" },
-            new Product { Name = "MacBook Air M2", Description = "13-inch, 8GB RAM, 256GB SSD", Price = 1099, StockQuantity = 10, Category = laptops, ImageUrl = "/images/products/2.jpg" },
-            new Product { Name = "Lenovo ThinkPad X1", Description = "14-inch business laptop", Price = 1399, StockQuantity = 8, Category = laptops, ImageUrl = "/images/products/3.jpg" },
-            new Product { Name = "HP Pavilion 15", Description = "15.6-inch, 16GB RAM, 512GB SSD", Price = 749, StockQuantity = 20, Category = laptops, ImageUrl = "/images/products/4.jpg" },
+            new Product { Name = "Dell XPS 13", Description = "13-inch ultrabook, 16GB RAM, 512GB SSD", Price = 59950, StockQuantity = 15, Category = laptops, ImageUrl = "/images/products/1.jpg" },
+            new Product { Name = "MacBook Air M2", Description = "13-inch, 8GB RAM, 256GB SSD", Price = 54950, StockQuantity = 10, Category = laptops, ImageUrl = "/images/products/2.jpg" },
+            new Product { Name = "Lenovo ThinkPad X1", Description = "14-inch business laptop", Price = 69950, StockQuantity = 8, Category = laptops, ImageUrl = "/images/products/3.jpg" },
+            new Product { Name = "HP Pavilion 15", Description = "15.6-inch, 16GB RAM, 512GB SSD", Price = 37450, StockQuantity = 20, Category = laptops, ImageUrl = "/images/products/4.jpg" },
 
-            new Product { Name = "iPhone 15", Description = "128GB, 6.1-inch display", Price = 799, StockQuantity = 25, Category = mobiles, ImageUrl = "/images/products/5.jpg" },
-            new Product { Name = "Samsung Galaxy S24", Description = "256GB, 6.2-inch display", Price = 849, StockQuantity = 18, Category = mobiles, ImageUrl = "/images/products/6.jpg" },
-            new Product { Name = "Google Pixel 8", Description = "128GB, great camera", Price = 699, StockQuantity = 12, Category = mobiles, ImageUrl = "/images/products/7.jpg" },
-            new Product { Name = "Xiaomi 13T", Description = "256GB, 144Hz display", Price = 499, StockQuantity = 30, Category = mobiles, ImageUrl = "/images/products/8.jpg" },
+            new Product { Name = "iPhone 15", Description = "128GB, 6.1-inch display", Price = 39950, StockQuantity = 25, Category = mobiles, ImageUrl = "/images/products/5.jpg" },
+            new Product { Name = "Samsung Galaxy S24", Description = "256GB, 6.2-inch display", Price = 42450, StockQuantity = 18, Category = mobiles, ImageUrl = "/images/products/6.jpg" },
+            new Product { Name = "Google Pixel 8", Description = "128GB, great camera", Price = 34950, StockQuantity = 12, Category = mobiles, ImageUrl = "/images/products/7.jpg" },
+            new Product { Name = "Xiaomi 13T", Description = "256GB, 144Hz display", Price = 24950, StockQuantity = 30, Category = mobiles, ImageUrl = "/images/products/8.jpg" },
 
-            new Product { Name = "Canon EOS R50", Description = "Mirrorless camera, 24MP", Price = 679, StockQuantity = 7, Category = cameras, ImageUrl = "/images/products/9.jpg" },
-            new Product { Name = "Sony Alpha A6400", Description = "Mirrorless camera with 4K video", Price = 899, StockQuantity = 6, Category = cameras, ImageUrl = "/images/products/10.jpg" },
-            new Product { Name = "Nikon Z50", Description = "20.9MP mirrorless camera", Price = 859, StockQuantity = 5, Category = cameras, ImageUrl = "/images/products/11.jpg" },
+            new Product { Name = "Canon EOS R50", Description = "Mirrorless camera, 24MP", Price = 33950, StockQuantity = 7, Category = cameras, ImageUrl = "/images/products/9.jpg" },
+            new Product { Name = "Sony Alpha A6400", Description = "Mirrorless camera with 4K video", Price = 44950, StockQuantity = 6, Category = cameras, ImageUrl = "/images/products/10.jpg" },
+            new Product { Name = "Nikon Z50", Description = "20.9MP mirrorless camera", Price = 42950, StockQuantity = 5, Category = cameras, ImageUrl = "/images/products/11.jpg" },
 
-            new Product { Name = "Sony WH-1000XM5", Description = "Noise cancelling headphones", Price = 349, StockQuantity = 22, Category = accessories, ImageUrl = "/images/products/12.jpg" },
-            new Product { Name = "Anker 65W Charger", Description = "Fast USB-C charger", Price = 39, StockQuantity = 50, Category = accessories, ImageUrl = "/images/products/13.jpg" },
-            new Product { Name = "Logitech MX Master 3S", Description = "Wireless mouse", Price = 99, StockQuantity = 35, Category = accessories, ImageUrl = "/images/products/14.jpg" }
+            new Product { Name = "Sony WH-1000XM5", Description = "Noise cancelling headphones", Price = 17450, StockQuantity = 22, Category = accessories, ImageUrl = "/images/products/12.jpg" },
+            new Product { Name = "Anker 65W Charger", Description = "Fast USB-C charger", Price = 1950, StockQuantity = 50, Category = accessories, ImageUrl = "/images/products/13.jpg" },
+            new Product { Name = "Logitech MX Master 3S", Description = "Wireless mouse", Price = 4950, StockQuantity = 35, Category = accessories, ImageUrl = "/images/products/14.jpg" }
         );
 
         await context.SaveChangesAsync();

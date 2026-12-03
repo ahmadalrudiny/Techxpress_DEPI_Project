@@ -184,7 +184,7 @@ public class OrderService : IOrderService
                 order.Id, userId, storeCreditUsed);
 
             var message = storeCreditUsed > 0
-                ? $"تم إنشاء طلبك بنجاح وتم استخدام ${storeCreditUsed:F2} من رصيد محفظتك."
+                ? $"تم إنشاء طلبك بنجاح وتم استخدام ج.م {storeCreditUsed:F2} من رصيد محفظتك."
                 : "تم إنشاء طلبك بنجاح.";
 
             return (true, message, order.Id);
@@ -406,7 +406,7 @@ public class OrderService : IOrderService
             _logger.LogInformation("Order {OrderId} cancelled by user {UserId}", id, userId);
 
             if (wasPaid && refundAmount > 0)
-                return (true, $"تم إلغاء الطلب واستعادة الكميات، وأُضيف ${refundAmount:F2} إلى محفظتك.");
+                return (true, $"تم إلغاء الطلب واستعادة الكميات، وأُضيف ج.م {refundAmount:F2} إلى محفظتك.");
 
             if (!wasPaid && refundAmount > 0)
                 return (true, "تم إلغاء الطلب واستعادة الكميات ورصيد المحفظة المستخدم.");
@@ -482,7 +482,7 @@ public class OrderService : IOrderService
             await _walletService.ReverseOrderCommissionAsync(id);
 
             _logger.LogInformation("Order {OrderId} returned by user {UserId}", id, userId);
-            return (true, $"تم إرجاع الطلب وأُضيف ${refundAmount:F2} إلى محفظتك.");
+            return (true, $"تم إرجاع الطلب وأُضيف ج.م {refundAmount:F2} إلى محفظتك.");
         }
         catch (Exception ex)
         {

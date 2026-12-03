@@ -9,11 +9,955 @@
     var maxTopRegion = Model.TopRegions.Any() ? Model.TopRegions.Max(r => r.Sales) : 0m;
     var maxBottomRegion = Model.BottomRegions.Any() ? Model.BottomRegions.Max(r => r.Sales) : 0m;
     var netProfitText = Model.NetProfit < 0
-        ? "-$" + Math.Abs(Model.NetProfit).ToString("N2", CultureInfo.InvariantCulture)
-        : "$" + Model.NetProfit.ToString("N2", CultureInfo.InvariantCulture);
+        ? "-ج.م " + Math.Abs(Model.NetProfit).ToString("N2", CultureInfo.InvariantCulture)
+        : "ج.م " + Model.NetProfit.ToString("N2", CultureInfo.InvariantCulture);
     string BarWidth(decimal value, decimal max)
         => max <= 0 ? "0" : (value / max * 100m).ToString("0", CultureInfo.InvariantCulture);
 }
+
+<style>
+    :root {
+        --beige: #FAF7F2;
+        --beige-hover: #EDE6DB;
+        --cream: #F4F6FA;
+        --navy: #0C223F;
+        --navy-dark: #071528;
+        --navy-light: #153359;
+        --border: #E3D9C9;
+        --white: #FFFFFF;
+        --text-dark: #0C223F;
+        --text-muted: #64748b;
+        --gold: #f59e0b;
+    }
+
+    body {
+        background-color: var(--cream);
+    }
+
+    /* ===== هيدر الصفحة ===== */
+    .page-head {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
+        padding: 22px 24px;
+        border-radius: 18px;
+        background: var(--white);
+        border: 1px solid var(--border);
+        box-shadow: 0 4px 16px rgba(12,34,63,.04);
+    }
+
+    .page-head-icon {
+        width: 55px;
+        height: 55px;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+        background: var(--beige);
+        border: 1px solid var(--border);
+        color: var(--navy);
+        flex-shrink: 0;
+    }
+
+    .page-head-text {
+        flex: 1;
+        min-width: 200px;
+    }
+
+        .page-head-text h1 {
+            color: var(--navy);
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .page-head-text p {
+            color: var(--text-muted);
+            font-size: 13px;
+            margin-bottom: 0;
+        }
+
+    .form-select,
+    .form-control {
+        background-color: var(--white);
+        color: var(--navy);
+        border: 1px solid var(--border);
+    }
+
+        .form-select:focus,
+        .form-control:focus {
+            background-color: var(--white);
+            color: var(--navy);
+            border-color: var(--navy);
+            box-shadow: 0 0 0 .2rem rgba(12,34,63,.12);
+        }
+
+        .form-control::placeholder {
+            color: var(--text-muted);
+        }
+
+    /* ===== بانر المبيعات (نصفين: لون مميز + تفاصيل بيضاء) ===== */
+    .sb-card {
+        display: flex !important;
+        align-items: stretch;
+        gap: 0;
+        border-radius: 20px;
+        background: transparent;
+        border: 0;
+        box-shadow: 0 10px 28px rgba(12,34,63,.14);
+    }
+
+    .sb-main {
+        position: relative;
+        flex: 0 0 42%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        padding: 32px 34px;
+        color: #FFFFFF;
+        overflow: hidden;
+        border-radius: 0 20px 20px 0;
+        background: linear-gradient(135deg, #071528 0%, #0C223F 55%, #173860 100%);
+    }
+
+        .sb-main::before {
+            content: "";
+            position: absolute;
+            width: 260px;
+            height: 260px;
+            border-radius: 50%;
+            left: -90px;
+            bottom: -130px;
+            background: rgba(250,247,242,.06);
+            pointer-events: none;
+        }
+
+        .sb-main::after {
+            content: "";
+            position: absolute;
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            right: -50px;
+            top: -60px;
+            background: rgba(250,247,242,.045);
+            pointer-events: none;
+        }
+
+        .sb-main > * {
+            position: relative;
+            z-index: 1;
+        }
+
+    .sb-label {
+        display: block;
+        color: #E3D9C9;
+        font-size: 14px;
+        font-weight: 700;
+    }
+
+    .sb-value {
+        color: #FFFFFF;
+        font-size: clamp(34px, 4.2vw, 48px);
+        font-weight: 800;
+        letter-spacing: -1px;
+        line-height: 1.15;
+        margin-top: 8px;
+    }
+
+    .sb-icon {
+        width: 64px;
+        height: 64px;
+        border-radius: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        font-size: 26px;
+        color: var(--navy);
+        background: var(--beige);
+        border: 1px solid var(--border);
+    }
+
+    .sb-side {
+        flex: 1;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        align-items: center;
+        gap: 10px;
+        padding: 24px 28px;
+        background: var(--white);
+        border: 1.5px solid var(--navy);
+        border-right: 0;
+        border-radius: 20px 0 0 20px;
+    }
+
+    .sb-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 0 10px;
+    }
+
+        .sb-item + .sb-item {
+            border-right: 1px solid var(--border);
+            padding-right: 20px;
+        }
+
+    .sb-item-icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        font-size: 16px;
+        color: var(--navy);
+        background: var(--beige);
+        border: 1px solid var(--border);
+    }
+
+    .sb-item small {
+        display: block;
+        color: var(--text-muted);
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .sb-item strong {
+        display: block;
+        color: var(--navy);
+        font-size: 15px;
+        font-weight: 800;
+        line-height: 1.5;
+    }
+
+    @@media (max-width: 991.98px) {
+        .sb-card {
+            flex-direction: column;
+        }
+
+        .sb-main {
+            flex: none;
+            border-radius: 20px 20px 0 0;
+        }
+
+        .sb-side {
+            border-right: 1.5px solid var(--navy);
+            border-top: 0;
+            border-radius: 0 0 20px 20px;
+        }
+
+        .sb-side {
+            grid-template-columns: 1fr;
+            gap: 14px;
+        }
+
+        .sb-item + .sb-item {
+            border-right: 0;
+            padding-right: 10px;
+        }
+    }
+
+    /* ===== كروت المؤشرات المالية ===== */
+    .dash-kpis {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 16px;
+        margin-bottom: 24px;
+    }
+
+    .dash-kpi {
+        background: var(--white);
+        border: 1px solid var(--border) !important;
+        border-radius: 18px !important;
+        padding: 22px !important;
+        min-height: 160px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 4px 16px rgba(12,34,63,.04) !important;
+        transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+    }
+
+        /* إلغاء أي خط برتقالي جانبي جاي من ملف site.css */
+        .dash-kpi::before {
+            content: none !important;
+            display: none !important;
+        }
+
+        .dash-kpi::after {
+            content: "";
+            position: absolute;
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            background: var(--beige);
+            opacity: .55;
+            left: -42px;
+            bottom: -55px;
+            pointer-events: none;
+        }
+
+        .dash-kpi:hover {
+            transform: translateY(-4px);
+            border-color: #d5c6b2 !important;
+            box-shadow: 0 12px 28px rgba(12,34,63,.09) !important;
+        }
+
+        .dash-kpi .ico {
+            font-size: 20px;
+            margin-bottom: 3px;
+            color: var(--navy);
+            opacity: .55;
+        }
+
+        .dash-kpi .lbl {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        .dash-kpi .val {
+            font-size: 23px;
+            font-weight: 800;
+            line-height: 1.3;
+            overflow-wrap: anywhere;
+            color: var(--navy);
+        }
+
+        .dash-kpi .sub {
+            font-size: 11px;
+            line-height: 1.7;
+            color: var(--text-muted);
+        }
+
+        .dash-kpi.kpi-blue .ico {
+            color: var(--navy-light);
+        }
+
+        .dash-kpi.kpi-red .ico {
+            color: #b91c1c;
+        }
+
+        .dash-kpi.kpi-green .ico {
+            color: #15803d;
+        }
+
+        .dash-kpi .val.text-success {
+            color: #15803d !important;
+        }
+
+        .dash-kpi .val.text-danger {
+            color: #b91c1c !important;
+        }
+
+    /* ===== كروت الإحصائيات ===== */
+    .stat-card {
+        background: var(--white) !important;
+        border: 1px solid var(--border) !important;
+        border-radius: 18px !important;
+        padding: 22px !important;
+        min-height: 115px;
+        box-shadow: 0 4px 16px rgba(12,34,63,.04) !important;
+        transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+    }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            border-color: #d5c6b2 !important;
+            box-shadow: 0 12px 28px rgba(12,34,63,.09) !important;
+        }
+
+        .stat-card h2 {
+            color: var(--navy);
+            font-size: 27px;
+            font-weight: 800;
+            margin-bottom: 8px !important;
+        }
+
+        .stat-card p {
+            margin-bottom: 0;
+            font-weight: 600;
+        }
+
+        .stat-card > div > div:last-child {
+            width: 52px;
+            height: 52px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--beige);
+            border: 1px solid var(--border);
+        }
+
+        .stat-card .text-warning,
+        .stat-card .text-primary {
+            color: var(--navy) !important;
+        }
+
+        .stat-card .text-info {
+            color: var(--navy-light) !important;
+        }
+
+        .stat-card .text-success {
+            color: #15803d !important;
+        }
+
+    /* ===== شبكات اللوحة والبانلز ===== */
+    .dash-grid,
+    .expense-layout {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+        margin-bottom: 24px;
+    }
+
+    .dash-panel {
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: 18px !important;
+        overflow: hidden;
+        box-shadow: 0 4px 16px rgba(12,34,63,.04);
+        transition: box-shadow .2s ease, transform .2s ease;
+    }
+
+        .dash-panel:hover {
+            box-shadow: 0 10px 26px rgba(12,34,63,.07);
+        }
+
+    .dash-panel-head {
+        background: var(--beige);
+        border-bottom: 1px solid var(--border);
+        padding: 17px 20px !important;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+        .dash-panel-head h2 {
+            color: var(--navy);
+            font-size: 16px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            margin: 0;
+        }
+
+            .dash-panel-head h2 i {
+                color: var(--navy);
+            }
+
+        .dash-panel-head .hint {
+            color: var(--text-muted);
+            font-size: 12px;
+        }
+
+    .dash-panel-tools {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .dash-panel-link {
+        color: var(--navy);
+        font-size: 12.5px;
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+        .dash-panel-link:hover {
+            color: var(--navy-light);
+            text-decoration: underline;
+        }
+
+    .dash-panel-body {
+        color: var(--navy);
+        padding: 20px !important;
+    }
+
+    .dash-empty {
+        color: var(--text-muted);
+        text-align: center;
+        padding: 24px 12px;
+        font-size: 13px;
+    }
+
+        .dash-empty i {
+            color: var(--navy);
+            font-size: 26px;
+        }
+
+    /* ===== جدول الأكثر مبيعًا ===== */
+    .dash-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+        .dash-table thead th {
+            background: var(--beige);
+            color: var(--navy);
+            border-bottom: 1px solid var(--border);
+            font-size: 12px;
+            font-weight: 800;
+            padding: 10px 8px;
+            text-align: right;
+        }
+
+        .dash-table tbody td {
+            color: var(--navy);
+            border-bottom: 1px solid var(--border);
+            font-size: 13px;
+            padding: 11px 8px;
+        }
+
+        .dash-table tbody tr:hover {
+            background: var(--beige);
+        }
+
+        .dash-table .rank {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 800;
+            background: var(--beige);
+            color: var(--navy);
+            border: 1px solid var(--border);
+        }
+
+        .dash-table .units,
+        .dash-table .money {
+            color: var(--navy);
+            font-weight: 800;
+        }
+
+    /* ===== المناطق ===== */
+    .region-block {
+        margin-bottom: 18px;
+    }
+
+        .region-block:last-child {
+            margin-bottom: 0;
+        }
+
+        .region-block h4 {
+            color: var(--navy);
+            font-size: 13px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+            .region-block h4 .dot {
+                width: 8px;
+                height: 8px;
+                border-radius: 50%;
+                background: var(--navy);
+                display: inline-block;
+            }
+
+        .region-block.bottom h4 .dot {
+            background: #94a3b8;
+        }
+
+    .region-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 10px;
+        font-size: 13px;
+    }
+
+        .region-row .name {
+            color: var(--navy);
+            font-weight: 700;
+            min-width: 90px;
+        }
+
+        .region-row .bar {
+            flex: 1;
+            height: 8px;
+            border-radius: 50px;
+            background: #f1f5f9;
+            overflow: hidden;
+        }
+
+            .region-row .bar > span {
+                display: block;
+                height: 100%;
+                border-radius: 50px;
+                background: var(--navy);
+            }
+
+        .region-block.bottom .region-row .bar > span {
+            background: #94a3b8;
+        }
+
+        .region-row .amt {
+            color: var(--navy);
+            font-weight: 800;
+            min-width: 72px;
+            text-align: left;
+        }
+
+    /* ===== المصروفات ===== */
+    .expense-form {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+        .expense-form .full {
+            grid-column: 1 / -1;
+        }
+
+        .expense-form label {
+            color: var(--navy);
+            font-size: 12.5px;
+            font-weight: 700;
+            margin-bottom: 4px;
+            display: block;
+        }
+
+    .expense-list {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+        .expense-list td {
+            color: var(--navy);
+            border-bottom: 1px solid var(--border);
+            padding: 10px 6px;
+            vertical-align: middle;
+        }
+
+        .expense-list tr:hover {
+            background: var(--beige);
+        }
+
+        .expense-list .tag {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 700;
+            margin-left: 6px;
+            background: var(--beige);
+            color: var(--navy);
+            border: 1px solid var(--border);
+        }
+
+    /* ===== الكروت ===== */
+    .card {
+        background: var(--white);
+        border: 1px solid var(--border) !important;
+        border-radius: 18px !important;
+        box-shadow: 0 4px 16px rgba(12,34,63,.04) !important;
+        transition: box-shadow .2s ease, transform .2s ease;
+    }
+
+        .card h3 {
+            color: var(--navy);
+        }
+
+    a.card:hover {
+        border-color: var(--navy) !important;
+        box-shadow: 0 8px 24px rgba(12,34,63,.08) !important;
+    }
+
+    .card .rounded-circle.bg-warning,
+    .card .rounded-circle.bg-info,
+    .card .rounded-circle.bg-primary,
+    .card .rounded-circle.bg-secondary {
+        background: var(--beige) !important;
+        color: var(--navy) !important;
+        border: 1px solid var(--border);
+    }
+
+    .card-header {
+        background: var(--beige) !important;
+        border-bottom: 1px solid var(--border) !important;
+        padding: 16px 20px !important;
+    }
+
+        .card-header h2 {
+            color: var(--navy) !important;
+        }
+
+            .card-header h2 i {
+                color: var(--navy);
+            }
+
+    .card-body {
+        color: var(--navy);
+        line-height: 1.75;
+    }
+
+    /* ===== الأزرار ===== */
+    .btn-warning,
+    .btn-primary {
+        background: var(--beige) !important;
+        color: var(--navy) !important;
+        border: 1.5px solid var(--border) !important;
+        border-radius: 9px !important;
+        font-weight: 700 !important;
+        transition: all .2s ease;
+    }
+
+        .btn-warning:hover,
+        .btn-primary:hover {
+            background: var(--navy) !important;
+            color: var(--white) !important;
+            border-color: var(--navy) !important;
+        }
+
+    .btn-outline-warning {
+        background: var(--white) !important;
+        color: var(--navy) !important;
+        border: 1.5px solid var(--border) !important;
+        border-radius: 8px !important;
+        font-weight: 700 !important;
+        transition: all .2s ease;
+    }
+
+        .btn-outline-warning:hover {
+            background: var(--navy) !important;
+            color: var(--white) !important;
+            border-color: var(--navy) !important;
+        }
+
+    .btn-outline-danger {
+        background: var(--white) !important;
+        border-color: #fecaca !important;
+        color: #b91c1c !important;
+    }
+
+        .btn-outline-danger:hover {
+            background: #fef2f2 !important;
+            border-color: #fca5a5 !important;
+            color: #b91c1c !important;
+        }
+
+    /* ===== جدول آخر الطلبات ===== */
+    .table {
+        color: var(--navy);
+        --bs-table-color: var(--navy);
+        --bs-table-hover-color: var(--navy);
+        --bs-table-hover-bg: var(--beige);
+        --bs-table-border-color: var(--border);
+    }
+
+        .table thead {
+            background: var(--beige) !important;
+            color: var(--navy) !important;
+        }
+
+            .table thead th {
+                background: var(--beige) !important;
+                color: var(--navy) !important;
+                font-size: 12px;
+                font-weight: 800;
+                padding: 13px 10px;
+                white-space: nowrap;
+                border-bottom: 1px solid var(--border);
+            }
+
+        .table tbody td {
+            color: var(--navy);
+            font-size: 13px;
+            padding: 13px 10px;
+        }
+
+        .table tbody tr:hover {
+            background: var(--beige);
+        }
+
+    /* ===== مربع آخر الطلبات (نفس ديزاين جدول منتجاتي عند البائع) ===== */
+    .admin-content .recent-orders-card,
+    .admin-content .recent-orders-card .card-body,
+    .admin-content .recent-orders-card .table-responsive {
+        background: var(--white) !important;
+    }
+
+    .admin-content .recent-orders-card {
+        overflow: hidden;
+    }
+
+        .admin-content .recent-orders-card .card-header {
+            background: var(--white) !important;
+            border-bottom: 0 !important;
+            padding: 22px 24px !important;
+        }
+
+    .ro-icon {
+        width: 46px;
+        height: 46px;
+        border-radius: 12px;
+        background: var(--beige);
+        border: 1px solid var(--border);
+        color: var(--navy);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 17px;
+        flex-shrink: 0;
+    }
+
+    .admin-content .recent-orders-card .table {
+        --bs-table-bg: #FFFFFF;
+        --bs-table-accent-bg: transparent;
+        --bs-table-hover-bg: var(--beige);
+    }
+
+        .admin-content .recent-orders-card .table thead th {
+            background: var(--beige) !important;
+            border-top: 1px solid var(--border) !important;
+            border-bottom: 1px solid var(--navy) !important;
+            padding: 16px 20px;
+            font-size: 13px;
+        }
+
+        .admin-content .recent-orders-card .table tbody td {
+            background: var(--white) !important;
+            border-bottom: 1px solid #EFE8DC !important;
+            padding: 18px 20px;
+        }
+
+        .admin-content .recent-orders-card .table tbody tr:last-child td {
+            border-bottom: 0 !important;
+        }
+
+        .admin-content .recent-orders-card .table tbody tr:hover td {
+            background: var(--beige) !important;
+        }
+
+    /* ===== البادجات ===== */
+    .badge {
+        font-weight: 700;
+        border-radius: 6px;
+        padding: 5px 9px;
+        font-size: 11px;
+    }
+
+        .badge.bg-warning {
+            background: var(--beige) !important;
+            color: var(--navy) !important;
+            border: 1px solid var(--border);
+        }
+
+        .badge.bg-primary {
+            background: var(--navy) !important;
+            color: var(--white) !important;
+            border: 1px solid var(--navy);
+        }
+
+        .badge.bg-info {
+            background: #f1f5f9 !important;
+            color: var(--navy) !important;
+            border: 1px solid #e2e8f0;
+        }
+
+        .badge.bg-success {
+            background: #ecfdf5 !important;
+            color: #15803d !important;
+            border: 1px solid #bbf7d0;
+        }
+
+        .badge.bg-danger {
+            background: #fef2f2 !important;
+            color: #b91c1c !important;
+            border: 1px solid #fecaca;
+        }
+
+        .badge.bg-secondary {
+            background: #f1f5f9 !important;
+            color: var(--navy) !important;
+            border: 1px solid #e2e8f0;
+        }
+
+    /* ===== ألوان النصوص ===== */
+    .text-warning {
+        color: var(--navy) !important;
+    }
+
+    .text-muted {
+        color: var(--text-muted) !important;
+    }
+
+    .text-danger {
+        color: #dc2626 !important;
+    }
+
+    .text-success {
+        color: #15803d !important;
+    }
+
+    @@media (max-width: 1199.98px) {
+        .dash-kpis {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+    }
+
+    @@media (max-width: 991.98px) {
+        .dash-grid,
+        .expense-layout {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @@media (max-width: 767px) {
+        .dash-kpis {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .expense-form {
+            grid-template-columns: 1fr;
+        }
+
+        .sb-main {
+            padding: 22px 20px;
+        }
+
+        .dash-kpi {
+            padding: 17px !important;
+            min-height: 145px;
+        }
+
+            .dash-kpi .val {
+                font-size: 20px;
+            }
+
+        .stat-card {
+            padding: 18px !important;
+        }
+
+            .stat-card h2 {
+                font-size: 23px;
+            }
+
+        .dash-panel-head,
+        .dash-panel-body {
+            padding: 15px !important;
+        }
+    }
+</style>
 
 <!-- Dashboard Header -->
 <div class="page-head mb-4">
@@ -24,12 +968,12 @@
     </div>
     <div class="page-head-actions d-flex align-items-center gap-2 flex-wrap">
         <form method="get" asp-action="Index" asp-controller="Dashboard" class="d-flex align-items-center gap-2">
-            <label for="yearFilter" class="small fw-bold mb-0" style="color:#93a5c2;">السنة</label>
-            <select id="yearFilter" name="year" class="form-select form-select-sm" style="min-width:165px;background:#0b1424;color:#eaf2ff;border-color:rgba(245,179,1,.35);" onchange="this.form.submit()">
+            <label for="yearFilter" class="small fw-bold mb-0" style="color:var(--text-muted);">السنة</label>
+            <select id="yearFilter" name="year" class="form-select form-select-sm" style="min-width:165px;background:var(--white);color:var(--navy);border-color:var(--border);" onchange="this.form.submit()">
                 <option value="" selected="@(Model.SelectedYear.HasValue ? null : "selected")">كل السنوات</option>
                 @foreach (var y in Model.AvailableYears)
                 {
-                    <option value="@y.Year" selected="@(Model.SelectedYear == y.Year ? "selected" : null)">@y.Year — $@y.TotalSales.ToString("N2")</option>
+                    <option value="@y.Year" selected="@(Model.SelectedYear == y.Year ? "selected" : null)">@y.Year — ج.م @y.TotalSales.ToString("N2")</option>
                 }
             </select>
             <noscript><button type="submit" class="btn btn-sm btn-outline-warning">تطبيق</button></noscript>
@@ -41,15 +985,37 @@
 </div>
 
 <!-- Revenue: paid orders only -->
-<div class="revenue-card mb-4">
-    <div>
-        <span class="revenue-label">إجمالي المبيعات المؤكدة @(Model.SelectedYear.HasValue ? $"خلال {Model.SelectedYear}" : "— كل السنوات")</span>
-        <h2 class="revenue-value">$@Model.TotalSales.ToString("N2")</h2>
-        <span class="revenue-note">
-            @Model.PaidOrders طلب مدفوع — الطلبات غير المدفوعة (قيد الانتظار) والملغاة لا تُحتسب.
-        </span>
+<div class="sb-card mb-4">
+    <div class="sb-main">
+        <div>
+            <span class="sb-label">إجمالي المبيعات المؤكدة</span>
+            <div class="sb-value">ج.م @Model.TotalSales.ToString("N2")</div>
+        </div>
+        <div class="sb-icon" aria-hidden="true"><i class="fas fa-sack-dollar"></i></div>
     </div>
-    <div class="revenue-icon" aria-hidden="true"><i class="fas fa-sack-dollar"></i></div>
+    <div class="sb-side">
+        <div class="sb-item">
+            <span class="sb-item-icon"><i class="fas fa-calendar-days"></i></span>
+            <div>
+                <small>الفترة</small>
+                <strong>@(Model.SelectedYear.HasValue ? $"سنة {Model.SelectedYear}" : "كل السنوات")</strong>
+            </div>
+        </div>
+        <div class="sb-item">
+            <span class="sb-item-icon"><i class="fas fa-circle-check"></i></span>
+            <div>
+                <small>طلبات مدفوعة</small>
+                <strong>@Model.PaidOrders طلب</strong>
+            </div>
+        </div>
+        <div class="sb-item">
+            <span class="sb-item-icon"><i class="fas fa-circle-info"></i></span>
+            <div>
+                <small>لا تُحتسب</small>
+                <strong>الانتظار والملغاة</strong>
+            </div>
+        </div>
+    </div>
 </div>
 
 <!-- Financial KPIs -->
@@ -57,42 +1023,42 @@
     <div class="dash-kpi">
         <i class="fas fa-chart-line ico"></i>
         <span class="lbl">إجمالي المبيعات</span>
-        <strong class="val">$@Model.TotalSales.ToString("N2")</strong>
+        <strong class="val">ج.م @Model.TotalSales.ToString("N2")</strong>
         <span class="sub">@Model.PaidOrders طلب مؤكد</span>
     </div>
     <div class="dash-kpi kpi-blue">
         <i class="fas fa-percent ico"></i>
         <span class="lbl">عمولة المنصة</span>
-        <strong class="val">$@Model.PlatformRevenue.ToString("N2")</strong>
+        <strong class="val">ج.م @Model.PlatformRevenue.ToString("N2")</strong>
         <span class="sub">@((Model.TotalSales > 0 ? (Model.PlatformRevenue / Model.TotalSales * 100m) : 0m).ToString("N1"))% من المبيعات</span>
     </div>
     <div class="dash-kpi">
         <i class="fas fa-hand-holding-dollar ico"></i>
         <span class="lbl">مستحقات البائعين</span>
-        <strong class="val">$@Model.VendorPayable.ToString("N2")</strong>
+        <strong class="val">ج.م @Model.VendorPayable.ToString("N2")</strong>
         <span class="sub">قيمة البنود قبل التخفيضات بعد العمولة</span>
     </div>
     <div class="dash-kpi kpi-red">
         <i class="fas fa-file-invoice-dollar ico"></i>
         <span class="lbl">المصروفات</span>
-        <strong class="val">$@Model.TotalExpenses.ToString("N2")</strong>
+        <strong class="val">ج.م @Model.TotalExpenses.ToString("N2")</strong>
         <span class="sub">مصروفات تشغيلية مسجلة</span>
     </div>
     <div class="dash-kpi @(Model.NetProfit >= 0 ? "kpi-green" : "kpi-red")">
         <i class="fas fa-scale-balanced ico"></i>
         <span class="lbl">صافي الربح</span>
         <strong class="val @(Model.NetProfit >= 0 ? "text-success" : "text-danger")"><span dir="ltr">@netProfitText</span></strong>
-        <span class="sub">بعد المصروفات والخصومات (<span dir="ltr">$@Model.Discounts.ToString("N2", CultureInfo.InvariantCulture)</span>)</span>
+        <span class="sub">بعد المصروفات والخصومات (<span dir="ltr">ج.م @Model.Discounts.ToString("N2", CultureInfo.InvariantCulture)</span>)</span>
     </div>
 </div>
 
 <!-- Stats Cards -->
 <div class="row g-4 mb-4">
     <div class="col-md-3 col-lg-3">
-        <div class="stat-card bg-dark border-secondary p-4 rounded-3 shadow-sm hover-lift">
+        <div class="stat-card p-4 rounded-3 shadow-sm hover-lift">
             <div class="d-flex justify-content-between align-items-start">
                 <div>
-                    <h2 class="fw-bold text-white mb-1">@Model.TotalProducts</h2>
+                    <h2 class="fw-bold mb-1">@Model.TotalProducts</h2>
                     <p class="text-muted small">إجمالي المنتجات</p>
                 </div>
                 <div class="text-warning opacity-75">
@@ -102,10 +1068,10 @@
         </div>
     </div>
     <div class="col-md-3 col-lg-3">
-        <div class="stat-card bg-dark border-secondary p-4 rounded-3 shadow-sm hover-lift">
+        <div class="stat-card p-4 rounded-3 shadow-sm hover-lift">
             <div class="d-flex justify-content-between align-items-start">
                 <div>
-                    <h2 class="fw-bold text-white mb-1">@Model.TotalOrders</h2>
+                    <h2 class="fw-bold mb-1">@Model.TotalOrders</h2>
                     <p class="text-muted small">إجمالي الطلبات</p>
                 </div>
                 <div class="text-info opacity-75">
@@ -115,10 +1081,10 @@
         </div>
     </div>
     <div class="col-md-3 col-lg-3">
-        <div class="stat-card bg-dark border-secondary p-4 rounded-3 shadow-sm hover-lift">
+        <div class="stat-card p-4 rounded-3 shadow-sm hover-lift">
             <div class="d-flex justify-content-between align-items-start">
                 <div>
-                    <h2 class="fw-bold text-white mb-1">@Model.TotalVendors</h2>
+                    <h2 class="fw-bold mb-1">@Model.TotalVendors</h2>
                     <p class="text-muted small">إجمالي البائعين</p>
                 </div>
                 <div class="text-success opacity-75">
@@ -128,10 +1094,10 @@
         </div>
     </div>
     <div class="col-md-3 col-lg-3">
-        <div class="stat-card bg-dark border-secondary p-4 rounded-3 shadow-sm hover-lift">
+        <div class="stat-card p-4 rounded-3 shadow-sm hover-lift">
             <div class="d-flex justify-content-between align-items-start">
                 <div>
-                    <h2 class="fw-bold text-white mb-1">@Model.TotalCustomers</h2>
+                    <h2 class="fw-bold mb-1">@Model.TotalCustomers</h2>
                     <p class="text-muted small">إجمالي العملاء</p>
                 </div>
                 <div class="text-primary opacity-75">
@@ -172,7 +1138,7 @@
                                 <td><span class="rank">@rank</span></td>
                                 <td>@product.ProductName</td>
                                 <td><span class="units">@product.UnitsSold</span></td>
-                                <td><span class="money">$@product.Revenue.ToString("N2")</span></td>
+                                <td><span class="money">ج.م @product.Revenue.ToString("N2")</span></td>
                             </tr>
                         }
                     </tbody>
@@ -187,7 +1153,7 @@
 
     <div class="dash-panel">
         <div class="dash-panel-head">
-            <h2><i class="fas fa-location-dot"></i> المحافظات الأعلى والأقل شراءً</h2>
+            <h2><i class="fas fa-location-dot"></i> المناطق الأعلى والأقل شراءً</h2>
             @if (Model.UnknownRegionOrders > 0)
             {
                 <span class="hint">@Model.UnknownRegionOrders طلب بعنوان غير محدد</span>
@@ -203,7 +1169,7 @@
                         <div class="region-row" title="@region.Region — @region.Orders طلب">
                             <span class="name">@region.Region</span>
                             <span class="bar"><span style="width:@BarWidth(region.Sales, maxTopRegion)%;"></span></span>
-                            <span class="amt">$@region.Sales.ToString("N2")</span>
+                            <span class="amt">ج.م @region.Sales.ToString("N2")</span>
                         </div>
                     }
                 }
@@ -221,7 +1187,7 @@
                         <div class="region-row" title="@region.Region — @region.Orders طلب">
                             <span class="name">@region.Region</span>
                             <span class="bar"><span style="width:@BarWidth(region.Sales, maxBottomRegion)%;"></span></span>
-                            <span class="amt">$@region.Sales.ToString("N2")</span>
+                            <span class="amt">ج.م @region.Sales.ToString("N2")</span>
                         </div>
                     }
                 }
@@ -262,7 +1228,7 @@
                         </select>
                     </div>
                     <div>
-                        <label for="expenseAmount">القيمة ($)</label>
+                        <label for="expenseAmount">القيمة (ج.م)</label>
                         <input id="expenseAmount" name="amount" type="number" min="0.01" step="0.01" class="form-control" required placeholder="0.00" />
                     </div>
                     <div>
@@ -287,7 +1253,7 @@
         <div class="dash-panel-head">
             <h2><i class="fas fa-list-ul"></i> آخر المصروفات</h2>
             <div class="dash-panel-tools">
-                <span class="hint">الإجمالي: $@Model.TotalExpenses.ToString("N2")</span>
+                <span class="hint">الإجمالي: ج.م @Model.TotalExpenses.ToString("N2")</span>
                 <a class="dash-panel-link" asp-action="Index" asp-controller="Expenses" asp-route-year="@Model.SelectedYear">
                     إدارة المصروفات <i class="fas fa-arrow-left"></i>
                 </a>
@@ -302,13 +1268,13 @@
                         {
                             <tr>
                                 <td>
-                                    <div class="fw-bold" style="color:#eaf2ff;">@expense.Title</div>
-                                    <div class="small" style="color:#8093b1;">
+                                    <div class="fw-bold" style="color:var(--navy);">@expense.Title</div>
+                                    <div class="small" style="color:var(--text-muted);">
                                         <span class="tag">@expense.Category</span>
                                         <span dir="ltr">@expense.ExpenseDate.ToString("yyyy/MM/dd")</span>
                                     </div>
                                 </td>
-                                <td class="text-end">$@expense.Amount.ToString("N2")</td>
+                                <td class="text-end">ج.م @expense.Amount.ToString("N2")</td>
                                 <td style="width:36px;">
                                     <form method="post" asp-action="DeleteExpense" asp-controller="Dashboard" onsubmit="return confirm('هل تريد حذف هذا المصروف؟');">
                                         @Html.AntiForgeryToken()
@@ -335,52 +1301,52 @@
 <!-- Quick Actions -->
 <div class="row g-4 mb-4">
     <div class="col-lg-3 col-md-6">
-        <a asp-action="Index" asp-controller="Products" asp-area="Admin" class="card bg-dark border-secondary p-4 rounded-3 shadow-sm hover-lift text-decoration-none">
+        <a asp-action="Index" asp-controller="Products" asp-area="Admin" class="card p-4 rounded-3 shadow-sm hover-lift text-decoration-none">
             <div class="d-flex align-items-center">
                 <div class="bg-warning text-dark rounded-circle p-3 me-3">
                     <i class="fas fa-box fa-2x"></i>
                 </div>
                 <div>
-                    <h3 class="h6 fw-bold text-white mb-1">إدارة المنتجات</h3>
+                    <h3 class="h6 fw-bold mb-1">إدارة المنتجات</h3>
                     <p class="text-muted small mb-0">إضافة وتعديل المنتجات</p>
                 </div>
             </div>
         </a>
     </div>
     <div class="col-lg-3 col-md-6">
-        <a asp-action="Index" asp-controller="Categories" asp-area="Admin" class="card bg-dark border-secondary p-4 rounded-3 shadow-sm hover-lift text-decoration-none">
+        <a asp-action="Index" asp-controller="Categories" asp-area="Admin" class="card p-4 rounded-3 shadow-sm hover-lift text-decoration-none">
             <div class="d-flex align-items-center">
                 <div class="bg-info text-dark rounded-circle p-3 me-3">
                     <i class="fas fa-tags fa-2x"></i>
                 </div>
                 <div>
-                    <h3 class="h6 fw-bold text-white mb-1">إدارة الفئات</h3>
+                    <h3 class="h6 fw-bold mb-1">إدارة الفئات</h3>
                     <p class="text-muted small mb-0">إضافة وتعديل الفئات</p>
                 </div>
             </div>
         </a>
     </div>
     <div class="col-lg-3 col-md-6">
-        <a asp-action="Index" asp-controller="Orders" asp-area="Admin" class="card bg-dark border-secondary p-4 rounded-3 shadow-sm hover-lift text-decoration-none">
+        <a asp-action="Index" asp-controller="Orders" asp-area="Admin" class="card p-4 rounded-3 shadow-sm hover-lift text-decoration-none">
             <div class="d-flex align-items-center">
                 <div class="bg-primary text-white rounded-circle p-3 me-3">
                     <i class="fas fa-shopping-cart fa-2x"></i>
                 </div>
                 <div>
-                    <h3 class="h6 fw-bold text-white mb-1">إدارة الطلبات</h3>
+                    <h3 class="h6 fw-bold mb-1">إدارة الطلبات</h3>
                     <p class="text-muted small mb-0">تعديل الحالة وإلغاء الطلبات</p>
                 </div>
             </div>
         </a>
     </div>
     <div class="col-lg-3 col-md-6">
-        <a asp-action="Index" asp-controller="VendorRequests" asp-area="Admin" class="card bg-dark border-secondary p-4 rounded-3 shadow-sm hover-lift text-decoration-none">
+        <a asp-action="Index" asp-controller="VendorRequests" asp-area="Admin" class="card p-4 rounded-3 shadow-sm hover-lift text-decoration-none">
             <div class="d-flex align-items-center">
                 <div class="bg-secondary text-white rounded-circle p-3 me-3">
                     <i class="fas fa-user-plus fa-2x"></i>
                 </div>
                 <div>
-                    <h3 class="h6 fw-bold text-white mb-1">طلبات الانضمام</h3>
+                    <h3 class="h6 fw-bold mb-1">طلبات الانضمام</h3>
                     <p class="text-muted small mb-0">مراجعة واعتماد البائعين</p>
                 </div>
             </div>
@@ -389,9 +1355,12 @@
 </div>
 
 <!-- Recent Orders Table -->
-<div class="card border-secondary shadow-sm">
-    <div class="card-header bg-dark border-secondary py-3 d-flex justify-content-between align-items-center">
-        <h2 class="h5 fw-bold text-white mb-0"><i class="fas fa-clock me-2"></i>آخر الطلبات</h2>
+<div class="card shadow-sm recent-orders-card">
+    <div class="card-header py-3 d-flex justify-content-between align-items-center">
+        <div class="d-flex align-items-center gap-3">
+            <span class="ro-icon"><i class="fas fa-clock"></i></span>
+            <h2 class="h5 fw-bold mb-0">آخر الطلبات</h2>
+        </div>
         <a asp-action="Index" asp-controller="Orders" asp-area="Admin" class="btn btn-sm btn-outline-warning">كل الطلبات</a>
     </div>
     <div class="card-body p-0">
@@ -399,7 +1368,7 @@
         {
             <div class="table-responsive">
                 <table class="table table-hover align-middle mb-0">
-                    <thead class="bg-secondary text-white">
+                    <thead>
                         <tr>
                             <th>رقم الطلب</th>
                             <th>العميل</th>
@@ -422,7 +1391,7 @@
                                     <span class="text-muted small">@(order.CustomerEmail ?? "")</span>
                                 </td>
                                 <td>
-                                    <span class="fw-bold">$@((order.TotalAmount + order.StoreCreditUsed).ToString("F2"))</span>
+                                    <span class="fw-bold">ج.م @((order.TotalAmount + order.StoreCreditUsed).ToString("F2"))</span>
                                 </td>
                                 <td>
                                     @switch (order.Status)

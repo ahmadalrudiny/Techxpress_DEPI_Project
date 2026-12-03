@@ -34,6 +34,834 @@
     <link rel="stylesheet" href="~/lib/datatables/css/jquery.dataTables.min.css" />
 }
 
+<style>
+    :root {
+        --beige: #FAF7F2;
+        --beige-hover: #EDE6DB;
+        --cream: #F4F6FA;
+        --navy: #0C223F;
+        --navy-dark: #071528;
+        --navy-light: #153359;
+        --border: #E3D9C9;
+        --white: #FFFFFF;
+        --text-dark: #0C223F;
+        --text-muted: #64748b;
+        --gold: #f59e0b;
+    }
+
+    body {
+        background-color: var(--cream);
+    }
+
+    /* ===== حركة الظهور ===== */
+    @@keyframes fadeUp {
+        from {
+            opacity: 0;
+            transform: translateY(14px);
+        }
+
+        to {
+            opacity: 1;
+            transform: none;
+        }
+    }
+
+    @@media (prefers-reduced-motion: reduce) {
+        .stat-card,
+        .payout-tabs .nav-item {
+            animation: none !important;
+        }
+    }
+
+    /* ===== هيدر الصفحة ===== */
+    .page-head {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
+        padding: 22px 24px;
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        box-shadow: 0 4px 16px rgba(12,34,63,.04);
+    }
+
+    .page-head-icon {
+        width: 55px;
+        height: 55px;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--beige);
+        border: 1px solid var(--border);
+        color: var(--navy);
+        font-size: 23px;
+    }
+
+    .page-head-text {
+        flex: 1;
+        min-width: 200px;
+    }
+
+    .page-head-text h1 {
+        color: var(--navy);
+        font-size: 24px;
+        font-weight: 800;
+        margin-bottom: 5px;
+    }
+
+    .page-head-text p {
+        color: var(--text-muted);
+        font-size: 13px;
+        margin-bottom: 0;
+    }
+
+    .page-head-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    /* زر "تحديث" (بتوهّج دهبي) */
+    .page-head-actions .btn-add {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        min-height: 46px;
+        padding: 0 22px !important;
+        font-size: 14px;
+        font-weight: 800 !important;
+        line-height: 1;
+        white-space: nowrap;
+        background: var(--beige) !important;
+        color: var(--navy) !important;
+        border: 1.5px solid var(--border) !important;
+        border-radius: 12px !important;
+        box-shadow: 0 6px 16px rgba(245, 179, 1, .28) !important;
+        transition: all .2s ease;
+    }
+
+        .page-head-actions .btn-add .btn-add-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            background: var(--navy);
+            color: var(--white);
+            flex-shrink: 0;
+            transition: all .25s ease;
+        }
+
+        .page-head-actions .btn-add:hover {
+            background: var(--navy) !important;
+            color: var(--white) !important;
+            border-color: var(--navy) !important;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 22px rgba(245, 179, 1, .38) !important;
+        }
+
+            .page-head-actions .btn-add:hover .btn-add-icon {
+                background: var(--white);
+                color: var(--navy);
+                transform: rotate(180deg);
+            }
+
+    /* ===== كروت العدّادات ===== */
+    .stat-card {
+        position: relative;
+        height: 100%;
+        overflow: hidden;
+        background: var(--white) !important;
+        border: 1px solid var(--border) !important;
+        border-radius: 16px !important;
+        box-shadow: 0 4px 16px rgba(12,34,63,.04) !important;
+        cursor: default;
+        animation: fadeUp .55s ease backwards;
+        transition: transform .28s ease, border-color .28s ease, box-shadow .28s ease;
+    }
+
+    .row > div:nth-child(2) .stat-card {
+        animation-delay: .08s;
+    }
+
+    .row > div:nth-child(3) .stat-card {
+        animation-delay: .16s;
+    }
+
+    /* دايرة خفيفة في الخلفية بتكبر مع الـ hover */
+    .stat-card::after {
+        content: "";
+        position: absolute;
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        background: var(--beige);
+        opacity: .6;
+        left: -40px;
+        bottom: -60px;
+        pointer-events: none;
+        transition: transform .4s ease, opacity .4s ease;
+    }
+
+    .stat-card > * {
+        position: relative;
+        z-index: 1;
+    }
+
+    .stat-card:hover {
+        transform: translateY(-5px);
+        border-color: var(--navy) !important;
+        box-shadow: 0 14px 30px rgba(12,34,63,.12) !important;
+    }
+
+        .stat-card:hover::after {
+            transform: scale(1.7);
+            opacity: .9;
+        }
+
+    .stat-card:active {
+        transform: translateY(-2px) scale(.985);
+        box-shadow: 0 6px 16px rgba(12,34,63,.10) !important;
+    }
+
+    .stat-card p {
+        font-weight: 700;
+    }
+
+    .stat-number {
+        font-size: 30px;
+        font-weight: 800;
+        line-height: 1.2;
+        margin: 0;
+        color: var(--navy);
+    }
+
+        .stat-number.green {
+            color: #15803d;
+        }
+
+        .stat-number.red {
+            color: #b91c1c;
+        }
+
+    .stat-icon {
+        width: 54px;
+        height: 54px;
+        border-radius: 15px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        font-size: 22px;
+        background: var(--beige);
+        border: 1px solid var(--border);
+        color: var(--navy);
+        transition: transform .3s ease;
+    }
+
+        .stat-icon.ok {
+            background: #ecfdf5;
+            border-color: #bbf7d0;
+            color: #15803d;
+        }
+
+        .stat-icon.bad {
+            background: #fef2f2;
+            border-color: #fecaca;
+            color: #b91c1c;
+        }
+
+    .stat-card:hover .stat-icon {
+        transform: scale(1.12) rotate(-8deg);
+    }
+
+    /* ===== كارت الجدول ===== */
+    .card {
+        background: var(--white);
+        border: 1px solid var(--border) !important;
+        border-radius: 16px !important;
+        box-shadow: 0 4px 16px rgba(12,34,63,.04) !important;
+        overflow: hidden;
+    }
+
+    .card-header {
+        background: var(--beige) !important;
+        border-bottom: 1px solid var(--border) !important;
+        padding: 16px 20px !important;
+    }
+
+    .card-header h2 {
+        color: var(--navy) !important;
+        font-size: 16px;
+        font-weight: 800;
+        margin-bottom: 0;
+    }
+
+    .card-header h2 i {
+        color: var(--navy);
+        font-size: 15px;
+    }
+
+    .card-body {
+        color: var(--navy);
+    }
+
+    /* ===== الأزرار ===== */
+    .btn-success {
+        background: #15803d !important;
+        border-color: #15803d !important;
+        color: var(--white) !important;
+    }
+
+    .btn-success:hover {
+        background: #166534 !important;
+        border-color: #166534 !important;
+    }
+
+    .btn-outline-danger {
+        background: var(--white) !important;
+        border-color: #fecaca !important;
+        color: #b91c1c !important;
+    }
+
+    .btn-outline-danger:hover {
+        background: #fef2f2 !important;
+        border-color: #fca5a5 !important;
+        color: #b91c1c !important;
+    }
+
+    .btn-danger {
+        background: #b91c1c !important;
+        border-color: #b91c1c !important;
+        color: var(--white) !important;
+        border-radius: 9px !important;
+        font-weight: 700 !important;
+    }
+
+    .btn-danger:hover {
+        background: #991b1b !important;
+        border-color: #991b1b !important;
+    }
+
+    .btn-outline-secondary {
+        background: var(--white) !important;
+        border: 1.5px solid var(--border) !important;
+        color: var(--navy) !important;
+        border-radius: 9px !important;
+        font-weight: 700 !important;
+    }
+
+    .btn-outline-secondary:hover {
+        background: var(--beige) !important;
+        border-color: var(--navy) !important;
+        color: var(--navy) !important;
+    }
+
+    /* أزرار الإجراءات داخل الجدول */
+    .row-actions {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+        .row-actions form {
+            margin: 0;
+        }
+
+        .row-actions .btn-sm {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            height: 32px;
+            padding: 0 13px;
+            font-size: 12.5px;
+            font-weight: 700;
+            line-height: 1;
+            border-radius: 8px !important;
+            white-space: nowrap;
+        }
+
+            .row-actions .btn-sm i {
+                font-size: 12px;
+            }
+
+    /* ===== شرائح الحالة (مع حركة) ===== */
+    .payout-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+        .payout-tabs .nav-item {
+            animation: fadeUp .5s ease backwards;
+        }
+
+            .payout-tabs .nav-item:nth-child(2) {
+                animation-delay: .06s;
+            }
+
+            .payout-tabs .nav-item:nth-child(3) {
+                animation-delay: .12s;
+            }
+
+            .payout-tabs .nav-item:nth-child(4) {
+                animation-delay: .18s;
+            }
+
+        .payout-tabs .nav-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            height: 42px;
+            padding: 0 16px;
+            background: var(--white) !important;
+            color: var(--navy) !important;
+            border: 1.5px solid var(--border);
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 13px;
+            line-height: 1;
+            transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease, background .22s ease, color .22s ease;
+        }
+
+            .payout-tabs .nav-link:hover {
+                border-color: var(--navy);
+                transform: translateY(-2px);
+                box-shadow: 0 8px 18px rgba(12,34,63,.10);
+            }
+
+            .payout-tabs .nav-link:active {
+                transform: translateY(0) scale(.97);
+            }
+
+            .payout-tabs .nav-link.active {
+                background: var(--navy) !important;
+                color: var(--white) !important;
+                border-color: var(--navy);
+                box-shadow: 0 8px 20px rgba(12,34,63,.18);
+            }
+
+            .payout-tabs .nav-link .badge {
+                margin: 0 !important;
+                min-width: 26px;
+                padding: 5px 8px;
+                font-size: 11.5px !important;
+                background: #f1f5f9 !important;
+                color: var(--navy) !important;
+                border: 1px solid #e2e8f0;
+                border-radius: 8px;
+                transition: all .22s ease;
+            }
+
+            .payout-tabs .nav-link.active .badge {
+                background: var(--white) !important;
+                color: var(--navy) !important;
+                border-color: var(--white);
+            }
+
+    /* ===== الجدول ===== */
+    .table {
+        color: var(--navy);
+        font-size: 13.5px;
+        width: 100% !important;
+        min-width: 1150px;
+        table-layout: fixed; /* عرض ثابت: الهيدر والخلايا بنفس العرض بالظبط */
+        --bs-table-color: var(--navy);
+        --bs-table-hover-color: var(--navy);
+        --bs-table-hover-bg: var(--beige);
+        --bs-table-border-color: var(--border);
+    }
+
+    /* محاذاة موحدة: الهيدر والخلايا بنفس الاتجاه */
+    .table th,
+    .table td {
+        box-sizing: border-box !important;
+        text-align: start !important;
+        vertical-align: middle !important;
+    }
+
+    .table th.text-center,
+    .table td.text-center {
+        text-align: center !important;
+    }
+
+    .table thead {
+        background: var(--beige) !important;
+        color: var(--navy) !important;
+    }
+
+    .table thead th {
+        background: var(--beige) !important;
+        color: var(--navy) !important;
+        font-size: 12.5px;
+        font-weight: 800;
+        padding: 14px 10px !important;
+        white-space: nowrap;
+        border-bottom: 1px solid var(--navy) !important;
+        position: relative;
+    }
+
+    /* أعمدة الترتيب: السهم يبقى جنب الكلمة مباشرة */
+    .table thead th.sorting,
+    .table thead th.sorting_asc,
+    .table thead th.sorting_desc,
+    .table thead th.sorting_disabled {
+        padding: 14px 10px !important;
+        background-image: none !important;
+    }
+
+    .table thead th.sorting,
+    .table thead th.sorting_asc,
+    .table thead th.sorting_desc {
+        cursor: pointer;
+    }
+
+    /* إلغاء أسهم DataTables الافتراضية (فوق/تحت) */
+    .table thead th.sorting::before,
+    .table thead th.sorting_asc::before,
+    .table thead th.sorting_desc::before,
+    .table thead th.sorting_disabled::before,
+    .table thead th.sorting_disabled::after {
+        content: none !important;
+        display: none !important;
+    }
+
+    /* سهم واحد صغير بعد الكلمة مباشرة */
+    .table thead th.sorting::after,
+    .table thead th.sorting_asc::after,
+    .table thead th.sorting_desc::after {
+        content: "\f0dc" !important;
+        font-family: "Font Awesome 6 Free", "Font Awesome 5 Free" !important;
+        font-weight: 900 !important;
+        position: static !important;
+        display: inline-block !important;
+        margin-inline-start: 7px;
+        font-size: 10px !important;
+        line-height: 1 !important;
+        opacity: 1 !important;
+        color: #94a3b8 !important;
+    }
+
+    .table thead th.sorting_asc::after {
+        content: "\f0de" !important;
+        color: var(--navy) !important;
+    }
+
+    .table thead th.sorting_desc::after {
+        content: "\f0dd" !important;
+        color: var(--navy) !important;
+    }
+
+    .table tbody td {
+        color: var(--navy);
+        padding: 14px 10px !important;
+        font-size: 13px;
+        overflow-wrap: anywhere;
+    }
+
+    .table tbody tr:hover {
+        background: var(--beige);
+    }
+
+    /* ===== البادجات ===== */
+    .badge {
+        font-weight: 700;
+        font-size: 12px !important;
+        padding: 6px 11px;
+        border-radius: 8px;
+    }
+
+    .badge.bg-warning {
+        background: var(--beige) !important;
+        color: var(--navy) !important;
+        border: 1px solid var(--border);
+    }
+
+    .badge.bg-info {
+        background: #f1f5f9 !important;
+        color: var(--navy) !important;
+        border: 1px solid #e2e8f0;
+    }
+
+    .badge.bg-success {
+        background: #ecfdf5 !important;
+        color: #15803d !important;
+        border: 1px solid #bbf7d0;
+    }
+
+    .badge.bg-danger {
+        background: #fef2f2 !important;
+        color: #b91c1c !important;
+        border: 1px solid #fecaca;
+    }
+
+    .badge.bg-secondary {
+        background: #f1f5f9 !important;
+        color: var(--navy) !important;
+        border: 1px solid #e2e8f0;
+    }
+
+    /* ===== ألوان النصوص ===== */
+    .text-muted {
+        color: var(--text-muted) !important;
+    }
+
+    .text-danger {
+        color: #dc2626 !important;
+    }
+
+    .text-success {
+        color: #15803d !important;
+    }
+
+    .price-tag {
+        color: var(--navy);
+        font-weight: 800;
+    }
+
+    .empty-state {
+        color: var(--text-muted);
+    }
+
+    .empty-state i {
+        color: var(--navy);
+    }
+
+    .empty-state h2 {
+        color: var(--navy);
+    }
+
+    /* ===== شريط الأدوات: عدد المدخلات + البحث ===== */
+    .list-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        padding: 14px 20px;
+        background: var(--white);
+        border-bottom: 1px solid var(--border);
+    }
+
+    .length-box {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 0;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--navy);
+    }
+
+    .length-select {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--navy);
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 6px 12px;
+        outline: none;
+        cursor: pointer;
+        transition: border-color .2s ease, box-shadow .2s ease;
+    }
+
+        .length-select:focus {
+            border-color: var(--navy);
+            box-shadow: 0 0 0 3px rgba(12,34,63,.08);
+        }
+
+    .search-box {
+        position: relative;
+        flex: 0 1 320px;
+        width: 100%;
+        max-width: 320px;
+    }
+
+        .search-box i {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 13px;
+            pointer-events: none;
+        }
+
+        .search-box input {
+            width: 100%;
+            font-size: 13.5px;
+            color: var(--navy);
+            background: var(--beige);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 8px 38px 8px 14px;
+            outline: none;
+            transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+        }
+
+            .search-box input:focus {
+                border-color: var(--navy);
+                background: var(--white);
+                box-shadow: 0 0 0 3px rgba(12,34,63,.08);
+            }
+
+    /* ===== تذييل الكارت: العدد + ترقيم الصفحات ===== */
+    .list-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        background: var(--white) !important;
+        border-top: 1px solid var(--border) !important;
+        padding: 14px 20px !important;
+    }
+
+    .list-count {
+        color: var(--text-muted);
+        font-size: 12.5px;
+        font-weight: 600;
+    }
+
+    .list-footer .pagination {
+        margin: 0;
+        gap: 6px;
+    }
+
+        .list-footer .pagination .page-link {
+            width: 34px;
+            height: 34px;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 700;
+            background: var(--white);
+            color: var(--navy);
+            border: 1px solid var(--border);
+            border-radius: 10px !important;
+            transition: all .2s ease;
+        }
+
+            .list-footer .pagination .page-link:hover {
+                background: var(--beige-hover);
+                color: var(--navy);
+                border-color: var(--navy);
+            }
+
+        .list-footer .pagination .page-item.active .page-link {
+            background: var(--navy);
+            color: var(--white);
+            border-color: var(--navy);
+        }
+
+        .list-footer .pagination .page-item.disabled .page-link {
+            opacity: .45;
+            pointer-events: none;
+            background: var(--white);
+        }
+
+        .list-footer .pagination .page-link i {
+            font-size: 11px;
+        }
+
+    /* ===== المودال ===== */
+    .modal-content {
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        color: var(--navy);
+        overflow: hidden;
+    }
+
+    .modal-header {
+        border-bottom: 1px solid var(--border);
+        background: var(--white);
+        padding: 18px 22px;
+    }
+
+    .modal-header .modal-title {
+        color: var(--navy);
+        font-size: 16px;
+        font-weight: 800;
+    }
+
+    .modal-body {
+        padding: 22px;
+    }
+
+    .modal-footer {
+        border-top: 1px solid var(--border);
+        padding: 14px 22px;
+        gap: 8px;
+    }
+
+    .modal .form-label {
+        color: var(--navy);
+        font-size: 13.5px;
+        font-weight: 700;
+    }
+
+    .modal .form-control {
+        background: var(--white);
+        color: var(--navy);
+        border: 1.5px solid var(--border);
+        border-radius: 10px;
+        font-size: 13.5px;
+        padding: 11px 14px;
+    }
+
+    .modal .form-control:focus {
+        background: var(--white);
+        color: var(--navy);
+        border-color: var(--navy);
+        box-shadow: 0 0 0 3px rgba(12,34,63,.08);
+    }
+
+    .modal .form-control::placeholder {
+        color: #94a3b8;
+    }
+
+    .alert-info {
+        background: var(--beige);
+        border: 1px solid var(--border);
+        color: var(--navy);
+        border-radius: 12px;
+    }
+
+    .alert-info > i {
+        color: var(--gold);
+    }
+
+    @@media (max-width: 767px) {
+        .page-head {
+            padding: 16px;
+        }
+
+        .page-head-text h1 {
+            font-size: 20px;
+        }
+
+        .page-head-actions {
+            width: 100%;
+        }
+
+        .stat-number {
+            font-size: 24px;
+        }
+    }
+</style>
+
 <!-- Page Header -->
 <div class="page-head mb-4">
     <div class="page-head-icon"><i class="fas fa-money-check-dollar"></i></div>
@@ -42,8 +870,9 @@
         <p>كل طلبات سحب أرباح البائعين وحالتها — مراجعة، اعتماد أو رفض</p>
     </div>
     <div class="page-head-actions">
-        <a asp-action="Index" asp-route-status="@Model.StatusFilter" class="btn btn-outline-warning btn-sm">
-            <i class="fas fa-sync-alt me-1"></i>تحديث
+        <a asp-action="Index" asp-route-status="@Model.StatusFilter" class="btn btn-add">
+            <span class="btn-add-icon"><i class="fas fa-sync-alt"></i></span>
+            <span>تحديث</span>
         </a>
     </div>
 </div>
@@ -51,44 +880,44 @@
 <!-- Counters -->
 <div class="row g-4 mb-4">
     <div class="col-md-4">
-        <div class="stat-card bg-dark border-secondary p-4 rounded-3 shadow-sm h-100">
+        <div class="stat-card p-4 rounded-3 shadow-sm h-100">
             <div class="d-flex justify-content-between align-items-start">
                 <div>
                     <p class="text-muted small mb-1">طلبات قيد المراجعة</p>
-                    <h2 class="fw-bold text-warning mb-0">@Model.Counts.Pending</h2>
+                    <h2 class="stat-number" data-count="@Model.Counts.Pending">@Model.Counts.Pending</h2>
                     @if (Model.StatusFilter == null && Model.PendingTotal > 0)
                     {
-                        <span class="small text-muted">بإجمالي $@Model.PendingTotal.ToString("N2") محجوز</span>
+                        <span class="small text-muted">بإجمالي ج.م @Model.PendingTotal.ToString("N2") محجوز</span>
                     }
                 </div>
-                <i class="fas fa-hourglass-half fa-2x text-warning opacity-50"></i>
+                <span class="stat-icon"><i class="fas fa-hourglass-half"></i></span>
             </div>
         </div>
     </div>
     <div class="col-md-4">
-        <div class="stat-card bg-dark border-secondary p-4 rounded-3 shadow-sm h-100">
+        <div class="stat-card p-4 rounded-3 shadow-sm h-100">
             <div class="d-flex justify-content-between align-items-start">
                 <div>
                     <p class="text-muted small mb-1">طلبات تم اعتمادها</p>
-                    <h2 class="fw-bold text-success mb-0">@Model.Counts.Approved</h2>
+                    <h2 class="stat-number green" data-count="@Model.Counts.Approved">@Model.Counts.Approved</h2>
                     @if (Model.StatusFilter == null && Model.ApprovedTotal > 0)
                     {
-                        <span class="small text-muted">بإجمالي $@Model.ApprovedTotal.ToString("N2") تم صرفها</span>
+                        <span class="small text-muted">بإجمالي ج.م @Model.ApprovedTotal.ToString("N2") تم صرفها</span>
                     }
                 </div>
-                <i class="fas fa-circle-check fa-2x text-success opacity-50"></i>
+                <span class="stat-icon ok"><i class="fas fa-circle-check"></i></span>
             </div>
         </div>
     </div>
     <div class="col-md-4">
-        <div class="stat-card bg-dark border-secondary p-4 rounded-3 shadow-sm h-100">
+        <div class="stat-card p-4 rounded-3 shadow-sm h-100">
             <div class="d-flex justify-content-between align-items-start">
                 <div>
                     <p class="text-muted small mb-1">طلبات مرفوضة</p>
-                    <h2 class="fw-bold text-danger mb-0">@Model.Counts.Rejected</h2>
+                    <h2 class="stat-number red" data-count="@Model.Counts.Rejected">@Model.Counts.Rejected</h2>
                     <span class="small text-muted">أُعيد مبلغها إلى محفظة البائع</span>
                 </div>
-                <i class="fas fa-ban fa-2x text-danger opacity-50"></i>
+                <span class="stat-icon bad"><i class="fas fa-ban"></i></span>
             </div>
         </div>
     </div>
@@ -103,16 +932,16 @@
             <a class="nav-link @(isActive ? "active" : "")"
                asp-action="Index" asp-route-status="@tab.Value">
                 @tab.Label
-                <span class="badge @(isActive ? "bg-dark text-white" : "bg-secondary") ms-1">@tab.Count</span>
+                <span class="badge @(isActive ? "bg-dark text-white" : "bg-secondary")">@tab.Count</span>
             </a>
         </li>
     }
 </ul>
 
 <!-- Payout Requests Table -->
-<div class="card border-secondary shadow-sm">
-    <div class="card-header bg-dark border-secondary py-3">
-        <h2 class="h5 fw-bold text-white mb-0">
+<div class="card shadow-sm">
+    <div class="card-header py-3">
+        <h2 class="h5 fw-bold mb-0">
             <i class="fas fa-clock-rotate-left me-2"></i>
             @(Model.StatusFilter == null ? "كل الطلبات" : StatusText(Model.StatusFilter.Value))
             (@Model.Requests.Count طلب)
@@ -129,9 +958,38 @@
         }
         else
         {
+            <div class="list-toolbar">
+                <label class="length-box" for="pageSizeSelect">
+                    <span>أظهر</span>
+                    <select id="pageSizeSelect" class="length-select">
+                        <option value="10" selected>10</option>
+                        <option value="25">25</option>
+                        <option value="50">50</option>
+                        <option value="100">100</option>
+                    </select>
+                    <span>طلب</span>
+                </label>
+
+                <div class="search-box">
+                    <i class="fas fa-magnifying-glass"></i>
+                    <input id="listSearch" type="search" placeholder="ابحث عن طلب..." autocomplete="off" />
+                </div>
+            </div>
+
             <div class="table-responsive">
                 <table id="payoutTable" class="table table-hover align-middle mb-0">
-                    <thead class="bg-secondary text-white">
+                    <colgroup>
+                        <col style="width: 12%;" />
+                        <col style="width: 8%;" />
+                        <col style="width: 13%;" />
+                        <col style="width: 10%;" />
+                        <col style="width: 11%;" />
+                        <col style="width: 11%;" />
+                        <col style="width: 8%;" />
+                        <col style="width: 10%;" />
+                        <col style="width: 17%;" />
+                    </colgroup>
+                    <thead>
                         <tr>
                             <th>المتجر</th>
                             <th class="text-center">المبلغ</th>
@@ -141,7 +999,7 @@
                             <th class="text-center">تاريخ المعالجة</th>
                             <th class="text-center">بواسطة</th>
                             <th>ملاحظات</th>
-                            <th class="text-end">الإجراءات</th>
+                            <th>الإجراءات</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -150,7 +1008,7 @@
                             <tr>
                                 <td><span class="fw-bold">@r.StoreName</span></td>
                                 <td class="text-center fw-bold">
-                                    <span class="price-tag">$@r.Amount.ToString("N2")</span>
+                                    <span class="price-tag">ج.م @r.Amount.ToString("N2")</span>
                                 </td>
                                 <td>
                                     <span class="badge bg-secondary">@(string.IsNullOrEmpty(r.PayoutDetails) ? "-" : r.PayoutDetails)</span>
@@ -175,29 +1033,31 @@
                                         <span class="text-muted small">@(string.IsNullOrEmpty(r.Note) ? "-" : r.Note)</span>
                                     }
                                 </td>
-                                <td class="text-end">
-                                    @if (r.IsPending)
-                                    {
-                                        <form asp-action="ApprovePayout" method="post" class="d-inline me-1"
-                                              onsubmit="return confirm('هل أنت متأكد من اعتماد طلب السحب بمبلغ $@r.Amount.ToString("N2")؟');">
-                                            @Html.AntiForgeryToken()
-                                            <input type="hidden" name="transactionId" value="@r.TransactionId" />
-                                            <input type="hidden" name="status" value="@Model.StatusFilter" />
-                                            <button type="submit" class="btn btn-sm btn-success shadow-sm">
-                                                <i class="fas fa-check me-1"></i>اعتماد
+                                <td>
+                                    <div class="row-actions">
+                                        @if (r.IsPending)
+                                        {
+                                            <form asp-action="ApprovePayout" method="post"
+                                                  onsubmit="return confirm('هل أنت متأكد من اعتماد طلب السحب بمبلغ ج.م @r.Amount.ToString("N2")؟');">
+                                                @Html.AntiForgeryToken()
+                                                <input type="hidden" name="transactionId" value="@r.TransactionId" />
+                                                <input type="hidden" name="status" value="@Model.StatusFilter" />
+                                                <button type="submit" class="btn btn-sm btn-success">
+                                                    <i class="fas fa-check"></i>اعتماد
+                                                </button>
+                                            </form>
+                                            <button type="button" class="btn btn-sm btn-outline-danger reject-payout-btn"
+                                                    data-id="@r.TransactionId" data-amount="@r.Amount" data-store="@r.StoreName">
+                                                <i class="fas fa-times"></i>رفض
                                             </button>
-                                        </form>
-                                        <button type="button" class="btn btn-sm btn-outline-danger reject-payout-btn"
-                                                data-id="@r.TransactionId" data-amount="@r.Amount" data-store="@r.StoreName">
-                                            <i class="fas fa-times me-1"></i>رفض
-                                        </button>
-                                    }
-                                    else
-                                    {
-                                        <span class="text-muted small">
-                                            <i class="fas fa-lock me-1"></i>تمت المعالجة
-                                        </span>
-                                    }
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted small">
+                                                <i class="fas fa-lock me-1"></i>تمت المعالجة
+                                            </span>
+                                        }
+                                    </div>
                                 </td>
                             </tr>
                         }
@@ -206,15 +1066,26 @@
             </div>
         }
     </div>
+
+    @if (Model.Requests.Any())
+    {
+        <!-- Footer: count + pagination -->
+        <div class="card-footer list-footer">
+            <span class="list-count" id="listCount"></span>
+            <nav aria-label="Pagination">
+                <ul class="pagination" id="listPager"></ul>
+            </nav>
+        </div>
+    }
 </div>
 
 <!-- Reject Payout Modal -->
 <div class="modal fade" id="rejectPayoutModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content bg-dark border-secondary">
-            <div class="modal-header border-secondary">
-                <h2 class="h5 modal-title text-white"><i class="fas fa-circle-xmark me-2 text-danger"></i>رفض طلب السحب</h2>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="h5 modal-title"><i class="fas fa-circle-xmark me-2 text-danger"></i>رفض طلب السحب</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <form asp-action="RejectPayout" method="post">
                 @Html.AntiForgeryToken()
@@ -223,15 +1094,15 @@
                 <div class="modal-body">
                     <p class="text-muted small" id="rejectPayoutSummary"></p>
                     <div class="mb-3">
-                        <label class="form-label text-white" for="rejectReason">سبب الرفض</label>
-                        <textarea id="rejectReason" name="reason" class="form-control bg-secondary text-white" rows="4" required maxlength="500"
+                        <label class="form-label" for="rejectReason">سبب الرفض</label>
+                        <textarea id="rejectReason" name="reason" class="form-control" rows="4" required maxlength="500"
                                   placeholder="مثال: بيانات الاستلام غير صحيحة"></textarea>
                     </div>
                     <div class="alert alert-info small mb-0">
                         <i class="fas fa-circle-info me-2"></i>سيتم إعادة المبلغ المحجوز إلى محفظة البائع تلقائياً.
                     </div>
                 </div>
-                <div class="modal-footer border-secondary">
+                <div class="modal-footer">
                     <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">إلغاء</button>
                     <button type="submit" class="btn btn-danger">تأكيد الرفض</button>
                 </div>
@@ -244,31 +1115,112 @@
     <script src="~/lib/datatables/js/jquery.dataTables.min.js"></script>
     <script>
         $(document).ready(function () {
-            var hasTable = $('#payoutTable').length > 0;
-            if (hasTable) {
-                $('#payoutTable').DataTable({
-                    responsive: true,
-                    order: [],
-                    language: { url: '/lib/datatables/i18n/ar.json' },
-                    columnDefs: [
-                        { orderable: false, targets: [8] },
-                        { className: 'text-nowrap', targets: [4, 5] }
-                    ]
-                });
-            }
+            // عدّاد الأرقام: بيعدّ من 0 للقيمة بحركة ناعمة
+            $('.stat-number').each(function () {
+                var $el = $(this);
+                var end = parseInt($el.attr('data-count'), 10) || 0;
+                if (end === 0 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { return; }
 
-            // فتح مودال الرفض مع بيانات الطلب
-            $('.reject-payout-btn').on('click', function () {
+                var startTime = null;
+                var duration = 800;
+                $el.text('0');
+
+                function step(ts) {
+                    if (!startTime) { startTime = ts; }
+                    var p = Math.min((ts - startTime) / duration, 1);
+                    $el.text(Math.round(end * (1 - Math.pow(1 - p, 3))));
+                    if (p < 1) { requestAnimationFrame(step); }
+                }
+                requestAnimationFrame(step);
+            });
+
+            // فتح مودال الرفض مع بيانات الطلب (delegated عشان يشتغل على كل الصفحات)
+            $(document).on('click', '.reject-payout-btn', function () {
                 var transactionId = $(this).data('id');
                 var amount = $(this).data('amount');
                 var store = $(this).data('store');
 
                 $('#rejectPayoutTransactionId').val(transactionId);
                 $('#rejectPayoutSummary').html(
-                    'المتجر: <strong>' + store + '</strong> — المبلغ: <strong>$' +
+                    'المتجر: <strong>' + store + '</strong> — المبلغ: <strong>ج.م ' +
                     Number(amount).toFixed(2) + '</strong>');
                 $('#rejectReason').val('');
                 $('#rejectPayoutModal').modal('show');
+            });
+
+            if (!$('#payoutTable').length) { return; }
+
+            var table = $('#payoutTable').DataTable({
+                responsive: false,
+                autoWidth: false,   // عشان DataTables ما يغيرش عرض الأعمدة
+                paging: true,
+                pageLength: 10,
+                info: false,
+                lengthChange: false,
+                searching: true,
+                order: [],
+                dom: 'rt',
+                language: { url: '/lib/datatables/i18n/ar.json' },
+                columnDefs: [
+                    { orderable: false, targets: [8] }
+                ]
+            });
+
+            // تحديث العدد + أرقام الصفحات (مع سابق / تالي) في التذييل
+            function renderFooter() {
+                var info = table.page.info();
+                var start = info.recordsDisplay === 0 ? 0 : info.start + 1;
+                $('#listCount').text('عرض ' + start + ' - ' + info.end + ' من ' + info.recordsDisplay + ' طلب');
+
+                var $pager = $('#listPager').empty();
+                if (info.pages > 1) {
+                    var last = info.pages - 1;
+
+                    function addItem(content, page, cls, label) {
+                        var $li = $('<li class="page-item"></li>').addClass(cls || '');
+                        var $a = $('<a class="page-link" href="#"></a>').html(content);
+                        if (label) { $a.attr('aria-label', label); }
+                        if (page !== null) { $a.attr('data-page', page); }
+                        $li.append($a);
+                        $pager.append($li);
+                    }
+
+                    // السابق
+                    addItem('<i class="fas fa-chevron-right"></i>', info.page - 1, info.page === 0 ? 'disabled' : '', 'السابق');
+
+                    // الأرقام: الأولى + الأخيرة + الحالية وجيرانها، وبينهم "…"
+                    var prevShown = -1;
+                    for (var i = 0; i <= last; i++) {
+                        if (i === 0 || i === last || Math.abs(i - info.page) <= 1) {
+                            if (i - prevShown > 1) { addItem('…', null, 'disabled'); }
+                            addItem(i + 1, i, i === info.page ? 'active' : '');
+                            prevShown = i;
+                        }
+                    }
+
+                    // التالي
+                    addItem('<i class="fas fa-chevron-left"></i>', info.page + 1, info.page === last ? 'disabled' : '', 'التالي');
+                }
+            }
+
+            table.on('draw', renderFooter);
+            renderFooter();
+
+            $('#listPager').on('click', 'a.page-link', function (e) {
+                e.preventDefault();
+                var page = $(this).attr('data-page');
+                if (page === undefined) { return; }
+                table.page(parseInt(page, 10)).draw('page');
+            });
+
+            // البحث داخل الجدول
+            $('#listSearch').on('input', function () {
+                table.search(this.value).draw();
+            });
+
+            // تغيير عدد المدخلات في الصفحة
+            $('#pageSizeSelect').on('change', function () {
+                table.page.len(parseInt(this.value, 10)).draw();
             });
         });
     </script>

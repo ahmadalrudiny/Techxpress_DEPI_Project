@@ -169,7 +169,7 @@
                         @if (orderId.HasValue)
                         {
                             <a asp-action="Payment" asp-route-orderId="@orderId.Value" class="btn-theme-primary">
-                                <i class="fas fa-rotate-right ms-1"></i> إعادة المحاولة@(orderTotal.HasValue ? $" (${orderTotal.Value:F2})" : string.Empty)
+                                <i class="fas fa-rotate-right ms-1"></i> إعادة المحاولة@(orderTotal.HasValue ? $" (ج.م {orderTotal.Value:F2})" : string.Empty)
                             </a>
                             <a asp-controller="Profile" asp-action="OrderDetails" asp-route-id="@orderId.Value" class="btn-theme-outline">
                                 <i class="fas fa-receipt ms-1"></i> تفاصيل الطلب

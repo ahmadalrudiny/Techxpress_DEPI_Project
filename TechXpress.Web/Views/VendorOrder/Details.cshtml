@@ -410,6 +410,9 @@
         }
     }
 </style>
+
+<partial name="_VendorNav" />
+
 <section class="vendor-order-details pb-5">
     <div class="container">
 
@@ -703,12 +706,12 @@
                                             <td class="text-center">@item.Quantity</td>
 
                                             <td class="text-center">
-                                                $@item.UnitPrice.ToString("F2")
+                                                ج.م @item.UnitPrice.ToString("F2")
                                             </td>
 
                                             <td class="text-center fw-bold">
                                                 <span class="price-tag">
-                                                    $@item.LineTotal.ToString("F2")
+                                                    ج.م @item.LineTotal.ToString("F2")
                                                 </span>
                                             </td>
 
@@ -728,7 +731,7 @@
                         <div class="d-flex justify-content-between align-items-center fw-bold fs-5">
                             <span class="text-white">إجمالي منتجاتك</span>
                             <span class="text-warning">
-                                $@Model.VendorTotal.ToString("F2")
+                                ج.م @Model.VendorTotal.ToString("F2")
                             </span>
                         </div>
                     </div>

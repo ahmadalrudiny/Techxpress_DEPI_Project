@@ -1,8 +1,11 @@
-
 @model VendorDashboardViewModel
 @{
     ViewData["Title"] = "لوحة تحكم البائع";
     var stats = Model.Stats;
+
+    var inv = System.Globalization.CultureInfo.InvariantCulture;
+    var balanceRaw = Model.Balance.ToString("0.00", inv);
+    var salesRaw = stats.TotalSales.ToString("0.00", inv);
 
     string ShippingText(TechXpress.Data.Entities.ShippingStatus s) => s switch
     {
@@ -38,6 +41,7 @@
         _ => s
     };
 }
+
 <style>
     :root {
         --beige: #FAF7F2;
@@ -51,28 +55,114 @@
         --text-dark: #0C223F;
         --text-muted: #64748b;
         --gold: #f59e0b;
+        --shadow-sm: 0 2px 10px rgba(12,34,63,.05);
+        --shadow-md: 0 10px 30px rgba(12,34,63,.08);
+        --shadow-lg: 0 18px 44px rgba(12,34,63,.14);
+        --ease: cubic-bezier(.22,1,.36,1);
     }
 
     body {
         background-color: var(--cream);
     }
 
+    .section-gap {
+        margin-bottom: 36px;
+    }
+
+    /* ===== Animations ===== */
+    @@keyframes fadeUp {
+        from {
+            opacity: 0;
+            transform: translateY(22px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @@keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(8px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @@keyframes floatY {
+        0%, 100% {
+            transform: translateY(0);
+        }
+
+        50% {
+            transform: translateY(-5px);
+        }
+    }
+
+    @@keyframes drift {
+        0%, 100% {
+            transform: scale(1) translate(0, 0);
+        }
+
+        50% {
+            transform: scale(1.12) translate(10px, -8px);
+        }
+    }
+
+    @@keyframes pulseDot {
+        0% {
+            box-shadow: 0 0 0 0 rgba(21,128,61,.35);
+        }
+
+        70% {
+            box-shadow: 0 0 0 9px rgba(21,128,61,0);
+        }
+
+        100% {
+            box-shadow: 0 0 0 0 rgba(21,128,61,0);
+        }
+    }
+
+    @@keyframes popIn {
+        from {
+            opacity: 0;
+            transform: scale(.7);
+        }
+
+        to {
+            opacity: 1;
+            transform: scale(1);
+        }
+    }
+
+    .reveal {
+        opacity: 0;
+        animation: fadeUp .75s var(--ease) forwards;
+        animation-delay: calc(var(--i, 0) * 110ms);
+    }
+
+    /* ===== Page header ===== */
     .page-head {
         display: flex;
         align-items: center;
-        gap: 16px;
+        gap: 22px;
         flex-wrap: wrap;
-        padding: 22px 24px;
+        padding: 28px 32px;
         background: var(--white);
         border: 1px solid var(--border);
-        border-radius: 16px;
-        box-shadow: 0 4px 16px rgba(12,34,63,.04);
+        border-radius: 20px;
+        box-shadow: var(--shadow-sm);
     }
 
     .page-head-icon {
-        width: 55px;
-        height: 55px;
-        border-radius: 14px;
+        width: 60px;
+        height: 60px;
+        border-radius: 16px;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -80,6 +170,7 @@
         border: 1px solid var(--border);
         color: var(--navy);
         font-size: 23px;
+        animation: floatY 4.5s ease-in-out infinite;
     }
 
     .page-head-text {
@@ -87,31 +178,32 @@
         min-width: 200px;
     }
 
-    .page-head-text h1 {
-        color: var(--navy);
-        font-size: 24px;
-        font-weight: 800;
-        margin-bottom: 5px;
-    }
+        .page-head-text h1 {
+            color: var(--navy);
+            font-size: 25px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
 
-    .page-head-text p {
-        color: var(--text-muted);
-        font-size: 13px;
-        margin-bottom: 0;
-    }
+        .page-head-text p {
+            color: var(--text-muted);
+            font-size: 13.5px;
+            line-height: 1.8;
+            margin-bottom: 0;
+        }
 
     .page-head-actions {
         display: flex;
         align-items: center;
-        gap: 10px;
+        gap: 12px;
         flex-wrap: wrap;
     }
 
     .chip {
         display: inline-flex;
         align-items: center;
-        gap: 6px;
-        padding: 7px 13px;
+        gap: 7px;
+        padding: 8px 15px;
         border-radius: 50px;
         background: var(--beige);
         border: 1px solid var(--border);
@@ -126,232 +218,526 @@
         color: #15803d;
     }
 
-    .stat-card {
-        height: 100%;
+        .chip-gold i {
+            border-radius: 50%;
+            animation: pulseDot 2.2s infinite;
+        }
+
+    /* ===== بانر المبيعات (نفس مربع لوحة الأدمن: نصفين + إطار كحلي) ===== */
+    .sb-card {
+        display: flex !important;
+        align-items: stretch;
+        gap: 0;
+        border-radius: 20px;
+        background: transparent;
+        border: 0;
+        box-shadow: 0 10px 28px rgba(12,34,63,.14);
+        transition: box-shadow .35s var(--ease), transform .35s var(--ease);
+    }
+
+        .sb-card:hover {
+            box-shadow: 0 16px 40px rgba(12,34,63,.2);
+            transform: translateY(-3px);
+        }
+
+    .sb-main {
+        position: relative;
+        flex: 0 0 36%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        padding: 30px 32px;
+        color: #FFFFFF;
+        overflow: hidden;
+        border-radius: 0 20px 20px 0;
+        background: linear-gradient(135deg, #071528 0%, #0C223F 55%, #173860 100%);
+    }
+
+        .sb-main::before {
+            content: "";
+            position: absolute;
+            width: 260px;
+            height: 260px;
+            border-radius: 50%;
+            left: -90px;
+            bottom: -130px;
+            background: rgba(250,247,242,.06);
+            pointer-events: none;
+            animation: drift 9s ease-in-out infinite;
+        }
+
+        .sb-main::after {
+            content: "";
+            position: absolute;
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            right: -50px;
+            top: -60px;
+            background: rgba(250,247,242,.045);
+            pointer-events: none;
+            animation: drift 11s ease-in-out infinite reverse;
+        }
+
+        .sb-main > * {
+            position: relative;
+            z-index: 1;
+        }
+
+    .sb-label {
+        display: block;
+        color: #E3D9C9;
+        font-size: 14px;
+        font-weight: 700;
+    }
+
+    .sb-value {
+        color: #FFFFFF;
+        font-size: clamp(30px, 3.6vw, 42px);
+        font-weight: 800;
+        letter-spacing: -1px;
+        line-height: 1.15;
+        margin-top: 8px;
+    }
+
+    .sb-link {
+        display: inline-flex;
+        align-items: center;
+        margin-top: 12px;
+        font-size: 12.5px;
+        font-weight: 700;
+        color: #E3D9C9;
+        text-decoration: none;
+        transition: color .25s ease;
+    }
+
+        .sb-link i {
+            transition: transform .3s var(--ease);
+        }
+
+        .sb-link:hover {
+            color: #FFFFFF;
+        }
+
+            .sb-link:hover i {
+                transform: translateX(-5px);
+            }
+
+    .sb-icon {
+        width: 60px;
+        height: 60px;
+        border-radius: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        font-size: 24px;
+        color: var(--navy);
+        background: var(--beige);
+        border: 1px solid var(--border);
+        transition: transform .45s var(--ease);
+    }
+
+    .sb-main:hover .sb-icon {
+        transform: rotate(-8deg) scale(1.08);
+    }
+
+    .sb-side {
+        flex: 1;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        align-items: center;
+        gap: 10px;
+        padding: 26px 28px;
+        background: var(--white);
+        border: 1.5px solid var(--navy);
+        border-right: 0;
+        border-radius: 20px 0 0 20px;
+    }
+
+    .sb-item {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 6px 10px;
+        border-radius: 14px;
+        transition: background .3s ease;
+    }
+
+        .sb-item + .sb-item {
+            border-right: 1px solid var(--border);
+            padding-right: 20px;
+            border-radius: 0 14px 14px 0;
+        }
+
+        .sb-item:hover {
+            background: var(--beige);
+        }
+
+    .sb-item-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        font-size: 16px;
+        color: var(--navy);
+        background: var(--beige);
+        border: 1px solid var(--border);
+        transition: transform .4s var(--ease), background .3s ease, color .3s ease, border-color .3s ease;
+    }
+
+    .sb-item:hover .sb-item-icon {
+        background: var(--navy);
+        color: var(--white);
+        border-color: var(--navy);
+        transform: translateY(-3px) rotate(-6deg);
+    }
+
+    .sb-item small {
+        display: block;
+        color: var(--text-muted);
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .sb-item strong {
+        display: block;
+        color: var(--navy);
+        font-size: 21px;
+        font-weight: 800;
+        line-height: 1.4;
+    }
+
+        .sb-item strong.is-green {
+            color: #15803d;
+        }
+
+    .sb-sub {
+        display: block;
+        color: var(--text-muted);
+        font-size: 11.5px;
+        line-height: 1.6;
+        margin-top: 1px;
+    }
+
+    @@media (max-width: 1199.98px) {
+        .sb-main {
+            flex-basis: 40%;
+            padding: 26px 24px;
+        }
+
+        .sb-side {
+            padding: 22px 16px;
+        }
+
+        .sb-item strong {
+            font-size: 18px;
+        }
+    }
+
+    @@media (max-width: 991.98px) {
+        .sb-card {
+            flex-direction: column;
+        }
+
+        .sb-main {
+            flex: none;
+            border-radius: 20px 20px 0 0;
+        }
+
+        .sb-side {
+            border-right: 1.5px solid var(--navy);
+            border-top: 0;
+            border-radius: 0 0 20px 20px;
+            grid-template-columns: 1fr;
+            gap: 14px;
+        }
+
+        .sb-item + .sb-item {
+            border-right: 0;
+            padding-right: 10px;
+            border-radius: 14px;
+        }
+    }
+
+    /* ===== Quick actions ===== */
+    .quick-action-card {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 22px 22px;
         background: var(--white);
         border: 1px solid var(--border);
-        border-radius: 16px;
-        box-shadow: 0 4px 16px rgba(12,34,63,.04);
-        transition: transform .2s ease, box-shadow .2s ease;
-    }
-
-    .stat-card:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 8px 24px rgba(12,34,63,.08);
-    }
-
-    .stat-card h2 {
-        font-size: 25px;
-        font-weight: 800;
-    }
-
-    .stat-card .text-warning,
-    .stat-card h2.text-warning {
-        color: var(--navy) !important;
-    }
-
-    .stat-card .text-success,
-    .stat-card h2.text-success {
-        color: #15803d !important;
-    }
-
-    .stat-card .text-info {
-        color: var(--navy-light) !important;
-    }
-
-    .stat-card .text-dark {
-        color: var(--navy) !important;
-    }
-
-    .stat-card .fa-wallet,
-    .stat-card .fa-truck-fast {
-        color: var(--navy) !important;
-        opacity: .55;
-    }
-
-    .stat-card .fa-chart-line {
-        color: #15803d !important;
-    }
-
-    .stat-card .fa-box {
-        color: var(--navy-light) !important;
-    }
-
-    .stat-card a.text-warning {
-        color: var(--navy) !important;
-        font-weight: 700;
+        border-radius: 18px;
         text-decoration: none;
+        color: var(--navy);
+        height: 100%;
+        box-shadow: var(--shadow-sm);
+        transition: transform .35s var(--ease), box-shadow .35s var(--ease), border-color .25s ease, background .25s ease;
     }
 
-    .stat-card a.text-warning:hover {
-        color: var(--navy-light) !important;
-        text-decoration: underline;
+        .quick-action-card:hover {
+            transform: translateY(-5px);
+            background: var(--white);
+            border-color: #d6c9b2;
+            box-shadow: var(--shadow-lg);
+            color: var(--navy);
+        }
+
+    .quick-action-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 14px;
+        background: var(--beige);
+        border: 1px solid var(--border);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--navy);
+        font-size: 17px;
+        flex-shrink: 0;
+        transition: background .3s ease, color .3s ease, border-color .3s ease, transform .4s var(--ease);
     }
 
+    .quick-action-card:hover .quick-action-icon {
+        background: var(--navy);
+        color: var(--white);
+        border-color: var(--navy);
+        transform: scale(1.08) rotate(-6deg);
+    }
+
+    .quick-action-title {
+        font-size: 14.5px;
+        font-weight: 800;
+        color: var(--navy);
+        margin-bottom: 3px;
+    }
+
+    .quick-action-sub {
+        font-size: 12px;
+        color: var(--text-muted);
+    }
+
+    /* ===== Cards: beige header, white body ===== */
     .card {
         background: var(--white);
         border: 1px solid var(--border) !important;
-        border-radius: 16px !important;
-        box-shadow: 0 4px 16px rgba(12,34,63,.04) !important;
+        border-radius: 20px !important;
+        box-shadow: var(--shadow-sm) !important;
         overflow: hidden;
-        transition: box-shadow .2s ease, transform .2s ease;
+        transition: box-shadow .35s var(--ease);
     }
 
-    a.card {
-        color: var(--navy);
-    }
+        .card:hover {
+            box-shadow: var(--shadow-md) !important;
+        }
 
-    a.card:hover {
-        transform: translateY(-4px);
-        border-color: var(--navy) !important;
-        box-shadow: 0 8px 24px rgba(12,34,63,.08) !important;
-    }
-
-    .card h3 {
-        color: var(--navy);
-    }
+        .card h3 {
+            color: var(--navy);
+        }
 
     .card-header {
-        background: var(--navy) !important;
-        border-color: var(--border) !important;
-        padding: 15px 18px !important;
+        background: var(--beige) !important;
+        border-bottom: 1px solid var(--border) !important;
+        padding: 22px 28px !important;
     }
 
-    .card-header h2 {
-        color: var(--white) !important;
-        font-size: 16px;
-        font-weight: 800;
-    }
+        .card-header h2 {
+            color: var(--navy) !important;
+            font-size: 16px;
+            font-weight: 800;
+            margin-bottom: 0;
+            display: flex;
+            align-items: center;
+        }
 
-    .card-header h2 i {
-        color: var(--beige);
-    }
+            .card-header h2 i {
+                color: var(--navy);
+            }
 
     .card-body {
         color: var(--navy);
+        background: var(--white);
     }
 
-    .hover-lift span {
-        background: var(--beige) !important;
-        border: 1px solid var(--border);
-        color: var(--navy) !important;
+    .list-row {
+        transition: background .25s ease;
+        opacity: 0;
+        animation: fadeIn .6s var(--ease) forwards;
     }
 
-    .hover-lift span i {
-        color: var(--navy);
-    }
+        .list-row:nth-child(1) {
+            animation-delay: .45s;
+        }
+
+        .list-row:nth-child(2) {
+            animation-delay: .55s;
+        }
+
+        .list-row:nth-child(3) {
+            animation-delay: .65s;
+        }
+
+        .list-row:nth-child(4) {
+            animation-delay: .75s;
+        }
+
+        .list-row:nth-child(n+5) {
+            animation-delay: .85s;
+        }
+
+        .list-row:last-child {
+            border-bottom: 0 !important;
+        }
 
     .btn-warning,
     .btn-primary {
-        background: var(--beige) !important;
+        background: var(--white) !important;
         color: var(--navy) !important;
         border: 1.5px solid var(--border) !important;
-        border-radius: 9px !important;
+        border-radius: 10px !important;
         font-weight: 700 !important;
-        transition: all .2s ease;
+        padding: 8px 16px;
+        transition: all .3s var(--ease);
     }
 
-    .btn-warning:hover,
-    .btn-primary:hover {
-        background: var(--navy) !important;
-        color: var(--white) !important;
-        border-color: var(--navy) !important;
-    }
+        .btn-warning:hover,
+        .btn-primary:hover {
+            background: var(--navy) !important;
+            color: var(--white) !important;
+            border-color: var(--navy) !important;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(12,34,63,.22);
+        }
 
     .btn-outline-warning {
-        background: transparent !important;
+        background: var(--white) !important;
         color: var(--navy) !important;
         border: 1.5px solid var(--border) !important;
-        border-radius: 8px !important;
+        border-radius: 10px !important;
         font-weight: 700 !important;
-        transition: all .2s ease;
+        transition: all .3s var(--ease);
     }
 
-    .btn-outline-warning:hover {
-        background: var(--navy) !important;
-        color: var(--white) !important;
-        border-color: var(--navy) !important;
-    }
+        .btn-outline-warning i {
+            transition: transform .3s var(--ease);
+        }
 
-    .btn-outline-secondary {
-        color: var(--navy);
-        border-color: var(--border);
-    }
+        .btn-outline-warning:hover {
+            background: var(--navy) !important;
+            color: var(--white) !important;
+            border-color: var(--navy) !important;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(12,34,63,.2);
+        }
 
-    .btn-outline-secondary:hover {
-        background: var(--navy);
-        color: var(--white);
-    }
+            .btn-outline-warning:hover i.fa-arrow-left {
+                transform: translateX(-4px);
+            }
 
     .table {
         color: var(--navy);
+        --bs-table-bg: transparent;
         --bs-table-color: var(--navy);
         --bs-table-hover-color: var(--navy);
         --bs-table-hover-bg: var(--beige);
         --bs-table-border-color: var(--border);
+        margin-bottom: 0;
     }
 
-    .table thead,
-    .table thead.bg-secondary {
-        background: var(--beige) !important;
-        color: var(--navy) !important;
-    }
+        .table thead,
+        .table thead.bg-secondary {
+            background: var(--beige) !important;
+            color: var(--navy) !important;
+        }
 
-    .table thead th {
-        color: var(--navy) !important;
-        font-size: 12px;
-        font-weight: 800;
-        padding: 13px 10px;
-        white-space: nowrap;
-        border-bottom: 1px solid var(--border);
-    }
+            .table thead th {
+                background: var(--beige) !important;
+                color: var(--navy) !important;
+                font-size: 12px;
+                font-weight: 800;
+                padding: 16px 20px;
+                white-space: nowrap;
+                border-bottom: 1px solid var(--border);
+            }
 
-    .table tbody td {
-        color: var(--navy);
-        font-size: 13px;
-        padding: 13px 10px;
-    }
+        .table tbody td {
+            color: var(--navy);
+            font-size: 13px;
+            padding: 20px;
+            background: transparent;
+        }
 
-    .table tbody tr:hover {
-        background: var(--beige);
-    }
+        .table tbody tr {
+            opacity: 0;
+            animation: fadeIn .6s var(--ease) forwards;
+            transition: background .25s ease;
+        }
+
+            .table tbody tr:nth-child(1) {
+                animation-delay: .45s;
+            }
+
+            .table tbody tr:nth-child(2) {
+                animation-delay: .55s;
+            }
+
+            .table tbody tr:nth-child(3) {
+                animation-delay: .65s;
+            }
+
+            .table tbody tr:nth-child(4) {
+                animation-delay: .75s;
+            }
+
+            .table tbody tr:nth-child(n+5) {
+                animation-delay: .85s;
+            }
+
+            .table tbody tr:hover {
+                background: var(--beige);
+            }
 
     .badge {
         font-weight: 700;
-        border-radius: 6px;
-        padding: 5px 9px;
+        border-radius: 8px;
+        padding: 6px 11px;
         font-size: 11px;
     }
 
-    .badge.bg-warning {
-        background: var(--beige) !important;
-        color: var(--navy) !important;
-        border: 1px solid var(--border);
-    }
+        .badge.bg-warning {
+            background: var(--beige) !important;
+            color: var(--navy) !important;
+            border: 1px solid var(--border);
+        }
 
-    .badge.bg-info {
-        background: #f1f5f9 !important;
-        color: var(--navy) !important;
-        border: 1px solid #e2e8f0;
-    }
+        .badge.bg-info {
+            background: #f1f5f9 !important;
+            color: var(--navy) !important;
+            border: 1px solid #e2e8f0;
+        }
 
-    .badge.bg-success {
-        background: #ecfdf5 !important;
-        color: #15803d !important;
-        border: 1px solid #bbf7d0;
-    }
+        .badge.bg-success {
+            background: #ecfdf5 !important;
+            color: #15803d !important;
+            border: 1px solid #bbf7d0;
+        }
 
-    .badge.bg-danger {
-        background: #fef2f2 !important;
-        color: #b91c1c !important;
-        border: 1px solid #fecaca;
-    }
+        .badge.bg-danger {
+            background: #fef2f2 !important;
+            color: #b91c1c !important;
+            border: 1px solid #fecaca;
+        }
 
-    .badge.bg-secondary {
-        background: #f1f5f9 !important;
-        color: var(--navy) !important;
-        border: 1px solid #e2e8f0;
-    }
+        .badge.bg-secondary {
+            background: var(--beige) !important;
+            color: var(--navy) !important;
+            border: 1px solid var(--border);
+        }
 
     .text-warning {
         color: var(--navy) !important;
@@ -366,36 +752,71 @@
         font-weight: 800;
     }
 
+    .thumb {
+        width: 50px;
+        height: 50px;
+        object-fit: cover;
+        border-radius: 13px;
+        border: 1px solid var(--border);
+        background: var(--beige);
+        flex-shrink: 0;
+        transition: transform .35s var(--ease);
+    }
+
+    .thumb-ph {
+        width: 50px;
+        height: 50px;
+        border-radius: 13px;
+        border: 1px solid var(--border);
+        background: var(--beige);
+        color: var(--text-muted);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+
+    .list-row:hover .thumb {
+        transform: scale(1.07);
+    }
+
     .empty-state {
         color: var(--text-muted);
+        padding-top: 64px !important;
+        padding-bottom: 64px !important;
+        animation: popIn .7s var(--ease) .4s both;
     }
 
-    .empty-state i {
-        color: var(--navy);
-    }
+        .empty-state i {
+            color: var(--navy);
+            animation: floatY 4s ease-in-out infinite;
+        }
 
-    .empty-state h3 {
-        color: var(--navy);
-    }
+        .empty-state h3 {
+            color: var(--navy);
+        }
 
     .alert-warning {
         background: var(--beige);
         border: 1px solid var(--border);
         color: var(--navy);
-        border-radius: 12px;
+        border-radius: 16px;
+        padding: 18px 22px;
+        box-shadow: var(--shadow-sm);
+        animation: fadeUp .7s var(--ease) both;
     }
 
-    .alert-warning > i {
-        color: var(--gold);
-    }
+        .alert-warning > i {
+            color: var(--gold);
+        }
 
-    .alert-warning a {
-        color: var(--navy);
-    }
+        .alert-warning a {
+            color: var(--navy);
+        }
 
-    .alert-warning a:hover {
-        color: var(--navy-light);
-    }
+            .alert-warning a:hover {
+                color: var(--navy-light);
+            }
 
     .border-bottom {
         border-color: var(--border) !important;
@@ -410,8 +831,12 @@
     }
 
     @@media (max-width: 767px) {
+        .section-gap {
+            margin-bottom: 26px;
+        }
+
         .page-head {
-            padding: 16px;
+            padding: 20px;
         }
 
         .page-head-text h1 {
@@ -422,47 +847,26 @@
             width: 100%;
         }
 
-        .stat-card {
-            padding: 16px !important;
+        .sb-main {
+            padding: 22px 20px;
         }
 
-        .stat-card h2 {
-            font-size: 20px;
+        .card-header {
+            padding: 18px 20px !important;
+        }
+    }
+
+    @@media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+            animation: none !important;
+            transition: none !important;
+        }
+
+        .reveal, .list-row, .table tbody tr {
+            opacity: 1 !important;
         }
     }
 </style>
-
-<!-- Page Header -->
-<div class="page-head mb-4">
-    <div class="page-head-icon"><i class="fas fa-store"></i></div>
-    <div class="page-head-text">
-        <h1>@Model.StoreName</h1>
-        <p>
-            مرحباً @(User.Identity?.Name) — هذه لوحة إدارة متجرك: المنتجات، الطلبات والأرباح في مكان واحد.
-        </p>
-    </div>
-    <div class="page-head-actions">
-        @if (Model.Status == "Approved")
-        {
-            <span class="chip chip-gold"><i class="fas fa-circle-check"></i> متجر معتمد</span>
-        }
-        else if (Model.Status == "Pending")
-        {
-            <span class="chip" style="background: rgba(245,179,1,.14); border-color: rgba(245,179,1,.4); color: var(--navy);">
-                <i class="fas fa-hourglass-half"></i> قيد المراجعة
-            </span>
-        }
-        else
-        {
-            <span class="chip" style="background: #fef2f2; border-color: #fecaca; color: #b91c1c;">
-                <i class="fas fa-circle-xmark"></i> مرفوض
-            </span>
-        }
-        <a asp-controller="VendorProduct" asp-action="Create" class="btn btn-warning btn-sm fw-bold">
-            <i class="fas fa-plus me-1"></i>منتج جديد
-        </a>
-    </div>
-</div>
 
 @if (!Model.IsApproved)
 {
@@ -492,120 +896,130 @@
     </div>
 }
 
-<!-- Stats -->
-<div class="row g-3 g-lg-4 mb-4">
-    <div class="col-6 col-lg-3">
-        <div class="stat-card p-4 h-100">
-            <div class="d-flex justify-content-between align-items-start">
-                <div>
-                    <p class="text-muted small mb-1">رصيد المحفظة</p>
-                    <h2 class="fw-bold text-warning mb-0">$@Model.Balance.ToString("N2")</h2>
-                </div>
-                <i class="fas fa-wallet fa-2x text-warning opacity-50"></i>
-            </div>
-            <a asp-controller="VendorWallet" asp-action="Index" class="small text-warning d-inline-block mt-2">
-                إدارة الأرباح والسحب <i class="fas fa-arrow-left ms-1"></i>
+<!-- ===================== لوحة التحكم (نظرة عامة) ===================== -->
+<div data-dash-section="overview">
+
+    <!-- Page Header -->
+    <div class="page-head section-gap reveal" style="--i:0">
+        <div class="page-head-icon"><i class="fas fa-store"></i></div>
+        <div class="page-head-text">
+            <h1>@Model.StoreName</h1>
+            <p>
+                مرحباً @(User.Identity?.Name) — هذه لوحة إدارة متجرك: المنتجات، الطلبات والأرباح في مكان واحد.
+            </p>
+        </div>
+        <div class="page-head-actions">
+            @if (Model.Status == "Approved")
+            {
+                <span class="chip chip-gold"><i class="fas fa-circle-check"></i> متجر معتمد</span>
+            }
+            else if (Model.Status == "Pending")
+            {
+                <span class="chip" style="background: rgba(245,179,1,.14); border-color: rgba(245,179,1,.4); color: var(--navy);">
+                    <i class="fas fa-hourglass-half"></i> قيد المراجعة
+                </span>
+            }
+            else
+            {
+                <span class="chip" style="background: #fef2f2; border-color: #fecaca; color: #b91c1c;">
+                    <i class="fas fa-circle-xmark"></i> مرفوض
+                </span>
+            }
+            <a asp-controller="VendorProduct" asp-action="Create" class="btn btn-warning btn-sm fw-bold">
+                <i class="fas fa-plus me-1"></i>منتج جديد
             </a>
         </div>
     </div>
-    <div class="col-6 col-lg-3">
-        <div class="stat-card p-4 h-100">
-            <div class="d-flex justify-content-between align-items-start">
-                <div>
-                    <p class="text-muted small mb-1">إجمالي المبيعات</p>
-                    <h2 class="fw-bold text-success mb-0">$@stats.TotalSales.ToString("N2")</h2>
-                </div>
-                <i class="fas fa-chart-line fa-2x text-success opacity-50"></i>
+
+    <!-- بانر الرصيد والإحصائيات (نفس مربع لوحة الأدمن) -->
+    <div class="sb-card section-gap reveal" style="--i:1">
+        <div class="sb-main">
+            <div>
+                <span class="sb-label">رصيد المحفظة</span>
+                <div class="sb-value" data-count="@balanceRaw" data-decimals="2" data-prefix="ج.م ">ج.م @Model.Balance.ToString("N2")</div>
+                <a asp-controller="VendorWallet" asp-action="Index" class="sb-link">
+                    إدارة الأرباح والسحب <i class="fas fa-arrow-left ms-1"></i>
+                </a>
             </div>
-            <span class="small text-muted d-inline-block mt-2">
-                من @(stats.AwaitingShipment + stats.ShippedOrders + stats.DeliveredOrders) طلب مدفوع — غير المدفوع والملغي لا يُحتسب
-            </span>
+            <div class="sb-icon" aria-hidden="true"><i class="fas fa-wallet"></i></div>
+        </div>
+        <div class="sb-side">
+            <div class="sb-item">
+                <span class="sb-item-icon"><i class="fas fa-chart-line"></i></span>
+                <div>
+                    <small>إجمالي المبيعات</small>
+                    <strong class="is-green" data-count="@salesRaw" data-decimals="2" data-prefix="ج.م ">ج.م @stats.TotalSales.ToString("N2")</strong>
+                    <span class="sb-sub" title="غير المدفوع والملغي لا يُحتسب">
+                        من @(stats.AwaitingShipment + stats.ShippedOrders + stats.DeliveredOrders) طلب مدفوع
+                    </span>
+                </div>
+            </div>
+            <div class="sb-item">
+                <span class="sb-item-icon"><i class="fas fa-box"></i></span>
+                <div>
+                    <small>منتجاتي</small>
+                    <strong data-count="@stats.TotalProducts">@stats.TotalProducts</strong>
+                    <span class="sb-sub">@stats.ActiveProducts نشط • @stats.InactiveProducts غير نشط</span>
+                </div>
+            </div>
+            <div class="sb-item">
+                <span class="sb-item-icon"><i class="fas fa-truck-fast"></i></span>
+                <div>
+                    <small>طلبات تحتاج شحن</small>
+                    <strong data-count="@stats.AwaitingShipment">@stats.AwaitingShipment</strong>
+                    <span class="sb-sub">@stats.ShippedOrders مشحون • @stats.DeliveredOrders مُسلّم</span>
+                </div>
+            </div>
         </div>
     </div>
-    <div class="col-6 col-lg-3">
-        <div class="stat-card p-4 h-100">
-            <div class="d-flex justify-content-between align-items-start">
+
+    <!-- Quick Actions -->
+    <div class="row g-4 section-gap">
+        <div class="col-6 col-lg-3 reveal" style="--i:2">
+            <a asp-controller="VendorProduct" asp-action="Index" class="quick-action-card">
+                <span class="quick-action-icon"><i class="fas fa-box"></i></span>
                 <div>
-                    <p class="text-muted small mb-1">منتجاتي</p>
-                    <h2 class="fw-bold text-dark mb-0">@stats.TotalProducts</h2>
+                    <div class="quick-action-title">إدارة المنتجات</div>
+                    <div class="quick-action-sub">إضافة وتعديل منتجاتك</div>
                 </div>
-                <i class="fas fa-box fa-2x text-info opacity-50"></i>
-            </div>
-            <span class="small text-muted d-inline-block mt-2">
-                @stats.ActiveProducts نشط • @stats.InactiveProducts غير نشط
-            </span>
+            </a>
         </div>
-    </div>
-    <div class="col-6 col-lg-3">
-        <div class="stat-card p-4 h-100">
-            <div class="d-flex justify-content-between align-items-start">
+        <div class="col-6 col-lg-3 reveal" style="--i:3">
+            <a asp-controller="VendorOrder" asp-action="Index" class="quick-action-card">
+                <span class="quick-action-icon"><i class="fas fa-truck-fast"></i></span>
                 <div>
-                    <p class="text-muted small mb-1">طلبات تحتاج شحن</p>
-                    <h2 class="fw-bold text-warning mb-0">@stats.AwaitingShipment</h2>
+                    <div class="quick-action-title">طلبات متجري</div>
+                    <div class="quick-action-sub">متابعة طلبات عملائك</div>
                 </div>
-                <i class="fas fa-truck-fast fa-2x text-warning opacity-50"></i>
-            </div>
-            <span class="small text-muted d-inline-block mt-2">
-                @stats.ShippedOrders مشحون • @stats.DeliveredOrders مُسلّم
-            </span>
+            </a>
+        </div>
+        <div class="col-6 col-lg-3 reveal" style="--i:4">
+            <a asp-controller="VendorWallet" asp-action="Index" class="quick-action-card">
+                <span class="quick-action-icon"><i class="fas fa-wallet"></i></span>
+                <div>
+                    <div class="quick-action-title">المحفظة والأرباح</div>
+                    <div class="quick-action-sub">السحب وكشف الحساب</div>
+                </div>
+            </a>
+        </div>
+        <div class="col-6 col-lg-3 reveal" style="--i:5">
+            <a asp-controller="VendorProduct" asp-action="Create" class="quick-action-card">
+                <span class="quick-action-icon"><i class="fas fa-plus"></i></span>
+                <div>
+                    <div class="quick-action-title">إضافة منتج</div>
+                    <div class="quick-action-sub">اعرض منتجاً جديداً للبيع</div>
+                </div>
+            </a>
         </div>
     </div>
 </div>
 
-<!-- Quick actions -->
-<div class="row g-3 g-lg-4 mb-4">
-    <div class="col-md-6 col-lg-3">
-        <a asp-controller="VendorProduct" asp-action="Index" class="card p-3 h-100 hover-lift text-decoration-none">
-            <div class="d-flex align-items-center gap-3">
-                <span class="bg-warning text-dark rounded-circle p-3"><i class="fas fa-box fa-lg"></i></span>
-                <div>
-                    <h3 class="h6 fw-bold mb-0">إدارة المنتجات</h3>
-                    <p class="text-muted small mb-0">إضافة وتعديل منتجاتك</p>
-                </div>
-            </div>
-        </a>
-    </div>
-    <div class="col-md-6 col-lg-3">
-        <a asp-controller="VendorOrder" asp-action="Index" class="card p-3 h-100 hover-lift text-decoration-none">
-            <div class="d-flex align-items-center gap-3">
-                <span class="bg-info text-dark rounded-circle p-3"><i class="fas fa-receipt fa-lg"></i></span>
-                <div>
-                    <h3 class="h6 fw-bold mb-0">طلبات متجري</h3>
-                    <p class="text-muted small mb-0">متابعة طلبات عملائك</p>
-                </div>
-            </div>
-        </a>
-    </div>
-    <div class="col-md-6 col-lg-3">
-        <a asp-controller="VendorWallet" asp-action="Index" class="card p-3 h-100 hover-lift text-decoration-none">
-            <div class="d-flex align-items-center gap-3">
-                <span class="bg-success text-white rounded-circle p-3"><i class="fas fa-wallet fa-lg"></i></span>
-                <div>
-                    <h3 class="h6 fw-bold mb-0">المحفظة والأرباح</h3>
-                    <p class="text-muted small mb-0">السحب وكشف الحساب</p>
-                </div>
-            </div>
-        </a>
-    </div>
-    <div class="col-md-6 col-lg-3">
-        <a asp-controller="VendorProduct" asp-action="Create" class="card p-3 h-100 hover-lift text-decoration-none">
-            <div class="d-flex align-items-center gap-3">
-                <span class="bg-secondary text-white rounded-circle p-3"><i class="fas fa-plus fa-lg"></i></span>
-                <div>
-                    <h3 class="h6 fw-bold mb-0">إضافة منتج</h3>
-                    <p class="text-muted small mb-0">اعرض منتجاً جديداً للبيع</p>
-                </div>
-            </div>
-        </a>
-    </div>
-</div>
-
-<!-- Recent orders -->
-<div class="row g-4">
-    <div class="col-lg-8">
-        <div class="card border-secondary shadow-sm h-100">
-            <div class="card-header bg-dark border-secondary py-3 d-flex justify-content-between align-items-center">
-                <h2 class="h5 fw-bold text-white mb-0"><i class="fas fa-clock-rotate-left me-2"></i>آخر الطلبات</h2>
+<!-- ===================== آخر الطلبات وأحدث منتجاتي ===================== -->
+<div class="row g-4 section-gap">
+    <div class="col-lg-8 reveal" style="--i:6" data-dash-section="orders">
+        <div class="card h-100">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h2 class="h5 fw-bold mb-0"><i class="fas fa-clock-rotate-left me-2"></i>آخر الطلبات</h2>
                 <a asp-controller="VendorOrder" asp-action="Index" class="btn btn-sm btn-outline-warning">
                     كل الطلبات <i class="fas fa-arrow-left ms-1"></i>
                 </a>
@@ -615,7 +1029,7 @@
                 {
                     <div class="table-responsive">
                         <table class="table table-hover align-middle mb-0">
-                            <thead class="bg-secondary text-white">
+                            <thead>
                                 <tr>
                                     <th>الطلب</th>
                                     <th class="text-center">عدد القطع</th>
@@ -631,7 +1045,7 @@
                                     <tr>
                                         <td><span class="fw-bold text-dark">#@order.OrderId</span></td>
                                         <td class="text-center">@order.ItemsCount</td>
-                                        <td class="text-center fw-bold">$@order.VendorTotal.ToString("N2")</td>
+                                        <td class="text-center fw-bold">ج.م @order.VendorTotal.ToString("N2")</td>
                                         <td class="text-center">
                                             <span class="badge @ShippingBadge(order.ShippingStatus)">@ShippingText(order.ShippingStatus)</span>
                                         </td>
@@ -660,33 +1074,32 @@
         </div>
     </div>
 
-    <div class="col-lg-4">
-        <!-- Recent products -->
-        <div class="card border-secondary shadow-sm mb-4">
-            <div class="card-header bg-dark border-secondary py-3">
-                <h2 class="h5 fw-bold text-white mb-0"><i class="fas fa-box me-2"></i>أحدث منتجاتي</h2>
+    <div class="col-lg-4 reveal" style="--i:7" data-dash-section="products">
+        <div class="card h-100">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h2 class="h5 fw-bold mb-0"><i class="fas fa-box me-2"></i>أحدث منتجاتي</h2>
+                <a asp-controller="VendorProduct" asp-action="Index" class="btn btn-sm btn-outline-warning">
+                    كل منتجاتي <i class="fas fa-arrow-left ms-1"></i>
+                </a>
             </div>
-            <div class="card-body p-3">
+            <div class="card-body px-4 py-3">
                 @if (Model.RecentProducts.Any())
                 {
                     foreach (var p in Model.RecentProducts)
                     {
-                        <div class="d-flex align-items-center gap-3 py-2 border-bottom"
-                             style="border-color: rgba(15,23,42,.07) !important;">
+                        <div class="list-row d-flex align-items-center gap-3 py-3 border-bottom">
                             @if (!string.IsNullOrEmpty(p.ImageUrl))
                             {
-                                <img src="@p.ImageUrl" alt="@p.Name" class="rounded"
-                                     style="width: 46px; height: 46px; object-fit: cover;" />
+                                <img src="@p.ImageUrl" alt="@p.Name" class="thumb" />
                             }
                             else
                             {
-                                <span class="bg-secondary rounded d-inline-flex align-items-center justify-content-center text-muted"
-                                      style="width: 46px; height: 46px;"><i class="fas fa-box"></i></span>
+                                <span class="thumb-ph"><i class="fas fa-box"></i></span>
                             }
                             <div class="flex-grow-1 min-w-0">
                                 <div class="fw-bold text-truncate" title="@p.Name">@p.Name</div>
                                 <div class="small text-muted">
-                                    <span class="price-tag">$@p.Price.ToString("N2")</span>
+                                    <span class="price-tag">ج.م @p.Price.ToString("N2")</span>
                                     <span class="mx-1">•</span>
                                     <span class="@(p.StockQuantity > 0 ? "text-success" : "text-danger")">
                                         @(p.StockQuantity > 0 ? $"مخزون {p.StockQuantity}" : "نفد المخزون")
@@ -699,9 +1112,6 @@
                             }
                         </div>
                     }
-                    <a asp-controller="VendorProduct" asp-action="Index" class="btn btn-outline-warning btn-sm w-100 mt-3">
-                        كل منتجاتي <i class="fas fa-arrow-left ms-1"></i>
-                    </a>
                 }
                 else
                 {
@@ -715,46 +1125,85 @@
                 }
             </div>
         </div>
+    </div>
+</div>
 
-        <!-- Recent wallet activity -->
-        <div class="card border-secondary shadow-sm">
-            <div class="card-header bg-dark border-secondary py-3 d-flex justify-content-between align-items-center">
-                <h2 class="h5 fw-bold text-white mb-0"><i class="fas fa-receipt me-2"></i>آخر الحركات</h2>
+<!-- ===================== آخر الحركات ===================== -->
+<div data-dash-section="wallet" class="reveal" style="--i:8">
+    <div class="card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h2 class="h5 fw-bold mb-0"><i class="fas fa-receipt me-2"></i>آخر الحركات</h2>
+            <div class="d-flex align-items-center gap-2">
                 @if (stats.PendingPayouts > 0)
                 {
                     <span class="badge bg-warning text-dark">@stats.PendingPayouts قيد المراجعة</span>
                 }
+                <a asp-controller="VendorWallet" asp-action="Index" class="btn btn-sm btn-outline-warning">
+                    كشف الحساب الكامل <i class="fas fa-arrow-left ms-1"></i>
+                </a>
             </div>
-            <div class="card-body p-3">
-                @if (Model.RecentTransactions.Any())
+        </div>
+        <div class="card-body px-4 py-3">
+            @if (Model.RecentTransactions.Any())
+            {
+                foreach (var t in Model.RecentTransactions)
                 {
-                    foreach (var t in Model.RecentTransactions)
-                    {
-                        <div class="d-flex justify-content-between align-items-center py-2 border-bottom"
-                             style="border-color: rgba(15,23,42,.07) !important;">
-                            <div>
-                                <div class="fw-bold small">@TypeText(t.Type)</div>
-                                <div class="text-muted" style="font-size: .75rem;">
-                                    @t.Date.ToLocalTime().ToString("yyyy/MM/dd HH:mm") • @StatusText(t.Status)
-                                </div>
+                    <div class="list-row d-flex justify-content-between align-items-center py-3 border-bottom">
+                        <div>
+                            <div class="fw-bold small">@TypeText(t.Type)</div>
+                            <div class="text-muted" style="font-size: .75rem;">
+                                @t.Date.ToLocalTime().ToString("yyyy/MM/dd HH:mm") • @StatusText(t.Status)
                             </div>
-                            <span class="fw-bold @(t.Type == "Withdrawal" ? "text-danger" : "text-success")">
-                                @(t.Type == "Withdrawal" ? "-" : "+")$@t.Amount.ToString("N2")
-                            </span>
                         </div>
-                    }
-                    <a asp-controller="VendorWallet" asp-action="Index" class="btn btn-outline-warning btn-sm w-100 mt-3">
-                        كشف الحساب الكامل
-                    </a>
-                }
-                else
-                {
-                    <div class="text-center py-3">
-                        <i class="fas fa-wallet fa-2x text-muted mb-2"></i>
-                        <p class="small text-muted mb-0">لا توجد حركات على المحفظة بعد.</p>
+                        <span class="fw-bold @(t.Type == "Withdrawal" ? "text-danger" : "text-success")">
+                            @(t.Type == "Withdrawal" ? "-" : "+") ج.م @t.Amount.ToString("N2")
+                        </span>
                     </div>
                 }
-            </div>
+            }
+            else
+            {
+                <div class="text-center py-4">
+                    <i class="fas fa-wallet fa-2x text-muted mb-2"></i>
+                    <p class="small text-muted mb-0">لا توجد حركات على المحفظة بعد.</p>
+                </div>
+            }
         </div>
     </div>
 </div>
+
+<script>
+    (function () {
+        var els = document.querySelectorAll('[data-count]');
+        if (!els.length) return;
+        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduce) return;
+
+        els.forEach(function (el) {
+            var target = parseFloat(el.getAttribute('data-count'));
+            if (isNaN(target)) return;
+            var dec = parseInt(el.getAttribute('data-decimals') || '0', 10);
+            var prefix = el.getAttribute('data-prefix') || '';
+            var duration = 1300;
+            var start = null;
+
+            function fmt(v) {
+                return prefix + v.toLocaleString('en-US', {
+                    minimumFractionDigits: dec,
+                    maximumFractionDigits: dec
+                });
+            }
+
+            function step(ts) {
+                if (!start) start = ts;
+                var p = Math.min((ts - start) / duration, 1);
+                var eased = 1 - Math.pow(1 - p, 3);
+                el.textContent = fmt(target * eased);
+                if (p < 1) requestAnimationFrame(step);
+            }
+
+            el.textContent = fmt(0);
+            setTimeout(function () { requestAnimationFrame(step); }, 350);
+        });
+    })();
+</script>

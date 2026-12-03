@@ -233,16 +233,16 @@
                                     }
                                 </select>
                                 <span class="text-danger small mt-1 d-block" asp-validation-for="Governorate"></span>
-                                <div class="text-muted small mt-1">اختيار المحافظة يساعدنا في توصيل طلبك وتحديد مناطق الشراء بدقة.</div>
+                                <div class="text-muted small mt-1">اختر المحافظة أولاً، ثم اكتب باقي تفاصيل العنوان.</div>
                             </div>
 
                             <div class="mb-4">
-                                <label class="form-label" asp-for="ShippingAddress">العنوان التفصيلي</label>
+                                <label class="form-label">عنوان الشحن الكامل</label>
                                 <textarea name="ShippingAddress" 
                                           class="checkout-input" 
                                           rows="4" 
                                           required 
-                                          placeholder="مثال: شارع النيل، برج النخيل، الدور الثالث، الشقة ٥"
+                                          placeholder="مثال: القاهرة، مصر، شارع النيل، الشقة ٥"
                                           data-val="true"
                                           data-val-required="عنوان الشحن مطلوب">@Model.ShippingAddress</textarea>
                                 <span class="text-danger small mt-1 d-block" asp-validation-for="ShippingAddress"></span>
@@ -261,8 +261,8 @@
                                         <input class="form-check-input" type="checkbox" name="UseStoreCredit" value="true"
                                                id="useStoreCredit" @(Model.UseStoreCredit ? "checked" : null) />
                                         <label class="form-check-label fw-bold" for="useStoreCredit" style="color: #166534;">
-                                            <i class="fas fa-wallet ms-1"></i>
-                                            استخدام رصيد المحفظة المتاح ($@Model.AvailableCredit.ToString("F2"))
+                                            <i class="fas fa-coins ms-1"></i>
+                                            استخدام رصيد المحفظة المتاح (ج.م @Model.AvailableCredit.ToString("F2"))
                                         </label>
                                     </div>
                                     <div class="small mt-2" style="color: #15803d;">
@@ -291,26 +291,26 @@
                     <div class="p-4">
                         <div class="d-flex justify-content-between mb-3 pb-2 border-bottom" style="border-color: var(--border) !important; font-size: 14.5px;">
                             <span class="text-muted">المجموع الفرعي</span>
-                            <span class="fw-bold" style="color: var(--navy);">$@Model.Subtotal.ToString("F2")</span>
+                            <span class="fw-bold" style="color: var(--navy);">ج.م @Model.Subtotal.ToString("F2")</span>
                         </div>
 
                         @if (Model.Discount > 0)
                         {
                             <div class="d-flex justify-content-between mb-3 pb-2 border-bottom text-success" style="border-color: var(--border) !important; font-size: 14.5px;">
                                 <span>الخصم (@Model.PromoCode)</span>
-                                <span class="fw-bold">- $@Model.Discount.ToString("F2")</span>
+                                <span class="fw-bold">- ج.م @Model.Discount.ToString("F2")</span>
                             </div>
                         }
 
                         <div class="d-flex justify-content-between align-items-center mb-4 pt-1">
                             <span class="fw-bold" style="color: var(--navy); font-size: 16px;">المبلغ المستحق للدفع</span>
-                            <span class="price-total" id="amountDue">$@Model.Total.ToString("F2")</span>
+                            <span class="price-total" id="amountDue">ج.م @Model.Total.ToString("F2")</span>
                         </div>
 
                         @if (Model.AvailableCredit > 0)
                         {
                             <div class="text-muted small mb-3" style="margin-top: -10px;">
-                                رصيد المحفظة المتاح: <strong>$@Model.AvailableCredit.ToString("F2")</strong> — يمكنك استخدامه لتقليل المبلغ المستحق.
+                                رصيد النقاط المتاح: <strong>ج.م @Model.AvailableCredit.ToString("F2")</strong> — يمكنك استخدامه لتقليل المبلغ المستحق.
                             </div>
                         }
 
@@ -336,13 +336,10 @@
     <script>
         $(function () {
             function translateValidation() {
-                $("span.field-validation-error, span[data-valmsg-for='ShippingAddress'], span[data-valmsg-for='Governorate']").each(function () {
+                $("span.field-validation-error, span[data-valmsg-for='ShippingAddress']").each(function () {
                     var text = $(this).text();
                     if (text.indexOf("ShippingAddress") !== -1 || text.indexOf("The ShippingAddress field is required") !== -1) {
                         $(this).text("عنوان الشحن مطلوب");
-                    }
-                    if (text.indexOf("Governorate") !== -1 || text.indexOf("The Governorate field is required") !== -1) {
-                        $(this).text("المحافظة مطلوبة");
                     }
                 });
             }
@@ -362,7 +359,7 @@
             $("#useStoreCredit").on("change", function () {
                 var applied = this.checked ? Math.min(availableCredit, total) : 0;
                 var remaining = total - applied;
-                $("#amountDue").text("$" + remaining.toFixed(2));
+                $("#amountDue").text("ج.م " + remaining.toFixed(2));
                 $("#stripeNote").toggle(remaining > 0.009);
             }).trigger("change");
         });

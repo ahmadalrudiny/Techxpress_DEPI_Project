@@ -50,27 +50,27 @@ public class StoreCreditServiceTests : IDisposable
     [Fact]
     public async Task CreditTopUpAsync_AddsBalanceAndTransaction()
     {
-        var result = await _service.CreditTopUpAsync("wallet-user", 25.5m, "cs_test_topup_1");
+        var result = await _service.CreditTopUpAsync("wallet-user", 500.5m, "cs_test_topup_1");
 
         Assert.True(result.Success);
-        Assert.Equal(35.5m, await _service.GetBalanceAsync("wallet-user"));
+        Assert.Equal(510.5m, await _service.GetBalanceAsync("wallet-user"));
 
         var transaction = await _context.StoreCreditTransactions.SingleAsync();
         Assert.Equal(StoreCreditTransactionType.WalletTopUp, transaction.Type);
-        Assert.Equal(25.5m, transaction.Amount);
-        Assert.Equal(35.5m, transaction.BalanceAfter);
+        Assert.Equal(500.5m, transaction.Amount);
+        Assert.Equal(510.5m, transaction.BalanceAfter);
         Assert.Equal("cs_test_topup_1", transaction.StripeSessionId);
     }
 
     [Fact]
     public async Task CreditTopUpAsync_SameStripeSession_IsIdempotent()
     {
-        await _service.CreditTopUpAsync("wallet-user", 20m, "cs_test_topup_2");
+        await _service.CreditTopUpAsync("wallet-user", 500m, "cs_test_topup_2");
 
-        var second = await _service.CreditTopUpAsync("wallet-user", 20m, "cs_test_topup_2");
+        var second = await _service.CreditTopUpAsync("wallet-user", 500m, "cs_test_topup_2");
 
         Assert.True(second.Success);
-        Assert.Equal(30m, await _service.GetBalanceAsync("wallet-user"));
+        Assert.Equal(510m, await _service.GetBalanceAsync("wallet-user"));
         Assert.Single(await _context.StoreCreditTransactions
             .Where(t => t.StripeSessionId == "cs_test_topup_2")
             .ToListAsync());
@@ -79,7 +79,8 @@ public class StoreCreditServiceTests : IDisposable
     [Theory]
     [InlineData(0)]
     [InlineData(-5)]
-    [InlineData(1000.01)]
+    [InlineData(49.99)]
+    [InlineData(50000.01)]
     public async Task CreditTopUpAsync_InvalidAmount_ReturnsFailure(decimal amount)
     {
         var result = await _service.CreditTopUpAsync("wallet-user", amount, "cs_test_invalid");
@@ -91,7 +92,7 @@ public class StoreCreditServiceTests : IDisposable
     [Fact]
     public async Task CreditTopUpAsync_MissingUser_ReturnsFailure()
     {
-        var result = await _service.CreditTopUpAsync("missing-user", 10m, "cs_test_missing");
+        var result = await _service.CreditTopUpAsync("missing-user", 500m, "cs_test_missing");
 
         Assert.False(result.Success);
     }

@@ -349,7 +349,7 @@
                                     </div>
                                     <div class="col-9 col-sm-4">
                                         <h3 class="cart-item-title">@item.Name</h3>
-                                        <span class="cart-item-price">$@item.Price.ToString("F2") للوحدة</span>
+                                        <span class="cart-item-price">ج.م @item.Price.ToString("F2") للوحدة</span>
                                     </div>
                                     <div class="col-7 col-sm-3">
                                         <div class="input-group input-group-sm">
@@ -360,7 +360,7 @@
                                         </div>
                                     </div>
                                     <div class="col-3 col-sm-2 text-center">
-                                        <strong class="cart-item-total item-total" data-product-id="@item.ProductId">$@((item.Price * item.Quantity).ToString("F2"))</strong>
+                                        <strong class="cart-item-total item-total" data-product-id="@item.ProductId">ج.م @((item.Price * item.Quantity).ToString("F2"))</strong>
                                     </div>
                                     <div class="col-2 col-sm-1 text-end">
                                         <button class="btn-remove-item remove-item" data-product-id="@item.ProductId" title="حذف من السلة" aria-label="حذف @item.Name من السلة">
@@ -383,19 +383,19 @@
                         <div class="p-4">
                             <div class="d-flex justify-content-between mb-2" style="font-size: 14.5px;">
                                 <span class="text-muted">المجموع الفرعي</span>
-                                <span class="fw-bold" style="color: var(--navy);">$@Model.Subtotal.ToString("F2")</span>
+                                <span class="fw-bold" style="color: var(--navy);">ج.م @Model.Subtotal.ToString("F2")</span>
                             </div>
                             @if (Model.Discount > 0)
                             {
                                 <div class="d-flex justify-content-between mb-3 text-success" style="font-size: 14.5px;">
                                     <span>الخصم</span>
-                                    <span class="fw-bold">- $@Model.Discount.ToString("F2")</span>
+                                    <span class="fw-bold">- ج.م @Model.Discount.ToString("F2")</span>
                                 </div>
                             }
                             <hr style="border-color: var(--border); margin: 15px 0;">
                             <div class="d-flex justify-content-between align-items-center mb-4">
                                 <span class="fw-bold" style="color: var(--navy); font-size: 16px;">المجموع الكلي</span>
-                                <span class="cart-summary-total">$@Model.Total.ToString("F2")</span>
+                                <span class="cart-summary-total">ج.م @Model.Total.ToString("F2")</span>
                             </div>
 
                             <form id="promoForm" method="get" asp-action="Index">

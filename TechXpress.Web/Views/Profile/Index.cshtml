@@ -440,22 +440,22 @@
                         </span>
                     }
 
-                    @if (!string.IsNullOrWhiteSpace(Model.Governorate) || !string.IsNullOrWhiteSpace(Model.City))
+                    @if (!string.IsNullOrWhiteSpace(Model.City))
                     {
                         <p class="user-city">
-                            <i class="fas fa-location-dot"></i>@(string.IsNullOrWhiteSpace(Model.Governorate) ? Model.City : Model.Governorate)
+                            <i class="fas fa-location-dot"></i>@Model.City
                         </p>
                     }
                 </div>
 
                 <div class="credit-balance-card">
-                    <div class="credit-balance-label"><i class="fas fa-wallet"></i> رصيد المحفظة المتاح</div>
-                    <div class="credit-balance-value">$@Model.StoreCreditBalance.ToString("F2")</div>
+                    <div class="credit-balance-label"><i class="fas fa-coins"></i> رصيد المحفظة المتاح</div>
+                    <div class="credit-balance-value">ج.م @Model.StoreCreditBalance.ToString("F2")</div>
                     <div class="credit-balance-note">
-                        اشحن محفظتك في أي وقت، ويُضاف الرصيد تلقائيًا عند إلغاء أو إرجاع طلب مدفوع. استخدمه في أي عملية شراء.
+                        يُضاف الرصيد عند شحن المحفظة أو إلغاء/إرجاع طلب مدفوع، ويمكنك استخدامه في أي عملية شراء داخل الموقع.
                     </div>
                     <a asp-action="Credit" class="credit-balance-link">
-                        <i class="fas fa-plus-circle"></i> شحن المحفظة وعرض الحركات
+                        <i class="fas fa-clock-rotate-left"></i> سجل حركات المحفظة
                     </a>
                 </div>
 
@@ -483,7 +483,7 @@
                     </a>
                     <a asp-action="Credit" class="user-nav-item">
                         <div class="user-nav-start">
-                            <div class="user-nav-icon"><i class="fas fa-wallet"></i></div>
+                            <div class="user-nav-icon"><i class="fas fa-coins"></i></div>
                             <span>محفظتي</span>
                         </div>
                         <i class="fas fa-chevron-left text-muted" style="font-size: 13px;"></i>
@@ -526,7 +526,7 @@
                             <div class="col-sm-6">
                                 <a asp-action="Credit" class="action-tile-btn">
                                     <div class="action-tile-icon">
-                                        <i class="fas fa-wallet"></i>
+                                        <i class="fas fa-coins"></i>
                                     </div>
                                     <span class="action-tile-title">محفظتي</span>
                                 </a>

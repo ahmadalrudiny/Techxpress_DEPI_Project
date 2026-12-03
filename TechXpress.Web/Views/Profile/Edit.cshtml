@@ -247,27 +247,8 @@
                                 <span asp-validation-for="Email" class="text-danger small mt-1 d-block fw-semibold"></span>
                             </div>
 
-                            <div class="row g-3 mb-4">
-                                <div class="col-md-6">
-                                    <label class="form-label-theme" asp-for="Governorate">المحافظة</label>
-                                    <select asp-for="Governorate" class="form-control form-control-theme">
-                                        <option value="">اختر المحافظة</option>
-                                        @foreach (var governorate in EgyptGovernorates.All)
-                                        {
-                                            <option value="@governorate">@governorate</option>
-                                        }
-                                    </select>
-                                    <span asp-validation-for="Governorate" class="text-danger small mt-1 d-block fw-semibold"></span>
-                                </div>
-                                <div class="col-md-6">
-                                    <label class="form-label-theme" asp-for="City">المدينة / الحي</label>
-                                    <input asp-for="City" class="form-control form-control-theme" />
-                                    <span asp-validation-for="City" class="text-danger small mt-1 d-block fw-semibold"></span>
-                                </div>
-                            </div>
-
                             <div class="mb-4">
-                                <label class="form-label-theme" asp-for="Address">العنوان التفصيلي</label>
+                                <label class="form-label-theme" asp-for="Address">العنوان</label>
                                 <input asp-for="Address" class="form-control form-control-theme" />
                                 <span asp-validation-for="Address" class="text-danger small mt-1 d-block fw-semibold"></span>
                             </div>
@@ -279,9 +260,28 @@
                             </div>
 
                             <div class="mb-4">
-                                <label class="form-label-theme" asp-for="PostalCode">الرمز البريدي</label>
-                                <input asp-for="PostalCode" class="form-control form-control-theme" />
-                                <span asp-validation-for="PostalCode" class="text-danger small mt-1 d-block fw-semibold"></span>
+                                <label class="form-label-theme" asp-for="Governorate">المحافظة</label>
+                                <select asp-for="Governorate" class="form-control form-control-theme">
+                                    <option value="">اختر المحافظة</option>
+                                    @foreach (var governorate in EgyptGovernorates.All)
+                                    {
+                                        <option value="@governorate">@governorate</option>
+                                    }
+                                </select>
+                                <span asp-validation-for="Governorate" class="text-danger small mt-1 d-block fw-semibold"></span>
+                            </div>
+
+                            <div class="row g-3 mb-4">
+                                <div class="col-md-7">
+                                    <label class="form-label-theme" asp-for="City">المدينة</label>
+                                    <input asp-for="City" class="form-control form-control-theme" />
+                                    <span asp-validation-for="City" class="text-danger small mt-1 d-block fw-semibold"></span>
+                                </div>
+                                <div class="col-md-5">
+                                    <label class="form-label-theme" asp-for="PostalCode">الرمز البريدي</label>
+                                    <input asp-for="PostalCode" class="form-control form-control-theme" />
+                                    <span asp-validation-for="PostalCode" class="text-danger small mt-1 d-block fw-semibold"></span>
+                                </div>
                             </div>
 
                             <div class="d-grid gap-2 mt-4 pt-2">

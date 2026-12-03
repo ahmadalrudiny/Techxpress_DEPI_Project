@@ -1,7 +1,5 @@
 # TechXpress: Project Planning & Management
 
-**Team:** Ahmed Alaa El-Din Ahmed, Alaa Essam, Yostina Osama, Wesam Ashraf, Awad Karim
-
 > Track: Full Stack .NET (DEPI) | Version 1.0 | October 2026
 
 ---

@@ -1,7 +1,5 @@
 # TechXpress: Database Design & Data Modeling
 
-**Team:** Ahmed Alaa El-Din Ahmed, Alaa Essam, Yostina Osama, Wesam Ashraf, Awad Karim
-
 ## 1. ER Diagram
 
 ```mermaid
@@ -67,6 +65,9 @@ erDiagram
         string PromoCode
         int Status "enum OrderStatus"
         string PaymentIntentId
+        decimal StoreCreditUsed
+        string StripeSessionId
+        string ShippingGovernorate
         string ShippingAddress
     }
     ORDERDETAILS {
@@ -100,8 +101,10 @@ erDiagram
 - **Vendors**(<u>Id</u>, UserId, StoreName, NationalIdUrl, CommercialRegisterUrl, TaxCardUrl, VerificationStatus, RejectionReason, SubmittedAt, WalletBalance)
 - **Orders**(<u>Id</u>, *UserId*, OrderDate, TotalAmount, DiscountAmount, StoreCreditUsed, PromoCode, Status, PaymentIntentId, StripeSessionId, ShippingGovernorate, ShippingAddress)
 - **OrderDetails**(<u>Id</u>, *OrderId*, *ProductId*, VendorId, Quantity, UnitPrice)
-- **WalletTransactions**(<u>Id</u>, *VendorId*, Amount, Type, Status,Description, CreatedAt)
-- **StoreCreditTransactions**(<u>Id</u>, *UserId*, Amount, BalanceAfter, Type, StripeSessionId, *OrderId*, Description, CreatedAt)
+- **StoreCreditTransactions**(<u>Id</u>, *UserId*, Amount, BalanceAfter, Type, OrderId, StripeSessionId, Description, CreatedAt)
+- **WalletTransactions**(<u>Id</u>, *VendorId*, Amount, BalanceAfter, Type, Status, Description, CreatedAt)
+- **PlatformEarnings**(<u>Id</u>, *OrderDetailId*, Amount, Rate, CreatedAt)
+- **PlatformExpenses**(<u>Id</u>, Category, Amount, ExpenseDate, Notes)
 
 (Underlined = primary key, italic = foreign key.)
 
@@ -151,12 +154,12 @@ erDiagram
 | OrderDate | datetime2 | NOT NULL |
 | TotalAmount | decimal(18,2) | NOT NULL |
 | DiscountAmount | decimal(18,2) | NOT NULL, default 0 |
+| StoreCreditUsed | decimal(18,2) | NOT NULL, default 0 |
 | PromoCode | nvarchar(50) | NULL |
 | Status | int | NOT NULL (0 Pending, 1 Paid, 2 Shipped, 3 Delivered, 4 Cancelled) |
 | PaymentIntentId | nvarchar(max) | NULL |
-| StoreCreditUsed | decimal(18,2) | NOT NULL, default 0 |
-| StripeSessionId | nvarchar(255) | NULL |
-| ShippingGovernorate | nvarchar(50) | NULL |
+| StripeSessionId | nvarchar(max) | NULL |
+| ShippingGovernorate | nvarchar(100) | NULL |
 | ShippingAddress | nvarchar(max) | NULL |
 
 ### OrderDetails
@@ -174,13 +177,13 @@ erDiagram
 |---|---|---|
 | Id | int | PK, identity |
 | UserId | nvarchar(450) | FK to AspNetUsers(Id), NOT NULL |
-| Amount | decimal(18,2) | NOT NULL (positive = credit, negative = debit) |
+| Amount | decimal(18,2) | NOT NULL (positive credit, negative usage) |
 | BalanceAfter | decimal(18,2) | NOT NULL |
-| Type | int | NOT NULL (0 OrderRefund, 1 OrderPayment, 2 AdminAdjustment, 3 WalletTopUp) |
-| StripeSessionId | nvarchar(200) | NULL, unique filtered index where NOT NULL |
+| Type | int | NOT NULL (OrderRefund, OrderPayment, AdminAdjustment, WalletTopUp) |
 | OrderId | int | FK to Orders(Id), NULL |
-| Description | nvarchar(max) | NOT NULL |
-| CreatedAt | datetime2 | NOT NULL |
+| StripeSessionId | nvarchar(450) | NULL, unique when present (idempotent top-up) |
+| Description | nvarchar(300) | NULL |
+| CreatedAt | datetime2 | NOT NULL, default GETUTCDATE() |
 
 ### WalletTransactions
 | Column | Type | Constraints |
@@ -188,6 +191,7 @@ erDiagram
 | Id | int | PK, identity |
 | VendorId | int | FK to Vendors(Id), ON DELETE RESTRICT |
 | Amount | decimal(18,2) | NOT NULL |
+| BalanceAfter | decimal(18,2) | NOT NULL |
 | Type | nvarchar(50) | NOT NULL (Deposit, Withdrawal) |
 | Status | nvarchar(50) | NOT NULL (Pending, Completed, Rejected) |
 | Description | nvarchar(250) | NULL |
@@ -210,7 +214,7 @@ erDiagram
 |---|---|---|
 | Id | int | PK, identity |
 | Title | nvarchar(150) | NOT NULL |
-| Category | nvarchar(60) | NOT NULL (hosting, marketing, shipping, salaries, other) |
+| Category | nvarchar(60) | NOT NULL (استضافة، تسويق، شحن، رواتب، أخرى) |
 | Amount | decimal(18,2) | NOT NULL |
 | ExpenseDate | datetime2 | NOT NULL, indexed |
 | Notes | nvarchar(500) | NULL |
@@ -239,8 +243,6 @@ classDiagram
     class ApplicationUser {
         +string FullName
         +string Address
-        +string Governorate
-        +decimal StoreCreditBalance
     }
     class Vendor {
         +int Id
@@ -279,9 +281,6 @@ classDiagram
         +string PromoCode
         +OrderStatus Status
         +string PaymentIntentId
-        +decimal StoreCreditUsed
-        +string StripeSessionId
-        +string ShippingGovernorate
         +string ShippingAddress
     }
     class OrderDetail {
@@ -291,17 +290,6 @@ classDiagram
         +int? VendorId
         +int Quantity
         +decimal UnitPrice
-    }
-    class StoreCreditTransaction {
-        +int Id
-        +string UserId
-        +decimal Amount
-        +decimal BalanceAfter
-        +StoreCreditTransactionType Type
-        +string StripeSessionId
-        +int? OrderId
-        +string Description
-        +DateTime CreatedAt
     }
     class WalletTransaction {
         +int Id
@@ -320,13 +308,6 @@ classDiagram
         Delivered
         Cancelled
     }
-    class StoreCreditTransactionType {
-        <<enumeration>>
-        OrderRefund
-        OrderPayment
-        AdminAdjustment
-        WalletTopUp
-    }
     class VerificationStatus {
         <<enumeration>>
         Pending
@@ -336,8 +317,6 @@ classDiagram
 
     ApplicationUser "1" --> "0..1" Vendor
     ApplicationUser "1" --> "*" Order
-    ApplicationUser "1" --> "*" StoreCreditTransaction
-    Order "1" --> "*" StoreCreditTransaction
     Vendor "1" --> "*" Product
     Vendor "1" --> "*" WalletTransaction
     Vendor "1" --> "*" OrderDetail
@@ -345,7 +324,6 @@ classDiagram
     Order "1" --> "*" OrderDetail
     Product "1" --> "*" OrderDetail
     Order --> OrderStatus
-    StoreCreditTransaction --> StoreCreditTransactionType
     Vendor --> VerificationStatus
 
     class IGenericRepository~T~ {

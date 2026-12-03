@@ -1,164 +1,164 @@
-# TechXpress — Live Demo Script
+# TechXpress — سيناريو العرض الحي
 
-**Team:** Ahmed Alaa El-Din Ahmed, Alaa Essam, Yostina Osama, Wesam Ashraf, Awad Karim
-
-**Target duration:** 6–7 minutes  
-**Local URL:** `http://localhost:5163`  
-**Presentation mode:** Arabic RTL — 1440px desktop  
-**Fallback:** recorded video + `docs/TechXpress-Presentation.pdf`
+**المدة المستهدفة:** 6–7 دقائق  
+**الرابط المحلي:** `http://localhost:5163`  
+**نمط العرض:** عربي RTL — سطح مكتب بعرض 1440px  
+**النسخة الاحتياطية:** فيديو مسجّل + `docs/TechXpress-Presentation.pdf`
 
 ---
 
-## 1. Before the Demo (10 minutes)
+## 1. قبل العرض (10 دقائق)
 
-### Starting the Application
+### التشغيل
 ```powershell
-cd "D:\Techxpress_DEPI_Project-develop v2\Techxpress_DEPI_Project-develop"
+cd "C:\Users\ALROD\Downloads\techexpress develop\Techxpress_DEPI_Project-develop\Techxpress_DEPI_Project-develop"
 dotnet run --project TechXpress.Web
 ```
-- Wait for the message `Now listening on: http://localhost:5163`.
-- Make sure SQL Server is running and that the `TechXpressDb` database exists.
-- Open the browser at `http://localhost:5163`, not HTTPS; the demo login is configured for HTTP.
+- انتظر رسالة `Now listening on: http://localhost:5163`.
+- تأكد أن SQL Server يعمل وأن قاعدة `TechXpressDb` موجودة.
+- افتح المتصفح على `http://localhost:5163` وليس HTTPS؛ تسجيل الدخول التجريبي مضبوط على HTTP.
 
-### Accounts
-| Role | Email | Password | Notes |
+### الحسابات
+| الدور | البريد | كلمة المرور | ملاحظات |
 |---|---|---|---|
-| Customer | `demo_ui_20261125@test.com` | `Demo@12345` | Wallet balance of **$500.00** |
-| Admin | `admin@techxpress.com` | `Admin@123` | Analytics and expenses dashboard |
-| Vendor | `vendor@techxpress.com` | `Vendor@123` | Demo Store shop and Anker products |
+| عميل | `demo_ui_20261125@test.com` | `Demo@12345` | رصيد محفظة **25,000.00 ج.م** |
+| إدارة | `admin@techxpress.com` | `Admin@123` | لوحة التحليلات والمصروفات |
+| بائع | `vendor@techxpress.com` | `Vendor@123` | متجر Demo Store ومنتجات Anker |
 
-### Checklist
-- [ ] The **My Wallet** page shows **$500.00**.
-- [ ] Order **#22** appears in the customer's history with the status **Cancelled** (evidence of a previous refund).
-- [ ] The admin dashboard shows confirmed sales of **$35.10**, a commission of **$3.51**, and expenses of **$2.00**.
-- [ ] The three visible products — Anker PowerCore, Anker Cable, and Spigen Case — are in stock.
-- [ ] There are no new pending demo orders left over from an earlier rehearsal; if there are, cancel them from the admin panel so the balance is restored.
-- [ ] Pre-open the tabs: storefront, My Wallet, admin dashboard, admin orders, vendor panel.
-- [ ] Hide any desktop notifications and set the browser zoom to 100%.
-- [ ] Do not reload the page while moving to Stripe; the wallet demo does not need Stripe at all.
+### قائمة التحقق
+- [ ] صفحة رصيد العميل تعرض **25,000.00 ج.م**.
+- [ ] الطلب **#22** يظهر في سجل العميل بحالة **ملغي** (دليل على استرداد سابق).
+- [ ] لوحة الإدارة تعرض مبيعات مؤكدة **1,755.00 ج.م**، عمولة **175.50 ج.م**، مصروفات **100.00 ج.م**.
+- [ ] المنتجات الثلاثة الظاهرة: Anker PowerCore، Anker Cable، Spigen Case متاحة في المخزون.
+- [ ] لا توجد طلبات تجريبية جديدة قيد الانتظار من بروفة سابقة؛ إن وجدت فألغِها من الإدارة ليعود الرصيد.
+- [ ] افتح التبويبات مسبقًا: المتجر، رصيد المحفظة، لوحة الإدارة، طلبات الإدارة، لوحة البائع.
+- [ ] أخفِ أي إشعارات سطح المكتب، وكبّر المتصفح إلى 100%.
+- [ ] لا تعِد تحميل الصفحة أثناء الانتقال إلى Stripe؛ عرض رصيد المحفظة لا يحتاج Stripe أصلًا.
 
-> **Important:** Do not run a real card purchase during the demo unless you are going to use the Stripe test card `4242 4242 4242 4242`. The main path in this scenario relies on the wallet balance only, so it needs no internet access or Stripe keys. You can optionally demonstrate **wallet top-up** with **$1.00** and then cancel the session before payment, or complete it with the test card and delete the transaction from the database after the demo.
-
----
-
-## 2. Scene One — Customer and Wallet (0:00–0:45)
-
-1. Open `http://localhost:5163/Account/Login`.
-2. Sign in with the demo account.
-3. From the top menu open **Profile → My Wallet**.
-4. Say: "The customer can clearly see their wallet balance — 500 dollars — along with a ledger showing every movement: top-up, spend, refund, and admin adjustment."
-5. Point to the **Quick Top-Up** options and the custom amount field, then mention that top-up is available at any time through Stripe from **$1 to $1,000**.
-6. Point to order **#22** in the order history: "This is an earlier order that was cancelled, and its full value went back into the wallet."
-
-**Message:** The balance is not a hidden number; it has a complete audit trail, and it can be topped up at any time without waiting for an order or a refund.
+> **مهم:** لا تُجرِ عملية شراء حقيقية بالبطاقة في العرض إلا إذا كنت ستستخدم بطاقة Stripe التجريبية `4242 4242 4242 4242`. المسار الأساسي في هذا السيناريو يعتمد على رصيد المحفظة فقط، فلا يحتاج إنترنت أو مفاتيح Stripe.
 
 ---
 
-## 3. Scene Two — Browsing and Cart (0:45–1:30)
+## 2. المشهد الأول — العميل والرصيد (0:00–0:45)
 
-1. Go to **Products**.
-2. Search for `Anker` or use the category filter.
-3. Add to the cart:
-   - **Anker PowerCore 10000mAh** — $29.00
-   - **Anker USB-C Braided Cable 1m** — $9.00
-   - **Spigen Protective Phone Case** — $15.00
-4. Open the cart and show the total of **$53.00**.
-5. Go to **Checkout**.
+1. افتح `http://localhost:5163/Account/Login`.
+2. سجّل الدخول بالحساب التجريبي.
+3. من القائمة العلوية افتح **الملف الشخصي ← رصيد المحفظة**.
+4. قل: «العميل يرى رصيدًا واضحًا بقيمة 25,000 ج.م، وسجلًا يعرض كل حركة: استخدام، استرداد، وتعديل إداري.»
+5. أشر إلى الطلب **#22** في سجل الطلبات: «هذا طلب سابق أُلغي، وعادت قيمته كاملة كرصيد في المحفظة.»
+6. (اختياري — 20 ثانية) من صفحة المحفظة اضغط **شحن المحفظة**، اختر **1,000 ج.م** وأتمم Stripe التجريبي لإظهار إضافة الرصيد فورًا.
 
-**Message:** All three products come from a single vendor (Demo Store), which makes the shipping explanation later easier.
+**الرسالة:** الرصيد ليس رقمًا مخفيًا؛ له سجل تدقيق كامل، ويمكن شحنه مباشرة عبر Stripe.
 
 ---
 
-## 4. Scene Three — Full Payment from the Wallet (1:30–2:30)
+## 3. المشهد الثاني — التصفح والسلة (0:45–1:30)
 
-1. On the checkout page, select **Governorate: Cairo** from the drop-down list, then enter the shipping address:
-   `Nasr City, Abbas El-Akkad Street`
-2. Enable the **Use wallet balance** option.
-3. Show that the **amount due becomes $0.00** and that the note about redirecting to Stripe disappears.
-4. Click **Confirm Order**.
-5. On the success page, show the new order number and the **Paid** status.
-6. Open **My Orders** and confirm that the new order appears and that the cart is now empty.
-7. Return to **My Wallet** and show the order amount deducted (for example, `-53.00`).
+1. اذهب إلى **المنتجات**.
+2. ابحث عن `Anker` أو استخدم فلتر الفئة.
+3. أضف إلى السلة:
+   - **Anker PowerCore 10000mAh** — 1,450.00 ج.م
+   - **Anker USB-C Braided Cable 1m** — 450.00 ج.م
+   - **Spigen Protective Phone Case** — 750.00 ج.م
+4. افتح السلة وأظهر الإجمالي **2,650.00 ج.م**.
+5. اذهب إلى **إتمام الطلب**.
 
-**Message:** An order covered in full is recorded as paid immediately, without opening a Stripe session, and the cart is only cleared after the confirmation succeeds. The selected governorate is saved with the order and automatically feeds the governorate analytics.
-
----
-
-## 5. Scene Four — Admin Analytics and Expenses (2:30–3:45)
-
-1. Sign out, then sign in with the admin account.
-2. Open the **Dashboard**; show the sales summary and quick indicators, then move from the **sidebar** to **Reports & Finance**.
-3. Open **Sales Analytics**:
-   - Show the **year filter** bar, select **2026** and then **All Years**; note that every indicator is recalculated.
-   - Explain the six cards: total sales, platform commission at 10%, vendor payouts, expenses, discounts, and **net profit**.
-   - Use the quick navigation bar to jump to **Best Sellers**, then **Profit Formula**, then **Governorates**.
-   - Show each product's contribution percentage to the line item value, the ranking of governorates by highest and lowest purchases (Cairo/Giza), and the counter for unrecognized addresses.
-4. Open **Operating Expenses** from the sidebar:
-   - Show the total of **$2.00**, the average, and the largest category.
-   - Show the full ledger (hosting $1.20 + marketing $0.80) and the category breakdown.
-   - Mention that deleting an expense recalculates net profit immediately, but **do not add or delete an expense during the demo** to avoid changing the numbers.
-5. Return to the **Dashboard** and mention that it presents the same figures in a condensed form along with the latest orders.
-
-**Message:** Analytics and expenses are now two separate pages in the sidebar, and the dashboard ties sales to commission and expenses and answers "What sells? Where? And how much do we actually earn?"
+**الرسالة:** المنتجات الثلاثة كلها من بائع واحد (Demo Store)، ما يسهّل شرح الشحن لاحقًا.
 
 ---
 
-## 6. Scene Five — Order Cancellation and Balance Refund (3:45–5:00)
+## 4. المشهد الثالث — الدفع الكامل من رصيد المحفظة (1:30–2:30)
 
-1. From the admin panel, open **Orders**.
-2. Find the new order number.
-3. Change its status to **Cancelled** from the inline list, or open the details and click **Cancel Order**.
-4. Confirm the action.
-5. Show that the order status is now **Cancelled** and that the commission has been reversed.
-6. Sign out and sign in as the customer.
-7. Open **My Wallet**: the balance should return to **$500.00**, with a refund transaction for the order amount.
-8. Open **My Orders**: the new order appears as cancelled, and order #22 is still cancelled.
+1. في صفحة إتمام الطلب اختر المحافظة **القاهرة**، ثم أدخل عنوان الشحن:
+   `مدينة نصر، شارع عباس العقاد`
+2. فعّل خيار **استخدام رصيد المحفظة**.
+3. أظهر أن **المبلغ المستحق يصبح 0.00 ج.م**، وأن ملاحظة التحويل إلى Stripe تختفي.
+4. اضغط **تأكيد الطلب**.
+5. في صفحة النجاح أظهر رقم الطلب الجديد وحالة **تم الدفع**.
+6. افتح **طلباتي** وتأكد أن الطلب الجديد ظاهر، والسلة أصبحت فارغة.
+7. ارجع إلى **رصيد المحفظة** وأظهر خصم قيمة الطلب (مثال: `-2,650.00`).
 
-**Message:** Cancellation is not just a change of color; it returns the full value (cash and balance) to the wallet, ready to be used for any future purchase, and it reverses the platform commission only once.
-
----
-
-## 7. Scene Six — Vendor Fulfillment and Closing (5:00–6:30)
-
-1. Sign out and sign in with the vendor account.
-2. Open the **Vendor Panel**, then **Orders**, and note that the vendor panel uses the same dark admin-style design (sidebar, cards, and tables) with a menu specific to the vendor.
-3. Open order **#8** (Anker PowerCore — status Shipped).
-4. Show that shipping is managed per **OrderDetail** rather than per order as a whole, and that the overall order status advances only when all line items are complete.
-5. Explain that the vendor sees their earnings after commission in the wallet, and that withdrawal requests are managed by the admin.
-6. (Optional) Do not click "Delivered" unless you want to show the final transition; it will change the order status in the database.
-7. Close with the final slide: "TechXpress does not just sell products; it is a complete cycle of trust between the customer, the vendor, and the platform."
-8. Open the floor for questions.
+**الرسالة:** الطلب المغطى بالكامل يُسجّل مدفوعًا فورًا، دون فتح جلسة Stripe، والسلة لا تُفرّغ إلا بعد نجاح التأكيد.
 
 ---
 
-## 8. Fallback Plan (If Something Breaks)
+## 5. المشهد الرابع — تحليلات الإدارة والمصروفات (2:30–3:45)
 
-| Problem | Action |
+1. سجّل الخروج ثم الدخول بحساب الإدارة.
+2. افتح **لوحة التحكم**؛ أظهر ملخص المبيعات والمؤشرات السريعة ثم انتقل من **القائمة الجانبية** إلى **التقارير والمالية**.
+3. افتح **تحليلات المبيعات**:
+   - أظهر شريط **فلتر السنة** واختر **2026** ثم **كل السنوات**؛ لاحظ إعادة حساب كل المؤشرات.
+   - اشرح البطاقات الست: إجمالي المبيعات، عمولة المنصة 10%، مستحقات البائعين، المصروفات، الخصومات، **صافي الربح**.
+   - استخدم شريط التنقل السريع للوصول إلى **الأكثر مبيعًا** ثم **معادلة الربح** ثم **المناطق**.
+   - أظهر نسبة مساهمة كل منتج في قيمة البنود، والقاهرة/الجيزة، وعدّاد العناوين غير المعروفة.
+4. افتح **المصروفات التشغيلية** من القائمة الجانبية:
+   - أظهر الإجمالي **100.00 ج.م**، والمتوسط، والتصنيف الأكبر.
+   - أظهر السجل الكامل (استضافة 60.00 ج.م + تسويق 40.00 ج.م) وتوزيع التصنيفات.
+   - اذكر أن الحذف يعيد حساب صافي الربح فورًا، لكن **لا تضف أو تحذف مصروفًا أثناء العرض** لتجنب تغيير الأرقام.
+5. ارجع إلى **لوحة التحكم** واذكر أنها تعرض نفس الأرقام بشكل مختصر مع آخر الطلبات.
+
+**الرسالة:** التحليلات والمصروفات أصبحتا صفحتين مستقلتين في القائمة الجانبية، ولوحة التحكم تربط المبيعات بالعمولة والمصروفات وتجيب على «ما الذي يُبيع؟ وأين؟ وكم نربح فعلًا؟».
+
+---
+
+## 6. المشهد الخامس — إلغاء الطلب واسترداد رصيد المحفظة (3:45–5:00)
+
+1. من لوحة الإدارة افتح **الطلبات**.
+2. ابحث عن رقم الطلب الجديد.
+3. غيّر حالته إلى **ملغي** من القائمة المضمنة، أو افتح التفاصيل واضغط **إلغاء الطلب**.
+4. أكّد العملية.
+5. أظهر أن حالة الطلب أصبحت **ملغي**، وأن العمولة عُكست.
+6. سجّل الخروج وادخل كعميل.
+7. افتح **رصيد المحفظة**: يجب أن يعود الرصيد إلى **25,000.00 ج.م**، مع حركة استرداد بقيمة الطلب.
+8. افتح **طلباتي**: الطلب الجديد يظهر ملغيًا، والطلب #22 ما زال ملغيًا.
+
+**الرسالة:** الإلغاء ليس مجرد تغيير لون؛ يعيد القيمة كاملة (نقدًا ورصيدًا) كرصيد في المحفظة قابلة للاستخدام في أي شراء لاحق، ويعكس عمولة المنصة مرة واحدة فقط.
+
+---
+
+## 7. المشهد السادس — شحن البائع والخلاصة (5:00–6:30)
+
+1. سجّل الخروج وادخل بحساب البائع.
+2. افتح **لوحة البائع** ثم **الطلبات**.
+3. افتح الطلب **#8** (Anker PowerCore — حالته Shipped).
+4. أظهر أن الشحن يُدار لكل **OrderDetail** وليس للطلب ككل، وأن حالة الطلب العامة تتقدم فقط عند اكتمال البنود.
+5. اشرح أن البائع يرى أرباحه بعد العمولة في المحفظة، وأن طلبات السحب تُدار من الإدارة.
+6. (اختياري) لا تضغط «تم التوصيل» إلا إذا كنت تريد إظهار الانتقال النهائي؛ سيغيّر حالة الطلب في قاعدة البيانات.
+7. اختم بالشريحة الأخيرة: «TechXpress لا يبيع منتجات فقط؛ بل دورة ثقة كاملة بين العميل والبائع والمنصة.»
+8. افتح الباب للأسئلة.
+
+---
+
+## 8. خطة بديلة (إذا تعطّل شيء)
+
+| المشكلة | التصرف |
 |---|---|
-| Unable to sign in | Use another tab that is already signed in, restart the application, or switch to the recorded video. |
-| Customer balance is not $500 | Open orders and cancel any pending demo order; if the problem persists, use the video. |
-| Slow network | Do not use Stripe; follow the wallet balance path only. |
-| Error in the admin panel | Reload the page once, then continue from Orders. |
-| Running out of time | Limit the demo to: sign in → balance → admin dashboard → order cancellation → closing. |
+| تعذّر تسجيل الدخول | استخدم تبويبًا آخر مسجّلًا مسبقًا، أو أعد تشغيل التطبيق، أو انتقل إلى الفيديو المسجّل. |
+| رصيد العميل ليس 25,000 ج.م | افتح الطلبات وألغِ أي طلب تجريبي معلّق؛ إن استمرت المشكلة استخدم الفيديو. |
+| بطء الشبكة | لا تستخدم Stripe؛ اتبع مسار رصيد المحفظة فقط. |
+| خطأ في لوحة الإدارة | أعد تحميل الصفحة مرة واحدة، ثم تابع من الطلبات. |
+| انتهاء الوقت | اقتصر على: تسجيل الدخول ← الرصيد ← لوحة الإدارة ← إلغاء الطلب ← الخلاصة. |
 
 ---
 
-## 9. After the Demo
+## 9. بعد العرض
 
-- Cancel any new demo order from the admin panel so that the customer's balance returns to $500.
-- Do not delete the demo expenses ($1.20 + $0.80), because they explain net profit.
-- Stop the application:
+- ألغِ أي طلب تجريبي جديد من الإدارة حتى يعود رصيد العميل إلى 25,000 ج.م.
+- لا تحذف المصروفات التجريبية (60.00 ج.م + 40.00 ج.م) لأنها تشرح صافي الربح.
+- أوقف التطبيق:
 ```powershell
 Get-Process TechXpress.Web -ErrorAction SilentlyContinue | Stop-Process -Force
 ```
-- Attach the video and `TechXpress-Presentation.pdf` to the submission links.
+- أرفق الفيديو و`TechXpress-Presentation.pdf` مع روابط التسليم.
 
 ---
 
-## 10. Quick Verification Points
+## 10. نقاط التأكيد السريعة
 
-- The **year filter** changes sales, commission, expenses, and analytics all together.
-- **Governorates** are stored explicitly with every new order, and are extracted from the shipping address as a fallback for older orders; unrecognized addresses are shown separately.
-- **Net profit** = commission − expenses − discounts absorbed by the platform.
-- **Commission** is only counted for confirmed orders, and is reversed on cancellation or return.
-- The **balance** can be topped up at any time ($1–$1,000) and used for any future purchase; an order covered in full never opens Stripe.
+- **فلتر السنة** يغيّر المبيعات والعمولة والمصروفات والتحليلات معًا.
+- **المناطق** تُستخرج من عنوان الشحن الحر، والعناوين غير المعروفة تُعرض منفصلة.
+- **صافي الربح** = العمولة − المصروفات − الخصومات التي تتحملها المنصة.
+- **العمولة** لا تُحتسب إلا للطلبات المؤكدة، وتُعكس عند الإلغاء أو الإرجاع.
+- **الرصيد** يُستخدم في أي شراء لاحق، والطلب المغطى بالكامل لا يفتح Stripe.
+- **شحن المحفظة** متاح من 50 إلى 50,000 ج.م، ويُضاف الرصيد بعد تأكيد Stripe مرة واحدة فقط.
+- **المحافظة** تُختار في التسجيل والملف الشخصي وإتمام الطلب، وتُستخدم في تحليلات المناطق.

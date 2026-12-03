@@ -4,7 +4,7 @@
     ViewData["Title"] = "المصروفات التشغيلية - TechXpress Admin";
 
     var culture = CultureInfo.InvariantCulture;
-    string Money(decimal value) => "$" + value.ToString("N2", culture);
+    string Money(decimal value) => "ج.م " + value.ToString("N2", culture);
     var periodLabel = Model.Year.HasValue ? $"خلال {Model.Year}" : "— كل السنوات";
     var expenses = Model.Expenses;
     var averageExpense = expenses.Count > 0 ? expenses.Average(e => e.Amount) : 0m;
@@ -19,6 +19,309 @@
     string BarWidth(decimal value, decimal max)
         => max <= 0 ? "0" : (value / max * 100m).ToString("0", culture);
 }
+
+<style>
+    :root {
+        --beige: #FAF7F2;
+        --beige-hover: #EDE6DB;
+        --cream: #F4F6FA;
+        --navy: #0C223F;
+        --navy-dark: #071528;
+        --navy-light: #153359;
+        --border: #E3D9C9;
+        --white: #FFFFFF;
+        --text-dark: #0C223F;
+        --text-muted: #64748b;
+        --gold: #f59e0b;
+    }
+
+    body {
+        background-color: var(--cream);
+    }
+
+    /* ===== هيدر الصفحة ===== */
+    .page-head {
+        background: var(--white);
+        border: 1px solid var(--border);
+        box-shadow: 0 4px 16px rgba(12,34,63,.04);
+    }
+
+    .page-head-icon {
+        background: var(--beige);
+        border: 1px solid var(--border);
+        color: var(--navy);
+    }
+
+    .page-head-text h1 {
+        color: var(--navy);
+    }
+
+    .page-head-text p {
+        color: var(--text-muted);
+    }
+
+    .year-filter label {
+        color: var(--navy);
+    }
+
+    .form-select,
+    .form-control {
+        background-color: var(--white);
+        color: var(--navy);
+        border: 1px solid var(--border);
+    }
+
+    .form-select:focus,
+    .form-control:focus {
+        background-color: var(--white);
+        color: var(--navy);
+        border-color: var(--navy);
+        box-shadow: 0 0 0 .2rem rgba(12,34,63,.12);
+    }
+
+    .form-control::placeholder {
+        color: var(--text-muted);
+    }
+
+    /* ===== الأزرار ===== */
+    .btn-warning,
+    .btn-primary {
+        background: var(--beige) !important;
+        color: var(--navy) !important;
+        border: 1.5px solid var(--border) !important;
+        font-weight: 700 !important;
+        transition: all .2s ease;
+    }
+
+    .btn-warning:hover,
+    .btn-primary:hover {
+        background: var(--navy) !important;
+        color: var(--white) !important;
+        border-color: var(--navy) !important;
+    }
+
+    .btn-outline-warning {
+        background: var(--white) !important;
+        color: var(--navy) !important;
+        border: 1.5px solid var(--border) !important;
+        font-weight: 700 !important;
+        transition: all .2s ease;
+    }
+
+    .btn-outline-warning:hover {
+        background: var(--navy) !important;
+        color: var(--white) !important;
+        border-color: var(--navy) !important;
+    }
+
+    .btn-outline-danger {
+        background: var(--white) !important;
+        border-color: #fecaca !important;
+        color: #b91c1c !important;
+    }
+
+    .btn-outline-danger:hover {
+        background: #fef2f2 !important;
+        border-color: #fca5a5 !important;
+        color: #b91c1c !important;
+    }
+
+    /* ===== كروت الملخص ===== */
+    .expense-summary-card {
+        background: var(--white);
+        border: 1px solid var(--border);
+        box-shadow: 0 4px 16px rgba(12,34,63,.04);
+        transition: border-color .25s ease, transform .25s ease, box-shadow .25s ease;
+    }
+
+    .expense-summary-card .lbl {
+        color: var(--text-muted);
+    }
+
+    .expense-summary-card .val {
+        color: var(--navy);
+    }
+
+    .expense-summary-card small {
+        color: var(--text-muted);
+    }
+
+    .expense-summary-card .val.text-success {
+        color: #15803d !important;
+    }
+
+    .expense-summary-card .val.text-danger {
+        color: #b91c1c !important;
+    }
+
+    .expense-summary-icon {
+        background: var(--beige);
+        border: 1px solid var(--border);
+        color: var(--navy);
+    }
+
+    .expense-summary-icon.red {
+        background: #fef2f2;
+        border-color: #fecaca;
+        color: #b91c1c;
+    }
+
+    .expense-summary-icon.blue {
+        background: var(--beige);
+        border-color: var(--border);
+        color: var(--navy-light);
+    }
+
+    .expense-summary-icon.gold {
+        background: var(--beige);
+        border-color: var(--border);
+        color: var(--navy);
+    }
+
+    .expense-summary-icon.green {
+        background: #ecfdf5;
+        border-color: #bbf7d0;
+        color: #15803d;
+    }
+
+    /* ===== البانلز ===== */
+    .dash-panel {
+        background: var(--white);
+        border: 1px solid var(--border);
+        box-shadow: 0 4px 16px rgba(12,34,63,.04);
+        transition: border-color .25s ease, transform .25s ease, box-shadow .25s ease;
+    }
+
+    .dash-panel-head {
+        background: var(--beige);
+        border-bottom: 1px solid var(--border);
+    }
+
+    .dash-panel-head h2 {
+        color: var(--navy);
+    }
+
+    .dash-panel-head h2 i {
+        color: var(--navy);
+    }
+
+    .dash-panel-head .hint {
+        color: var(--text-muted);
+    }
+
+    .dash-panel-body {
+        color: var(--navy);
+    }
+
+    .dash-empty {
+        color: var(--text-muted);
+    }
+
+    .dash-empty i {
+        color: var(--navy);
+    }
+
+    /* ===== حركة المربعات: الإطار يبقى كحلي عند الوقوف عليه أو الضغط ===== */
+    .expense-summary-card:hover,
+    .expense-summary-card:active {
+        border-color: var(--navy);
+        transform: translateY(-3px);
+        box-shadow: 0 10px 24px rgba(12,34,63,.10);
+    }
+
+    .expense-summary-card:active {
+        transform: translateY(-1px) scale(.99);
+    }
+
+    .dash-panel:hover,
+    .dash-panel:active,
+    .dash-panel:focus-within {
+        border-color: var(--navy);
+        box-shadow: 0 10px 24px rgba(12,34,63,.08);
+    }
+
+    /* ===== فورم المصروف ===== */
+    .expense-form label {
+        color: var(--navy);
+    }
+
+    .expense-form-hint {
+        background: var(--beige);
+        border-color: var(--border);
+        color: var(--navy);
+    }
+
+    .expense-form-hint i {
+        color: var(--gold);
+    }
+
+    /* ===== جدول المصروفات ===== */
+    .expense-table thead th {
+        background: var(--beige);
+        color: var(--navy);
+        border-color: var(--border);
+    }
+
+    .expense-table tbody td {
+        color: var(--navy);
+        border-color: var(--border);
+    }
+
+    .expense-table tbody tr:hover {
+        background: var(--beige);
+    }
+
+    .expense-title {
+        color: var(--navy);
+    }
+
+    .expense-note {
+        color: var(--text-muted);
+    }
+
+    .expense-tag {
+        background: var(--beige);
+        color: var(--navy);
+        border-color: var(--border);
+    }
+
+    .expense-date {
+        color: var(--text-muted);
+    }
+
+    .expense-amount {
+        color: var(--navy);
+    }
+
+    /* ===== توزيع التصنيفات ===== */
+    .category-name {
+        color: var(--navy);
+    }
+
+    .category-count {
+        color: var(--text-muted);
+    }
+
+    .category-total {
+        color: var(--navy);
+    }
+
+    .category-bar {
+        background: #f1f5f9;
+    }
+
+    .category-bar > span {
+        background: var(--navy);
+    }
+
+    .text-success {
+        color: #15803d !important;
+    }
+
+    .text-danger {
+        color: #b91c1c !important;
+    }
+</style>
 
 <div class="page-head mb-4">
     <div class="page-head-icon"><i class="fas fa-file-invoice-dollar"></i></div>
@@ -66,7 +369,7 @@
         <div>
             <span class="lbl">التصنيف الأكبر</span>
             <strong class="val category-val">@(topCategory?.Category ?? "لا يوجد")</strong>
-            <small>@(topCategory != null ? Money(topCategory.Total) : "$0.00")</small>
+            <small>@(topCategory != null ? Money(topCategory.Total) : "ج.م 0.00")</small>
         </div>
     </div>
     <div class="expense-summary-card">
@@ -106,7 +409,7 @@
                         </select>
                     </div>
                     <div>
-                        <label for="expenseAmount">القيمة ($)</label>
+                        <label for="expenseAmount">القيمة (ج.م)</label>
                         <input id="expenseAmount" name="amount" type="number" min="0.01" step="0.01" class="form-control" required placeholder="0.00" />
                     </div>
                     <div>

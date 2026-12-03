@@ -126,7 +126,7 @@ public class PaymentService : IPaymentService
                 name = $"{name} (x{detail.Quantity})";
             }
 
-            form.Add(new KeyValuePair<string, string>($"line_items[{i}][price_data][currency]", "usd"));
+            form.Add(new KeyValuePair<string, string>($"line_items[{i}][price_data][currency]", "egp"));
             form.Add(new KeyValuePair<string, string>($"line_items[{i}][price_data][unit_amount]", (lineTotal / quantity).ToString()));
             form.Add(new KeyValuePair<string, string>($"line_items[{i}][price_data][product_data][name]", name));
             form.Add(new KeyValuePair<string, string>($"line_items[{i}][quantity]", quantity.ToString()));
@@ -345,9 +345,9 @@ public class PaymentService : IPaymentService
             return (false, "تعذّر تحديد حساب العميل.", null);
         }
 
-        if (amount < 1m || amount > 1000m)
+        if (amount < 50m || amount > 50000m)
         {
-            return (false, "مبلغ الشحن يجب أن يكون بين $1.00 و$1,000.00.", null);
+            return (false, "مبلغ الشحن يجب أن يكون بين 50.00 ج.م و50,000.00 ج.م.", null);
         }
 
         var cents = (long)Math.Round(amount * 100m, MidpointRounding.AwayFromZero);
@@ -363,7 +363,7 @@ public class PaymentService : IPaymentService
             new("success_url", $"{returnBaseUrl}/Profile/Credit?topup=success&session_id={{CHECKOUT_SESSION_ID}}"),
             new("cancel_url", $"{returnBaseUrl}/Profile/Credit?topup=cancelled"),
             new("payment_method_types[0]", "card"),
-            new("line_items[0][price_data][currency]", "usd"),
+            new("line_items[0][price_data][currency]", "egp"),
             new("line_items[0][price_data][unit_amount]", cents.ToString()),
             new("line_items[0][price_data][product_data][name]", "شحن محفظة TechXpress"),
             new("line_items[0][quantity]", "1"),

@@ -1,7 +1,3 @@
-# TechXpress: Requirements & Stakeholder Analysis
-
-**Team:** Ahmed Alaa El-Din Ahmed, Alaa Essam, Yostina Osama, Wesam Ashraf, Awad Karim
-
 ## 1. Stakeholder Analysis
 
 | Stakeholder | Description | Needs / Expectations | Influence |
@@ -80,6 +76,8 @@
 | UC-15 | View Wallet & Financial History | Approved Vendor | View `WalletBalance` and ledger of deposit/withdrawal transactions |
 | UC-16 | Request Wallet Payout | Approved Vendor | Submit withdrawal request for available wallet balance |
 | UC-17 | Process Vendor Payout Requests | Admin | Review pending payout requests, confirm transfer, and settle transactions |
+| UC-18 | Top Up Customer Wallet | Customer, Stripe | Choose an amount (50–50,000 EGP), pay via Stripe Checkout, and credit the wallet exactly once |
+| UC-19 | Select Egyptian Governorate | Visitor, Customer | Select a governorate during registration, profile editing, or checkout for shipping and regional analytics |
 
 ---
 
@@ -167,17 +165,18 @@
 |---|---|
 | FR-46 | The admin dashboard shall filter confirmed sales, platform commission, expenses, and analytics by year, with an "all years" option. |
 | FR-47 | The dashboard shall rank the best-selling products by units sold and revenue for the selected period. |
-| FR-48 | The dashboard shall show the highest and lowest purchasing governorates, using the governorate stored with each new order and falling back to parsing the shipping address for legacy orders. |
+| FR-48 | The dashboard shall show the highest and lowest purchasing governorates/regions, derived from the shipping address of confirmed orders. |
 | FR-49 | The admin shall record and delete operating expenses (category, amount, date, notes); net profit shall equal platform commission minus expenses and platform-funded discounts. |
 
-### 3.10 Customer Wallet & Checkout Region
+### 3.10 Customer Wallet & Egyptian Governorates
 | ID | Requirement |
 |---|---|
-| FR-50 | The system shall provide a required dropdown of the 28 Egyptian governorates during customer registration, checkout, and profile editing. |
-| FR-51 | Checkout shall prefill the governorate and shipping address from the customer's profile while allowing the customer to change them. |
-| FR-52 | The system shall store the selected governorate explicitly on the order and include it in the displayed shipping address. |
-| FR-53 | The system shall let customers top up their wallet at any time through Stripe Checkout with an amount between $1.00 and $1,000.00. |
-| FR-54 | A successful top-up shall credit the wallet exactly once per Stripe session, record a `WalletTopUp` ledger entry, and be idempotent on repeated confirmation. |
+| FR-50 | The system shall display all prices, wallet balances, order totals, and admin financial reports in Egyptian pounds (EGP / ج.م). |
+| FR-51 | The system shall let customers top up their wallet via Stripe Checkout with an amount between 50 and 50,000 EGP. |
+| FR-52 | The system shall credit the wallet only after a paid Stripe session is verified and shall be idempotent for repeated confirmations of the same session. |
+| FR-53 | The system shall provide quick top-up amounts (500, 1,000, 2,500, and 5,000 EGP) and a live summary of the selected amount. |
+| FR-54 | The system shall require an Egyptian governorate during registration, profile editing, and checkout, and store the checkout governorate on the order for regional analytics. |
+| FR-55 | The system shall expose a WhatsApp contact icon in the storefront footer. |
 
 ---
 

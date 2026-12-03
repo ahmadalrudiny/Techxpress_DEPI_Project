@@ -64,14 +64,14 @@ public class StoreCreditService : IStoreCreditService
         await _unitOfWork.SaveChangesAsync();
         _logger.LogInformation("Store credit {Amount} added to user {UserId}", amount, userId);
 
-        return (true, $"تمت إضافة ${amount:F2} إلى رصيد المحفظة.");
+        return (true, $"تمت إضافة ج.م {amount:F2} إلى رصيد المحفظة.");
     }
 
     public async Task<(bool Success, string Message)> CreditTopUpAsync(
         string userId, decimal amount, string stripeSessionId)
     {
-        if (amount <= 0 || amount > 1000m)
-            return (false, "مبلغ الشحن يجب أن يكون بين $1.00 و$1,000.00.");
+        if (amount < 50m || amount > 50000m)
+            return (false, "مبلغ الشحن يجب أن يكون بين 50.00 ج.م و50,000.00 ج.م.");
 
         if (string.IsNullOrWhiteSpace(stripeSessionId))
             return (false, "بيانات جلسة الدفع غير صالحة.");
@@ -95,14 +95,14 @@ public class StoreCreditService : IStoreCreditService
             BalanceAfter = user.StoreCreditBalance,
             Type = StoreCreditTransactionType.WalletTopUp,
             StripeSessionId = stripeSessionId.Trim(),
-            Description = Clamp($"شحن المحفظة عبر Stripe — ${roundedAmount:F2}", 300)
+            Description = Clamp($"شحن المحفظة عبر Stripe — ج.م {roundedAmount:F2}", 300)
         });
 
         await _unitOfWork.SaveChangesAsync();
         _logger.LogInformation("Wallet topped up: {Amount} for user {UserId} via {SessionId}",
             roundedAmount, userId, stripeSessionId);
 
-        return (true, $"تم شحن محفظتك بمبلغ ${roundedAmount:F2} بنجاح.");
+        return (true, $"تم شحن محفظتك بمبلغ ج.م {roundedAmount:F2} بنجاح.");
     }
 
     private static string Clamp(string? value, int maxLength)

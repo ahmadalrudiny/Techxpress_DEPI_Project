@@ -1,7 +1,5 @@
 # TechXpress: Data Flow & System Behavior
 
-**Team:** Ahmed Alaa El-Din Ahmed, Alaa Essam, Yostina Osama, Wesam Ashraf, Awad Karim
-
 ## 1. DFD Level 0 (Context Diagram)
 
 ```mermaid
@@ -321,6 +319,33 @@ sequenceDiagram
         APC-->>A: Toastr "Payout request rejected"
     end
 ```
+
+### 3.7 Customer Wallet Top-Up via Stripe
+
+```mermaid
+sequenceDiagram
+    actor C as Customer
+    participant W as ProfileController
+    participant PS as PaymentService
+    participant S as Stripe Checkout
+    participant SC as StoreCreditService
+    participant DB as Database
+
+    C->>W: POST /Profile/TopUp (amount 50–50,000 EGP)
+    W->>PS: CreateWalletTopUpSessionAsync(userId, amount)
+    PS->>S: Create Checkout Session (currency=egp, metadata TopUpUserId/TopUpAmountCents)
+    S-->>C: Hosted payment page
+    C->>S: Pay with test card
+    S-->>W: Redirect /Profile/Credit?topup=success&session_id=...
+    W->>PS: ConfirmWalletTopUpAsync(sessionId, userId)
+    PS->>S: GET /v1/checkout/sessions/{id}
+    S-->>PS: payment_status=paid, amount_total
+    PS->>SC: CreditTopUpAsync(userId, amount, sessionId)
+    SC->>DB: Check StripeSessionId is new
+    SC->>DB: Add StoreCreditBalance and WalletTopUp transaction
+    W-->>C: Success message + updated wallet ledger
+```
+
 ## 4. Activity Diagram: Shopping and Checkout, and Wallet Settlement
 
 ```mermaid
@@ -335,7 +360,7 @@ flowchart TD
     E -- No --> F["Open cart, edit quantities, apply promo code"]
     F --> G{"Logged in?"}
     G -- No --> H["Login or register"] --> I
-    G -- Yes --> I["Proceed to checkout, enter shipping address"]
+    G -- Yes --> I["Proceed to checkout, select governorate, enter shipping address"]
     I --> J["System checks stock"]
     J --> K{"Stock sufficient?"}
     K -- No --> L["Show message, return to cart"] --> F

@@ -18,62 +18,474 @@
     <title>@adminDocumentTitle</title>
     <meta name="description" content="لوحة تحكم إدارة متجر TechXpress — إدارة المنتجات والفئات والطلبات والبائعين وطلبات السحب." />
     <meta name="robots" content="noindex, nofollow" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/lib/fontawesome/css/all.min.css" />
     <link rel="stylesheet" href="~/lib/toastr/toastr.min.css" />
     <link rel="stylesheet" href="~/lib/datatables/css/jquery.dataTables.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+
+    <style>
+        :root {
+            --cream: #F4F6FA;
+            --beige: #FAF7F2;
+            --beige-hover: #EDE6DB;
+            --navy: #0C223F;
+            --navy-dark: #071528;
+            --navy-light: #173860;
+            --border: #E3D9C9;
+            --white: #FFFFFF;
+            --text-dark: #0C223F;
+            --text-muted: #64748b;
+            --gold: #FFD257;
+            --gold-dark: #F5B301;
+        }
+
+        * {
+            font-family: 'Cairo', "Segoe UI", sans-serif;
+        }
+
+        body.admin-shell {
+            background: var(--cream) !important;
+            color: var(--navy) !important;
+        }
+
+        .admin-layout {
+            background: var(--cream) !important;
+        }
+
+        .admin-main,
+        .admin-content {
+            background: var(--cream) !important;
+            color: var(--navy) !important;
+        }
+
+        /* ===== Sidebar (same look as the vendor sidebar) ===== */
+        .admin-sidebar {
+            background: var(--white) !important;
+            border-color: var(--border) !important;
+            box-shadow: 4px 0 20px rgba(12, 34, 63, 0.04);
+        }
+
+        .admin-brand {
+            color: var(--navy) !important;
+            border-color: var(--border) !important;
+        }
+
+            .admin-brand .brand-badge {
+                background: linear-gradient(135deg, #FFD257 0%, #F5B301 100%) !important;
+                color: #1A1400 !important;
+                border-color: var(--gold-dark) !important;
+                box-shadow: 0 4px 14px rgba(245, 179, 1, 0.25);
+                border-radius: 13px !important;
+                transition: all .2s ease;
+            }
+
+            .admin-brand:hover .brand-badge {
+                transform: scale(1.05);
+                box-shadow: 0 6px 18px rgba(245, 179, 1, 0.35);
+            }
+
+            .admin-brand .brand-text strong {
+                color: var(--navy) !important;
+                font-weight: 800;
+            }
+
+            .admin-brand .brand-text small {
+                color: var(--text-muted) !important;
+            }
+
+        /* Logo identical to the vendor navbar logo */
+        .admin-brand {
+            display: flex !important;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+            .admin-brand .brand-badge {
+                width: 42px !important;
+                height: 42px !important;
+                font-size: 20px !important;
+                display: inline-flex !important;
+                align-items: center;
+                justify-content: center;
+                flex-shrink: 0;
+            }
+
+            .admin-brand .brand-text strong {
+                display: block;
+                font-size: 20px !important;
+                font-weight: 800;
+                line-height: 1.1;
+                letter-spacing: -0.3px;
+            }
+
+            .admin-brand .brand-text small {
+                display: block;
+                font-size: 11px !important;
+                font-weight: 600;
+            }
+
+        .admin-nav-label {
+            color: var(--text-muted) !important;
+            font-weight: 800;
+        }
+
+        .admin-nav-link {
+            color: var(--navy) !important;
+            background: transparent !important;
+            border: 1px solid transparent;
+            border-radius: 10px !important;
+            transition: all .2s ease;
+        }
+
+            .admin-nav-link i {
+                color: var(--navy) !important;
+                opacity: .8;
+                transition: color .2s ease;
+            }
+
+            .admin-nav-link:hover {
+                background: var(--beige) !important;
+                color: var(--navy) !important;
+                border-color: var(--border);
+            }
+
+            /* Active item: light gray with a navy bar on the side, exactly like the vendor sidebar */
+            .admin-nav-link.active {
+                background: var(--beige) !important;
+                color: var(--navy) !important;
+                border-color: var(--border) !important;
+                box-shadow: inset -4px 0 0 var(--navy);
+            }
+
+                .admin-nav-link.active i {
+                    color: var(--navy) !important;
+                    opacity: 1;
+                }
+
+        .nav-badge {
+            background: var(--beige) !important;
+            color: var(--navy) !important;
+            border: 1px solid var(--border) !important;
+            border-radius: 50rem;
+        }
+
+        .admin-nav-link.active .nav-badge {
+            background: var(--white) !important;
+            color: var(--navy) !important;
+            border-color: var(--border) !important;
+        }
+
+        .admin-sidebar-footer {
+            border-color: var(--border) !important;
+        }
+
+        .admin-logout {
+            color: #B91C1C !important;
+            background: transparent !important;
+        }
+
+            .admin-logout i {
+                color: #B91C1C !important;
+            }
+
+            .admin-logout:hover {
+                background: #FEF2F2 !important;
+                color: #B91C1C !important;
+                border-color: #FECACA !important;
+            }
+
+        .admin-backdrop {
+            background: rgba(12, 34, 63, .45) !important;
+            backdrop-filter: blur(2px);
+        }
+
+        /* ===== Topbar ===== */
+        .admin-topbar {
+            background: var(--white) !important;
+            border-color: var(--border) !important;
+            box-shadow: 0 4px 16px rgba(12, 34, 63, .04) !important;
+        }
+
+        .admin-burger {
+            background: var(--beige) !important;
+            color: var(--navy) !important;
+            border: 1.5px solid var(--border) !important;
+            border-radius: 10px !important;
+            transition: all .2s ease;
+        }
+
+            .admin-burger:hover {
+                background: var(--navy) !important;
+                color: var(--white) !important;
+                border-color: var(--navy) !important;
+            }
+
+        .admin-topbar-title strong {
+            color: var(--navy) !important;
+            font-weight: 800;
+        }
+
+        .navbar-user {
+            color: var(--navy) !important;
+        }
+
+            .navbar-user i {
+                color: var(--navy) !important;
+            }
+
+            .navbar-user .badge.bg-danger {
+                background: var(--beige) !important;
+                color: var(--navy) !important;
+                border: 1px solid var(--border) !important;
+                border-radius: 50rem;
+            }
+
+        .admin-topbar .btn-outline-warning {
+            background: var(--beige) !important;
+            color: var(--navy) !important;
+            border: 1.5px solid var(--border) !important;
+            border-radius: 10px !important;
+            transition: all .2s ease;
+        }
+
+            .admin-topbar .btn-outline-warning:hover {
+                background: var(--navy) !important;
+                color: var(--white) !important;
+                border-color: var(--navy) !important;
+                transform: translateY(-1px);
+            }
+
+        /* ===== General buttons (no yellow) ===== */
+        .admin-content .btn-warning {
+            background: var(--beige) !important;
+            color: var(--navy) !important;
+            border: 1.5px solid var(--border) !important;
+            font-weight: 800;
+            border-radius: 10px !important;
+            transition: all .2s ease;
+        }
+
+            .admin-content .btn-warning:hover {
+                background: var(--navy) !important;
+                color: var(--white) !important;
+                border-color: var(--navy) !important;
+                transform: translateY(-1px);
+            }
+
+        .admin-content .btn-primary {
+            background: var(--navy) !important;
+            color: var(--white) !important;
+            border-color: var(--navy) !important;
+            border-radius: 10px !important;
+            transition: all .2s ease;
+        }
+
+            .admin-content .btn-primary:hover {
+                background: var(--navy-light) !important;
+                border-color: var(--navy-light) !important;
+                transform: translateY(-1px);
+            }
+
+        .admin-content .btn-outline-dark {
+            color: var(--navy) !important;
+            border-color: var(--border) !important;
+            border-radius: 10px !important;
+        }
+
+            .admin-content .btn-outline-dark:hover {
+                background: var(--beige-hover) !important;
+                color: var(--navy) !important;
+                border-color: var(--navy) !important;
+            }
+
+        /* ===== Cards and panels ===== */
+        .admin-content .card,
+        .admin-content .bg-white,
+        .admin-content .modal-content {
+            background: var(--white) !important;
+            color: var(--navy) !important;
+            border-color: var(--border) !important;
+            border-radius: 16px !important;
+            box-shadow: 0 4px 16px rgba(12, 34, 63, .04);
+        }
+
+        .admin-content .card-header {
+            background: var(--beige) !important;
+            color: var(--navy) !important;
+            border-bottom: 1px solid var(--border) !important;
+        }
+
+        .admin-content h1,
+        .admin-content h2,
+        .admin-content h3,
+        .admin-content h4,
+        .admin-content h5,
+        .admin-content h6 {
+            color: var(--navy);
+        }
+
+        /* ===== Forms ===== */
+        .admin-content .form-control,
+        .admin-content .form-select {
+            background-color: var(--white) !important;
+            color: var(--navy) !important;
+            border: 1.5px solid var(--border) !important;
+            border-radius: 10px !important;
+        }
+
+            .admin-content .form-control:focus,
+            .admin-content .form-select:focus {
+                border-color: var(--navy) !important;
+                box-shadow: 0 0 0 3px rgba(12, 34, 63, .1) !important;
+            }
+
+        .admin-content .form-label {
+            color: var(--navy) !important;
+            font-weight: 700;
+        }
+
+        /* ===== Tables ===== */
+        .admin-content table {
+            color: var(--navy) !important;
+        }
+
+        .admin-content .table {
+            --bs-table-color: var(--navy);
+            --bs-table-bg: var(--white);
+            --bs-table-border-color: var(--border);
+        }
+
+            .admin-content .table thead th {
+                background: var(--beige) !important;
+                color: var(--navy) !important;
+                border-color: var(--border) !important;
+                font-weight: 800;
+            }
+
+            .admin-content .table tbody td {
+                color: var(--navy) !important;
+                border-color: var(--border) !important;
+            }
+
+            .admin-content .table tbody tr:hover td {
+                background: #FCFAF7 !important;
+            }
+
+        /* ===== Badges (no yellow) ===== */
+        .admin-content .badge.bg-warning {
+            background: var(--beige) !important;
+            color: var(--navy) !important;
+            border: 1px solid var(--border) !important;
+        }
+
+        /* ===== Footer ===== */
+        .admin-footer {
+            background: transparent !important;
+            color: var(--text-muted) !important;
+            border-color: var(--border) !important;
+        }
+
+        /* ===== Toastr ===== */
+        #toast-container > .toast-success {
+            background-color: #15803D !important;
+        }
+
+        #toast-container > .toast-error {
+            background-color: #B91C1C !important;
+        }
+
+        #toast-container > .toast-info {
+            background-color: var(--navy) !important;
+        }
+
+        #toast-container > .toast-warning {
+            background-color: var(--navy-light) !important;
+        }
+
+        /* ===== Scrollbar ===== */
+        .admin-sidebar {
+            scrollbar-width: thin;
+            scrollbar-color: var(--border) transparent;
+        }
+
+        /* ===== Responsive ===== */
+        @@media (max-width: 768px) {
+            .admin-topbar-title strong {
+                font-size: 14px;
+            }
+
+            .admin-content {
+                padding: 16px;
+            }
+        }
+    </style>
+
     @await RenderSectionAsync("Styles", required: false)
 </head>
-<body class="theme-dark admin-shell">
+
+<body class="admin-shell">
     <div class="admin-layout">
-        <!-- الشريط الجانبي -->
+
+        <!-- Sidebar -->
         <aside class="admin-sidebar" id="adminSidebar">
             <a class="admin-brand" asp-area="Admin" asp-controller="Dashboard" asp-action="Index">
-                <span class="brand-badge"><i class="fas fa-shield-halved"></i></span>
+                <span class="brand-badge"><i class="fas fa-microchip"></i></span>
                 <span class="brand-text">
                     <strong>TechXpress</strong>
-                    <small>لوحة الإدارة</small>
+                    <small>متجر الإلكترونيات</small>
                 </span>
             </a>
 
             <nav class="admin-nav" aria-label="قائمة الإدارة">
-                <span class="admin-nav-label">نظرة عامة</span>
                 <a class="admin-nav-link @Active("Dashboard")" asp-area="Admin" asp-controller="Dashboard" asp-action="Index">
                     <i class="fas fa-gauge-high"></i><span>لوحة التحكم</span>
                 </a>
 
-                <span class="admin-nav-label">التقارير والمالية</span>
-                <a class="admin-nav-link @Active("Analytics")" asp-area="Admin" asp-controller="Analytics" asp-action="Index">
-                    <i class="fas fa-chart-pie"></i><span>تحليلات المبيعات</span><span class="nav-badge">جديد</span>
-                </a>
-                <a class="admin-nav-link @Active("Expenses")" asp-area="Admin" asp-controller="Expenses" asp-action="Index">
-                    <i class="fas fa-file-invoice-dollar"></i><span>المصروفات التشغيلية</span>
-                </a>
+                <span class="admin-nav-label">إدارة المتجر</span>
 
-                <span class="admin-nav-label">الكتالوج</span>
                 <a class="admin-nav-link @Active("Products")" asp-area="Admin" asp-controller="Products" asp-action="Index">
                     <i class="fas fa-box"></i><span>المنتجات</span>
                 </a>
+
                 <a class="admin-nav-link @Active("Categories")" asp-area="Admin" asp-controller="Categories" asp-action="Index">
                     <i class="fas fa-tags"></i><span>الفئات</span>
                 </a>
 
-                <span class="admin-nav-label">العمليات</span>
                 <a class="admin-nav-link @Active("Orders")" asp-area="Admin" asp-controller="Orders" asp-action="Index">
                     <i class="fas fa-cart-shopping"></i><span>الطلبات</span>
                 </a>
+
                 <a class="admin-nav-link @Active("VendorRequests")" asp-area="Admin" asp-controller="VendorRequests" asp-action="Index">
                     <i class="fas fa-user-plus"></i><span>طلبات البائعين</span>
                 </a>
+
                 <a class="admin-nav-link @Active("AdminPayout")" asp-area="Admin" asp-controller="AdminPayout" asp-action="Index">
                     <i class="fas fa-wallet"></i><span>طلبات السحب</span>
                 </a>
 
+                <span class="admin-nav-label">المالية والتقارير</span>
+
+                <a class="admin-nav-link @Active("Analytics")" asp-area="Admin" asp-controller="Analytics" asp-action="Index">
+                    <i class="fas fa-chart-pie"></i><span>تحليلات المبيعات</span><span class="nav-badge">جديد</span>
+                </a>
+
+                <a class="admin-nav-link @Active("Expenses")" asp-area="Admin" asp-controller="Expenses" asp-action="Index">
+                    <i class="fas fa-file-invoice-dollar"></i><span>المصروفات التشغيلية</span>
+                </a>
+
                 <span class="admin-nav-label">المستخدمون</span>
+
                 <a class="admin-nav-link @Active("Users")" asp-area="Admin" asp-controller="Users" asp-action="Index">
                     <i class="fas fa-users"></i><span>المستخدمون</span>
                 </a>
+
                 <a class="admin-nav-link @Active("ContactMessages")" asp-area="Admin" asp-controller="ContactMessages" asp-action="Index">
                     <i class="fas fa-envelope-open-text"></i><span>رسائل التواصل</span>
                 </a>
@@ -83,6 +495,7 @@
                 <a class="admin-nav-link" asp-area="" asp-controller="Home" asp-action="Store">
                     <i class="fas fa-store"></i><span>زيارة المتجر</span>
                 </a>
+
                 <form asp-area="" asp-controller="Account" asp-action="Logout" method="post">
                     @Html.AntiForgeryToken()
                     <button type="submit" class="admin-nav-link admin-logout">
@@ -94,19 +507,26 @@
 
         <div class="admin-backdrop" id="adminBackdrop" hidden></div>
 
-        <!-- المحتوى -->
+        <!-- Main Content -->
         <div class="admin-main">
             <header class="admin-topbar">
-                <button type="button" class="admin-burger" id="adminBurger" aria-label="فتح قائمة الإدارة" aria-controls="adminSidebar" aria-expanded="false">
+                <button type="button" class="admin-burger" id="adminBurger"
+                        aria-label="فتح قائمة الإدارة"
+                        aria-controls="adminSidebar"
+                        aria-expanded="false">
                     <i class="fas fa-bars"></i>
                 </button>
+
                 <div class="admin-topbar-title">
                     <strong>@(string.IsNullOrWhiteSpace(adminPageTitle) ? "لوحة الإدارة" : adminPageTitle)</strong>
                 </div>
+
                 <div class="admin-topbar-actions">
-                    <a class="btn btn-outline-warning btn-sm fw-bold d-none d-sm-inline-flex" asp-area="" asp-controller="Home" asp-action="Store">
+                    <a class="btn btn-outline-warning btn-sm fw-bold d-none d-sm-inline-flex"
+                       asp-area="" asp-controller="Home" asp-action="Store">
                         <i class="fas fa-store me-1"></i> المتجر
                     </a>
+
                     <span class="navbar-user">
                         <i class="fas fa-circle-user"></i>
                         <strong>@(User.Identity?.Name ?? "مدير")</strong>
@@ -130,7 +550,6 @@
     <script src="~/lib/toastr/toastr.min.js"></script>
     <script src="~/lib/datatables/js/jquery.dataTables.min.js"></script>
 
-    @* Anti-forgery token available to every admin page so AJAX POSTs are always accepted *@
     @Html.AntiForgeryToken()
 
     <script>
@@ -152,11 +571,11 @@
             }
         });
 
-        // القائمة الجانبية على الشاشات الصغيرة
         (function () {
             var sidebar = document.getElementById("adminSidebar");
             var burger = document.getElementById("adminBurger");
             var backdrop = document.getElementById("adminBackdrop");
+
             if (!sidebar || !burger || !backdrop) { return; }
 
             function close() {
@@ -170,9 +589,11 @@
                 backdrop.hidden = !open;
                 burger.setAttribute("aria-expanded", open ? "true" : "false");
             });
+
             backdrop.addEventListener("click", close);
         })();
     </script>
+
     @await Html.PartialAsync("_ToastrNotifications")
     @await RenderSectionAsync("Scripts", required: false)
 </body>

@@ -3,6 +3,9 @@
 @{
     ViewData["Title"] = "تعديل منتج - TechXpress";
 }
+
+<partial name="_VendorNav" />
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -421,7 +424,7 @@
 
                             <div class="row g-3 mb-3">
                                 <div class="col-md-6">
-                                    <label asp-for="Price" class="form-label">السعر (بالدولار)</label>
+                                    <label asp-for="Price" class="form-label">السعر (بالجنيه)</label>
                                     <input asp-for="Price" class="form-control" type="number" step="0.01" min="0" placeholder="0.00" />
                                     <span asp-validation-for="Price" class="text-danger small d-block mt-1"></span>
                                 </div>

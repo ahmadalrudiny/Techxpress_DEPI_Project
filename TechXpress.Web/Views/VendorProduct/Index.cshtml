@@ -3,6 +3,9 @@
 @{
     ViewData["Title"] = "منتجاتي - TechXpress";
 }
+
+<partial name="_VendorNav" />
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -483,7 +486,7 @@
                                         </td>
 
                                         <td class="text-center">
-                                            <span class="price-tag">$@p.Price.ToString("N2")</span>
+                                            <span class="price-tag">ج.م @p.Price.ToString("N2")</span>
                                         </td>
 
                                         <td class="text-center">

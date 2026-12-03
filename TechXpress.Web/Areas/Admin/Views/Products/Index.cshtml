@@ -3,11 +3,477 @@
 @{
     ViewData["Title"] = "إدارة المنتجات - TechXpress Admin";
     Layout = "_AdminLayout";
+
+    var startItem = Model.TotalCount == 0 ? 0 : (Model.Page - 1) * Model.PageSize + 1;
+    var endItem = Math.Min(Model.Page * Model.PageSize, Model.TotalCount);
+    var pageSizes = new[] { 10, 25, 50 }.Union(new[] { Model.PageSize }).OrderBy(x => x).ToList();
 }
 
 @section Styles {
     <link rel="stylesheet" href="~/lib/datatables/css/jquery.dataTables.min.css" />
 }
+
+<style>
+    :root {
+        --beige: #FAF7F2;
+        --beige-hover: #EDE6DB;
+        --cream: #F4F6FA;
+        --navy: #0C223F;
+        --navy-dark: #071528;
+        --navy-light: #153359;
+        --border: #E3D9C9;
+        --white: #FFFFFF;
+        --text-dark: #0C223F;
+        --text-muted: #64748b;
+        --gold: #f59e0b;
+    }
+
+    body {
+        background-color: var(--cream);
+    }
+
+    .page-head {
+        background: var(--white);
+        border: 1px solid var(--border);
+        box-shadow: 0 4px 16px rgba(12,34,63,.04);
+    }
+
+    .page-head-icon {
+        background: var(--beige);
+        border: 1px solid var(--border);
+        color: var(--navy);
+    }
+
+    .page-head-text h1 {
+        color: var(--navy);
+    }
+
+    .page-head-text p {
+        color: var(--text-muted);
+    }
+
+    .card {
+        background: var(--white);
+        border: 1px solid var(--border) !important;
+        border-radius: 16px !important;
+        box-shadow: 0 4px 16px rgba(12,34,63,.04) !important;
+        overflow: hidden;
+    }
+
+    .card-header {
+        background: var(--beige) !important;
+        border-bottom: 1px solid var(--border) !important;
+        padding: 16px 20px !important;
+    }
+
+    .card-header h2 {
+        color: var(--navy) !important;
+        font-size: 16px !important;
+        font-weight: 800;
+    }
+
+    .card-header h2 i {
+        color: var(--navy);
+        font-size: 15px;
+    }
+
+    .card-body {
+        color: var(--navy);
+    }
+
+    /* ===== الأزرار ===== */
+    .btn-warning,
+    .btn-primary {
+        background: var(--beige) !important;
+        color: var(--navy) !important;
+        border: 1.5px solid var(--border) !important;
+        border-radius: 9px !important;
+        font-weight: 700 !important;
+        transition: all .2s ease;
+    }
+
+    .btn-warning:hover,
+    .btn-primary:hover {
+        background: var(--navy) !important;
+        color: var(--white) !important;
+        border-color: var(--navy) !important;
+    }
+
+    .btn-outline-warning {
+        background: var(--white) !important;
+        color: var(--navy) !important;
+        border: 1.5px solid var(--border) !important;
+        border-radius: 8px !important;
+        font-weight: 700 !important;
+        transition: all .2s ease;
+    }
+
+    .btn-outline-warning:hover {
+        background: var(--navy) !important;
+        color: var(--white) !important;
+        border-color: var(--navy) !important;
+    }
+
+    .btn-outline-danger {
+        background: var(--white) !important;
+        border-color: #fecaca !important;
+        color: #b91c1c !important;
+    }
+
+    .btn-outline-danger:hover {
+        background: #fef2f2 !important;
+        border-color: #fca5a5 !important;
+        color: #b91c1c !important;
+    }
+
+    .btn-outline-success {
+        background: var(--white) !important;
+        border-color: #bbf7d0 !important;
+        color: #15803d !important;
+    }
+
+    .btn-outline-success:hover {
+        background: #ecfdf5 !important;
+        border-color: #86efac !important;
+        color: #15803d !important;
+    }
+
+    /* ===== زر "إضافة منتج جديد" في الهيدر (بتوهّج دهبي زي الأيقونة) ===== */
+    .page-head-actions .btn-add {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        min-height: 46px;
+        padding: 0 22px !important;
+        font-size: 14px;
+        font-weight: 800 !important;
+        line-height: 1;
+        white-space: nowrap;
+        background: var(--beige) !important;
+        color: var(--navy) !important;
+        border: 1.5px solid var(--border) !important;
+        border-radius: 12px !important;
+        box-shadow: 0 6px 16px rgba(245, 179, 1, .28) !important;
+        transition: all .2s ease;
+    }
+
+        .page-head-actions .btn-add .btn-add-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            background: var(--navy);
+            color: var(--white);
+            flex-shrink: 0;
+            transition: all .2s ease;
+        }
+
+        .page-head-actions .btn-add:hover {
+            background: var(--navy) !important;
+            color: var(--white) !important;
+            border-color: var(--navy) !important;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 22px rgba(245, 179, 1, .38) !important;
+        }
+
+            .page-head-actions .btn-add:hover .btn-add-icon {
+                background: var(--white);
+                color: var(--navy);
+            }
+
+    /* أزرار الإجراءات داخل الجدول */
+    .row-actions {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 8px;
+    }
+
+        .row-actions form {
+            margin: 0;
+        }
+
+        .row-actions .btn-sm {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12.5px;
+            font-weight: 700;
+            line-height: 1.4;
+            padding: 6px 12px;
+            border-radius: 8px !important;
+            white-space: nowrap;
+        }
+
+            .row-actions .btn-sm i {
+                font-size: 12px;
+            }
+
+    /* ===== الجدول ===== */
+    .table {
+        color: var(--navy);
+        font-size: 13.5px;
+        width: 100% !important;
+        table-layout: fixed; /* عرض ثابت: الهيدر والخلايا بنفس العرض بالظبط */
+        --bs-table-color: var(--navy);
+        --bs-table-hover-color: var(--navy);
+        --bs-table-hover-bg: var(--beige);
+        --bs-table-border-color: var(--border);
+    }
+
+    /* محاذاة موحدة: الهيدر والخلايا بنفس الاتجاه */
+    .table th,
+    .table td {
+        box-sizing: border-box !important;
+        text-align: start !important;
+        vertical-align: middle !important;
+    }
+
+    .table th.text-center,
+    .table td.text-center {
+        text-align: center !important;
+    }
+
+    .table thead {
+        background: var(--beige) !important;
+        color: var(--navy) !important;
+    }
+
+    .table thead th {
+        background: var(--beige) !important;
+        color: var(--navy) !important;
+        font-size: 12.5px;
+        font-weight: 800;
+        padding: 14px 12px !important;
+        white-space: nowrap;
+        border-bottom: 1px solid var(--navy) !important;
+        position: relative;
+    }
+
+    /* أعمدة الترتيب: padding متساوي من الجانبين عشان النص يفضل مظبوط، والسهم في الطرف */
+    .table thead th.sorting,
+    .table thead th.sorting_asc,
+    .table thead th.sorting_desc {
+        padding: 14px 26px !important;
+        background-image: none !important;
+        cursor: pointer;
+    }
+
+    .table thead th.sorting_disabled {
+        padding: 14px 12px !important;
+        background-image: none !important;
+    }
+
+    .table thead th.sorting::before,
+    .table thead th.sorting::after,
+    .table thead th.sorting_asc::before,
+    .table thead th.sorting_asc::after,
+    .table thead th.sorting_desc::before,
+    .table thead th.sorting_desc::after {
+        right: auto !important;
+        inset-inline-end: 8px !important;
+        font-size: 10px !important;
+    }
+
+    .table tbody td {
+        color: var(--navy);
+        padding: 12px !important;
+        font-size: 13.5px;
+        overflow-wrap: anywhere;
+    }
+
+    .table tbody tr:hover {
+        background: var(--beige);
+    }
+
+    .table .product-name {
+        font-size: 14px;
+        font-weight: 700;
+    }
+
+    .table .product-price {
+        font-size: 14px;
+        font-weight: 800;
+    }
+
+    .table img.product-img {
+        width: 48px;
+        height: 48px;
+        object-fit: cover;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+    }
+
+    .bg-light {
+        background-color: var(--beige) !important;
+        border: 1px solid var(--border);
+    }
+
+    /* ===== البادجات ===== */
+    .badge {
+        font-weight: 700;
+        font-size: 12px !important;
+        padding: 6px 11px;
+        border-radius: 8px;
+    }
+
+    .badge.bg-info {
+        background: #f1f5f9 !important;
+        color: var(--navy) !important;
+        border: 1px solid #e2e8f0;
+    }
+
+    .badge.bg-success {
+        background: #ecfdf5 !important;
+        color: #15803d !important;
+        border: 1px solid #bbf7d0;
+    }
+
+    .badge.bg-danger {
+        background: #fef2f2 !important;
+        color: #b91c1c !important;
+        border: 1px solid #fecaca;
+    }
+
+    /* ===== ألوان النصوص ===== */
+    .text-dark {
+        color: var(--navy) !important;
+    }
+
+    .text-muted {
+        color: var(--text-muted) !important;
+    }
+
+    /* ===== شريط الأدوات: عدد المنتجات + البحث ===== */
+    .list-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        padding: 14px 20px;
+        background: var(--white);
+        border-bottom: 1px solid var(--border);
+    }
+
+    .length-box {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 0;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--navy);
+    }
+
+    .length-select {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--navy);
+        background: var(--beige);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 6px 12px;
+        outline: none;
+        cursor: pointer;
+        transition: border-color .2s ease, box-shadow .2s ease;
+    }
+
+        .length-select:focus {
+            border-color: var(--navy);
+            box-shadow: 0 0 0 3px rgba(12,34,63,.08);
+        }
+
+    .search-box {
+        position: relative;
+        flex: 0 1 320px;
+        width: 100%;
+        max-width: 320px;
+    }
+
+        .search-box i {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 13px;
+            pointer-events: none;
+        }
+
+        .search-box input {
+            width: 100%;
+            font-size: 13.5px;
+            color: var(--navy);
+            background: var(--beige);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 8px 38px 8px 14px;
+            outline: none;
+            transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+        }
+
+            .search-box input:focus {
+                border-color: var(--navy);
+                background: var(--white);
+                box-shadow: 0 0 0 3px rgba(12,34,63,.08);
+            }
+
+    /* ===== تذييل الكارت: العدد + ترقيم الصفحات ===== */
+    .list-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        background: var(--beige) !important;
+        border-top: 1px solid var(--border) !important;
+        padding: 14px 20px !important;
+    }
+
+    .list-count {
+        color: var(--text-muted);
+        font-size: 12.5px;
+        font-weight: 600;
+    }
+
+    .list-footer .pagination {
+        margin: 0;
+        gap: 6px;
+    }
+
+        .list-footer .pagination .page-link {
+            width: 34px;
+            height: 34px;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 700;
+            background: var(--white);
+            color: var(--navy);
+            border: 1px solid var(--border);
+            border-radius: 10px !important;
+            transition: all .2s ease;
+        }
+
+            .list-footer .pagination .page-link:hover {
+                background: var(--beige-hover);
+                color: var(--navy);
+                border-color: var(--navy);
+            }
+
+        .list-footer .pagination .page-item.active .page-link {
+            background: var(--navy);
+            color: var(--white);
+            border-color: var(--navy);
+        }
+</style>
 
 <!-- Page Header -->
 <div class="page-head mb-4">
@@ -17,33 +483,59 @@
         <p>إدارة جميع منتجات المتجر</p>
     </div>
     <div class="page-head-actions">
-        <a asp-action="Create" class="btn btn-warning px-4 fw-bold shadow-sm">
-            <i class="fas fa-plus me-1"></i>إضافة منتج جديد
+        <a asp-action="Create" class="btn btn-add">
+            <span class="btn-add-icon"><i class="fas fa-plus"></i></span>
+            <span>إضافة منتج جديد</span>
         </a>
     </div>
 </div>
 
 <!-- Products Table -->
-<div class="card border-secondary shadow-sm">
-    <div class="card-header bg-dark border-secondary py-3 d-flex justify-content-between align-items-center">
-        <h2 class="h5 fw-bold text-white mb-0"><i class="fas fa-box me-2"></i>قائمة المنتجات (@Model.TotalCount منتج)</h2>
-        <div class="text-muted small">
-           عرض المنتجات حسب الصفحات
-        </div>
+<div class="card shadow-sm">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h2 class="mb-0"><i class="fas fa-box me-2"></i>قائمة المنتجات (@Model.TotalCount منتج)</h2>
     </div>
     <div class="card-body p-0">
+        <div class="list-toolbar">
+            <label class="length-box" for="pageSizeSelect">
+                <span>أظهر</span>
+                <select id="pageSizeSelect" class="length-select">
+                    @foreach (var size in pageSizes)
+                    {
+                        <option value="@size" selected="@(size == Model.PageSize ? "selected" : null)">@size</option>
+                    }
+                </select>
+                <span>منتج</span>
+            </label>
+
+            <div class="search-box">
+                <i class="fas fa-magnifying-glass"></i>
+                <input id="productSearch" type="search" placeholder="ابحث عن منتج..." autocomplete="off" />
+            </div>
+        </div>
+
         <div class="table-responsive">
             <table id="productsTable" class="table table-hover align-middle mb-0">
-                <thead class="bg-secondary text-white">
+                <colgroup>
+                    <col style="width: 8%;" />
+                    <col style="width: 17%;" />
+                    <col style="width: 11%;" />
+                    <col style="width: 14%;" />
+                    <col style="width: 9%;" />
+                    <col style="width: 9%;" />
+                    <col style="width: 9%;" />
+                    <col style="width: 23%;" />
+                </colgroup>
+                <thead>
                     <tr>
-                        <th>الصورة</th>
+                        <th class="text-center">الصورة</th>
                         <th>اسم المنتج</th>
                         <th>الفئة</th>
                         <th>البائع</th>
                         <th class="text-center">السعر</th>
                         <th class="text-center">المخزون</th>
                         <th class="text-center">الحالة</th>
-                        <th class="text-end">الإجراءات</th>
+                        <th>الإجراءات</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -53,57 +545,61 @@
                             <td class="text-center">
                                 @if (!string.IsNullOrEmpty(p.ImageUrl))
                                 {
-                                    <img src="@p.ImageUrl" class="rounded shadow-sm" alt="@p.Name" style="width: 50px; height: 50px; object-fit: cover;" />
+                                    <img src="@p.ImageUrl" class="product-img" alt="@p.Name" />
                                 }
                                 else
                                 {
-                                    <div class="bg-secondary d-flex align-items-center justify-content-center text-muted rounded" style="width: 50px; height: 50px;">
+                                    <div class="bg-light d-inline-flex align-items-center justify-content-center text-muted rounded" style="width: 48px; height: 48px;">
                                         <i class="fas fa-box"></i>
                                     </div>
                                 }
                             </td>
                             <td>
-                                <span class="fw-bold text-dark">@p.Name</span>
+                                <span class="product-name text-dark">@p.Name</span>
                             </td>
                             <td>
-                                <span class="badge bg-info text-dark fs-7">@p.CategoryName</span>
+                                <span class="badge bg-info text-dark">@p.CategoryName</span>
                             </td>
                             <td>
                                 <span class="text-muted small">@(p.VendorStoreName ?? "متجر TechXpress")</span>
                             </td>
-                            <td class="text-center fw-bold">$@p.Price.ToString("F2")</td>
                             <td class="text-center">
-                                <span class="@(p.StockQuantity <= 0 ? "badge bg-danger" : "badge bg-success") fs-7">
+                                <span class="product-price">ج.م @p.Price.ToString("F2")</span>
+                            </td>
+                            <td class="text-center">
+                                <span class="@(p.StockQuantity <= 0 ? "badge bg-danger" : "badge bg-success")">
                                     @p.StockQuantity
                                 </span>
                             </td>
                             <td class="text-center">
-                                <span class="badge @(p.IsActive ? "bg-success" : "bg-danger") fs-6 fw-bold">
+                                <span class="badge @(p.IsActive ? "bg-success" : "bg-danger")">
                                     @(p.IsActive ? "نشط" : "غير نشط")
                                 </span>
                             </td>
-                            <td class="text-end">
-                                <a asp-action="Edit" asp-route-id="@p.Id" class="btn btn-sm btn-outline-warning me-1">
-                                    <i class="fas fa-edit"></i>تعديل
-                                </a>
-                                @if (p.IsActive)
-                                {
-                                    <form asp-action="Deactivate" asp-route-id="@p.Id" method="post" class="d-inline" onsubmit="return confirm('هل أنت متأكد من إلغاء تفعيل هذا المنتج؟');">
-                                        @Html.AntiForgeryToken()
-                                        <button type="submit" class="btn btn-sm btn-outline-danger">
-                                            <i class="fas fa-ban"></i>إلغاء تفعيل
-                                        </button>
-                                    </form>
-                                }
-                                else
-                                {
-                                    <form asp-action="Restore" asp-route-id="@p.Id" method="post" class="d-inline" onsubmit="return confirm('هل أنت متأكد من إعادة تفعيل هذا المنتج؟');">
-                                        @Html.AntiForgeryToken()
-                                        <button type="submit" class="btn btn-sm btn-outline-success">
-                                            <i class="fas fa-check-circle"></i>تفعيل
-                                        </button>
-                                    </form>
-                                }
+                            <td>
+                                <div class="row-actions">
+                                    <a asp-action="Edit" asp-route-id="@p.Id" class="btn btn-sm btn-outline-warning">
+                                        <i class="fas fa-pen-to-square"></i>تعديل
+                                    </a>
+                                    @if (p.IsActive)
+                                    {
+                                        <form asp-action="Deactivate" asp-route-id="@p.Id" method="post" onsubmit="return confirm('هل أنت متأكد من إلغاء تفعيل هذا المنتج؟');">
+                                            @Html.AntiForgeryToken()
+                                            <button type="submit" class="btn btn-sm btn-outline-danger">
+                                                <i class="fas fa-ban"></i>إلغاء تفعيل
+                                            </button>
+                                        </form>
+                                    }
+                                    else
+                                    {
+                                        <form asp-action="Restore" asp-route-id="@p.Id" method="post" onsubmit="return confirm('هل أنت متأكد من إعادة تفعيل هذا المنتج؟');">
+                                            @Html.AntiForgeryToken()
+                                            <button type="submit" class="btn btn-sm btn-outline-success">
+                                                <i class="fas fa-circle-check"></i>تفعيل
+                                            </button>
+                                        </form>
+                                    }
+                                </div>
                             </td>
                         </tr>
                     }
@@ -111,37 +607,61 @@
             </table>
         </div>
     </div>
-</div>
 
-<!-- Pagination -->
-@if (Model.TotalPages > 1)
-{
-    <nav aria-label="Pagination" class="mt-4">
-        <ul class="pagination justify-content-center">
-            @for (int i = 1; i <= Model.TotalPages; i++)
-            {
-                <li class="page-item @(i == Model.Page ? "active" : "")">
-                    <a class="page-link" asp-action="Index" asp-route-page="@i"
-                       asp-route-pageSize="@Model.PageSize" asp-route-search="@Model.Search"
-                       asp-route-categoryId="@Model.CategoryId">@i</a>
-                </li>
-            }
-        </ul>
-    </nav>
-}
+    <!-- Footer: count + pagination (one place only) -->
+    <div class="card-footer list-footer">
+        <span class="list-count">عرض @startItem - @endItem من @Model.TotalCount منتج</span>
+
+        @if (Model.TotalPages > 1)
+        {
+            <nav aria-label="Pagination">
+                <ul class="pagination">
+                    @for (int i = 1; i <= Model.TotalPages; i++)
+                    {
+                        <li class="page-item @(i == Model.Page ? "active" : "")">
+                            <a class="page-link" asp-action="Index" asp-route-page="@i"
+                               asp-route-pageSize="@Model.PageSize" asp-route-search="@Model.Search"
+                               asp-route-categoryId="@Model.CategoryId">@i</a>
+                        </li>
+                    }
+                </ul>
+            </nav>
+        }
+    </div>
+</div>
 
 @section Scripts {
     <script src="~/lib/datatables/js/jquery.dataTables.min.js"></script>
     <script>
         $(document).ready(function () {
-            $('#productsTable').DataTable({
-                responsive: true,
+            var table = $('#productsTable').DataTable({
+                responsive: false,
+                autoWidth: false,   // عشان DataTables ما يغيرش عرض الأعمدة
+                paging: false,
+                info: false,
+                lengthChange: false,
+                searching: true,
+                order: [],
+                dom: 'rt',
                 language: {
                     url: '/lib/datatables/i18n/ar.json'
                 },
                 columnDefs: [
                     { orderable: false, targets: [0, 7] }
                 ]
+            });
+
+            // البحث داخل الجدول
+            $('#productSearch').on('input', function () {
+                table.search(this.value).draw();
+            });
+
+            // تغيير عدد المنتجات في الصفحة (من السيرفر)
+            $('#pageSizeSelect').on('change', function () {
+                var url = new URL(window.location.href);
+                url.searchParams.set('pageSize', this.value);
+                url.searchParams.set('page', 1);
+                window.location.href = url.toString();
             });
         });
     </script>

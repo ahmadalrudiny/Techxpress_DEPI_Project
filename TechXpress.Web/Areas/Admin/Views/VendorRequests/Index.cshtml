@@ -4,11 +4,603 @@
 @{
     ViewData["Title"] = "طلبات انضمام البائعين - TechXpress Admin";
     Layout = "_AdminLayout";
+
+    var currentStatus = (string?)ViewData["Status"];
 }
 
 @section Styles {
     <link rel="stylesheet" href="~/lib/datatables/css/jquery.dataTables.min.css" />
 }
+
+<style>
+    :root {
+        --beige: #FAF7F2;
+        --beige-hover: #EDE6DB;
+        --cream: #F4F6FA;
+        --navy: #0C223F;
+        --navy-dark: #071528;
+        --navy-light: #153359;
+        --border: #E3D9C9;
+        --white: #FFFFFF;
+        --text-dark: #0C223F;
+        --text-muted: #64748b;
+        --gold: #f59e0b;
+    }
+
+    body {
+        background-color: var(--cream);
+    }
+
+    .page-head {
+        background: var(--white);
+        border: 1px solid var(--border);
+        box-shadow: 0 4px 16px rgba(12,34,63,.04);
+    }
+
+    .page-head-icon {
+        background: var(--beige);
+        border: 1px solid var(--border);
+        color: var(--navy);
+    }
+
+    .page-head-text h1 {
+        color: var(--navy);
+    }
+
+    .page-head-text p {
+        color: var(--text-muted);
+    }
+
+    .card {
+        background: var(--white);
+        border: 1px solid var(--border) !important;
+        border-radius: 16px !important;
+        box-shadow: 0 4px 16px rgba(12,34,63,.04) !important;
+        overflow: hidden;
+    }
+
+    .card-header {
+        background: var(--beige) !important;
+        border-bottom: 1px solid var(--border) !important;
+        padding: 16px 20px !important;
+    }
+
+    .card-header h2 {
+        color: var(--navy) !important;
+        font-size: 16px !important;
+        font-weight: 800;
+    }
+
+    .card-header h2 i {
+        color: var(--navy);
+        font-size: 15px;
+    }
+
+    .card-body {
+        color: var(--navy);
+    }
+
+    /* ===== تبويبات الفلتر (قيد الانتظار / معتمد / مرفوض / الكل) ===== */
+    .filter-tabs {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .filter-tab {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        height: 40px;
+        padding: 0 16px;
+        font-size: 13px;
+        font-weight: 700;
+        line-height: 1;
+        white-space: nowrap;
+        text-decoration: none;
+        color: var(--navy);
+        background: var(--white);
+        border: 1.5px solid var(--border);
+        border-radius: 10px;
+        transition: all .2s ease;
+    }
+
+        .filter-tab i {
+            font-size: 12px;
+            color: var(--text-muted);
+            transition: color .2s ease;
+        }
+
+        .filter-tab:hover {
+            border-color: var(--navy);
+            color: var(--navy);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(12,34,63,.08);
+        }
+
+        .filter-tab.approved i {
+            color: #15803d;
+        }
+
+        .filter-tab.rejected i {
+            color: #b91c1c;
+        }
+
+        /* التبويب المحدد */
+        .filter-tab.active {
+            color: var(--white);
+            background: var(--navy);
+            border-color: var(--navy);
+            box-shadow: 0 6px 16px rgba(12,34,63,.16);
+        }
+
+            .filter-tab.active i {
+                color: var(--white);
+            }
+
+        .filter-tab.approved.active {
+            background: #15803d;
+            border-color: #15803d;
+            box-shadow: 0 6px 16px rgba(21,128,61,.22);
+        }
+
+        .filter-tab.rejected.active {
+            background: #b91c1c;
+            border-color: #b91c1c;
+            box-shadow: 0 6px 16px rgba(185,28,28,.22);
+        }
+
+    /* ===== الأزرار ===== */
+    .btn-outline-secondary {
+        background: var(--white) !important;
+        border: 1.5px solid var(--border) !important;
+        color: var(--navy) !important;
+        border-radius: 9px !important;
+        font-weight: 700 !important;
+    }
+
+    .btn-outline-secondary:hover {
+        background: var(--beige) !important;
+        border-color: var(--navy) !important;
+        color: var(--navy) !important;
+    }
+
+    .btn-danger {
+        background: #b91c1c !important;
+        border-color: #b91c1c !important;
+        color: var(--white) !important;
+        border-radius: 9px !important;
+        font-weight: 700 !important;
+    }
+
+    .btn-danger:hover {
+        background: #991b1b !important;
+        border-color: #991b1b !important;
+    }
+
+    .btn-outline-success {
+        background: var(--white) !important;
+        border-color: #bbf7d0 !important;
+        color: #15803d !important;
+    }
+
+    .btn-outline-success:hover {
+        background: #ecfdf5 !important;
+        border-color: #86efac !important;
+        color: #15803d !important;
+    }
+
+    .btn-outline-danger {
+        background: var(--white) !important;
+        border-color: #fecaca !important;
+        color: #b91c1c !important;
+    }
+
+    .btn-outline-danger:hover {
+        background: #fef2f2 !important;
+        border-color: #fca5a5 !important;
+        color: #b91c1c !important;
+    }
+
+    .btn-outline-info {
+        background: var(--white) !important;
+        color: var(--navy) !important;
+        border: 1.5px solid var(--border) !important;
+        font-weight: 700 !important;
+        transition: all .2s ease;
+    }
+
+    .btn-outline-info:hover {
+        background: var(--navy) !important;
+        color: var(--white) !important;
+        border-color: var(--navy) !important;
+    }
+
+    /* ===== أزرار الإجراءات: صفين مرتبين (قرار + مستندات) وبحجم صغير ===== */
+    .row-actions {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .act-line {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+        .act-line form {
+            margin: 0;
+        }
+
+        .act-line .btn-sm {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            height: 30px;
+            padding: 0 11px;
+            font-size: 12px;
+            font-weight: 700;
+            line-height: 1;
+            border-radius: 8px !important;
+            white-space: nowrap;
+        }
+
+            .act-line .btn-sm i {
+                font-size: 11px;
+            }
+
+    .act-line.docs .btn-sm {
+        font-weight: 600 !important;
+    }
+
+    /* ===== الجدول ===== */
+    .table {
+        color: var(--navy);
+        font-size: 13.5px;
+        width: 100% !important;
+        min-width: 1000px;
+        table-layout: fixed; /* عرض ثابت: الهيدر والخلايا بنفس العرض بالظبط */
+        --bs-table-color: var(--navy);
+        --bs-table-hover-color: var(--navy);
+        --bs-table-hover-bg: var(--beige);
+        --bs-table-border-color: var(--border);
+    }
+
+    /* محاذاة موحدة: الهيدر والخلايا بنفس الاتجاه */
+    .table th,
+    .table td {
+        box-sizing: border-box !important;
+        text-align: start !important;
+        vertical-align: middle !important;
+    }
+
+    .table th.text-center,
+    .table td.text-center {
+        text-align: center !important;
+    }
+
+    .table thead {
+        background: var(--beige) !important;
+        color: var(--navy) !important;
+    }
+
+    .table thead th {
+        background: var(--beige) !important;
+        color: var(--navy) !important;
+        font-size: 12.5px;
+        font-weight: 800;
+        padding: 14px 12px !important;
+        white-space: nowrap;
+        border-bottom: 1px solid var(--navy) !important;
+        position: relative;
+    }
+
+    /* أعمدة الترتيب: السهم يبقى جنب الكلمة مباشرة */
+    .table thead th.sorting,
+    .table thead th.sorting_asc,
+    .table thead th.sorting_desc,
+    .table thead th.sorting_disabled {
+        padding: 14px 12px !important;
+        background-image: none !important;
+    }
+
+    .table thead th.sorting,
+    .table thead th.sorting_asc,
+    .table thead th.sorting_desc {
+        cursor: pointer;
+    }
+
+    /* إلغاء أسهم DataTables الافتراضية (فوق/تحت) */
+    .table thead th.sorting::before,
+    .table thead th.sorting_asc::before,
+    .table thead th.sorting_desc::before,
+    .table thead th.sorting_disabled::before,
+    .table thead th.sorting_disabled::after {
+        content: none !important;
+        display: none !important;
+    }
+
+    /* سهم واحد صغير بعد الكلمة مباشرة */
+    .table thead th.sorting::after,
+    .table thead th.sorting_asc::after,
+    .table thead th.sorting_desc::after {
+        content: "\f0dc" !important;
+        font-family: "Font Awesome 6 Free", "Font Awesome 5 Free" !important;
+        font-weight: 900 !important;
+        position: static !important;
+        display: inline-block !important;
+        margin-inline-start: 7px;
+        font-size: 10px !important;
+        line-height: 1 !important;
+        opacity: 1 !important;
+        color: #94a3b8 !important;
+    }
+
+    .table thead th.sorting_asc::after {
+        content: "\f0de" !important;
+        color: var(--navy) !important;
+    }
+
+    .table thead th.sorting_desc::after {
+        content: "\f0dd" !important;
+        color: var(--navy) !important;
+    }
+
+    .table tbody td {
+        color: var(--navy);
+        padding: 14px 12px !important;
+        font-size: 13.5px;
+        overflow-wrap: anywhere;
+    }
+
+    .table tbody tr:hover {
+        background: var(--beige);
+    }
+
+    /* ===== البادجات ===== */
+    .badge {
+        font-weight: 700;
+        font-size: 12px !important;
+        padding: 6px 11px;
+        border-radius: 8px;
+    }
+
+    .badge.bg-warning {
+        background: var(--beige) !important;
+        color: var(--navy) !important;
+        border: 1px solid var(--border);
+    }
+
+    .badge.bg-success {
+        background: #ecfdf5 !important;
+        color: #15803d !important;
+        border: 1px solid #bbf7d0;
+    }
+
+    .badge.bg-danger {
+        background: #fef2f2 !important;
+        color: #b91c1c !important;
+        border: 1px solid #fecaca;
+    }
+
+    /* ===== ألوان النصوص ===== */
+    .text-dark {
+        color: var(--navy) !important;
+    }
+
+    .text-muted {
+        color: var(--text-muted) !important;
+    }
+
+    .card-body .fa-inbox {
+        color: var(--navy);
+    }
+
+    /* ===== شريط الأدوات: عدد المدخلات + البحث ===== */
+    .list-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        padding: 14px 20px;
+        background: var(--white);
+        border-bottom: 1px solid var(--border);
+    }
+
+    .length-box {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 0;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--navy);
+    }
+
+    .length-select {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--navy);
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 6px 12px;
+        outline: none;
+        cursor: pointer;
+        transition: border-color .2s ease, box-shadow .2s ease;
+    }
+
+        .length-select:focus {
+            border-color: var(--navy);
+            box-shadow: 0 0 0 3px rgba(12,34,63,.08);
+        }
+
+    .search-box {
+        position: relative;
+        flex: 0 1 320px;
+        width: 100%;
+        max-width: 320px;
+    }
+
+        .search-box i {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 13px;
+            pointer-events: none;
+        }
+
+        .search-box input {
+            width: 100%;
+            font-size: 13.5px;
+            color: var(--navy);
+            background: var(--beige);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 8px 38px 8px 14px;
+            outline: none;
+            transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+        }
+
+            .search-box input:focus {
+                border-color: var(--navy);
+                background: var(--white);
+                box-shadow: 0 0 0 3px rgba(12,34,63,.08);
+            }
+
+    /* ===== تذييل الكارت: العدد + ترقيم الصفحات ===== */
+    .list-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        background: var(--white) !important;
+        border-top: 1px solid var(--border) !important;
+        padding: 14px 20px !important;
+    }
+
+    .list-count {
+        color: var(--text-muted);
+        font-size: 12.5px;
+        font-weight: 600;
+    }
+
+    .list-footer .pagination {
+        margin: 0;
+        gap: 6px;
+    }
+
+        .list-footer .pagination .page-link {
+            width: 34px;
+            height: 34px;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 700;
+            background: var(--white);
+            color: var(--navy);
+            border: 1px solid var(--border);
+            border-radius: 10px !important;
+            transition: all .2s ease;
+        }
+
+            .list-footer .pagination .page-link:hover {
+                background: var(--beige-hover);
+                color: var(--navy);
+                border-color: var(--navy);
+            }
+
+        .list-footer .pagination .page-item.active .page-link {
+            background: var(--navy);
+            color: var(--white);
+            border-color: var(--navy);
+        }
+
+        .list-footer .pagination .page-item.disabled .page-link {
+            opacity: .45;
+            pointer-events: none;
+            background: var(--white);
+        }
+
+        .list-footer .pagination .page-link i {
+            font-size: 11px;
+        }
+
+    /* ===== المودال ===== */
+    .modal-content {
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        color: var(--navy);
+        overflow: hidden;
+    }
+
+    .modal-header {
+        border-bottom: 1px solid var(--border);
+        background: var(--white);
+        padding: 18px 22px;
+    }
+
+    .modal-header .modal-title {
+        color: var(--navy);
+        font-size: 16px;
+        font-weight: 800;
+    }
+
+    .modal-body {
+        padding: 22px;
+    }
+
+    .modal-footer {
+        border-top: 1px solid var(--border);
+        padding: 14px 22px;
+        gap: 8px;
+    }
+
+    .modal .form-label {
+        color: var(--navy);
+        font-size: 13.5px;
+        font-weight: 700;
+    }
+
+    .modal .form-control {
+        background: var(--white);
+        color: var(--navy);
+        border: 1.5px solid var(--border);
+        border-radius: 10px;
+        font-size: 13.5px;
+        padding: 11px 14px;
+    }
+
+    .modal .form-control:focus {
+        background: var(--white);
+        color: var(--navy);
+        border-color: var(--navy);
+        box-shadow: 0 0 0 3px rgba(12,34,63,.08);
+    }
+
+    .alert-warning {
+        background: var(--beige);
+        border: 1px solid var(--border);
+        color: var(--navy);
+        border-radius: 12px;
+        margin-bottom: 0;
+    }
+
+    .alert-warning > i {
+        color: var(--gold);
+    }
+</style>
 
 <!-- Page Header -->
 <div class="page-head mb-4">
@@ -18,27 +610,27 @@
         <p>مراجعة واعتماد طلبات البائعين الجدد</p>
     </div>
     <div class="page-head-actions">
-        <div class="btn-group">
-        <a asp-action="Index" asp-route-status="Pending" class="btn @((string?)ViewData["Status"] == "Pending" ? "btn-warning" : "btn-outline-warning btn-sm")">
-            <i class="fas fa-clock me-1"></i>قيد الانتظار
-        </a>
-        <a asp-action="Index" asp-route-status="Approved" class="btn @((string?)ViewData["Status"] == "Approved" ? "btn-success" : "btn-outline-success btn-sm")">
-            <i class="fas fa-check me-1"></i>معتمد
-        </a>
-        <a asp-action="Index" asp-route-status="Rejected" class="btn @((string?)ViewData["Status"] == "Rejected" ? "btn-danger" : "btn-outline-danger btn-sm")">
-            <i class="fas fa-times me-1"></i>مرفوض
-        </a>
-        <a asp-action="Index" class="btn @((string?)ViewData["Status"] == null ? "btn-secondary" : "btn-outline-secondary btn-sm")">
-            <i class="fas fa-list me-1"></i>الكل
-        </a>
+        <div class="filter-tabs">
+            <a asp-action="Index" asp-route-status="Pending" class="filter-tab @(currentStatus == "Pending" ? "active" : "")">
+                <i class="fas fa-clock"></i>قيد الانتظار
+            </a>
+            <a asp-action="Index" asp-route-status="Approved" class="filter-tab approved @(currentStatus == "Approved" ? "active" : "")">
+                <i class="fas fa-check"></i>معتمد
+            </a>
+            <a asp-action="Index" asp-route-status="Rejected" class="filter-tab rejected @(currentStatus == "Rejected" ? "active" : "")">
+                <i class="fas fa-times"></i>مرفوض
+            </a>
+            <a asp-action="Index" class="filter-tab @(currentStatus == null ? "active" : "")">
+                <i class="fas fa-list"></i>الكل
+            </a>
         </div>
     </div>
 </div>
 
 <!-- Vendor Requests Table -->
-<div class="card border-secondary shadow-sm">
-    <div class="card-header bg-dark border-secondary py-3">
-        <h2 class="h5 fw-bold text-white mb-0"><i class="fas fa-user-plus me-2"></i>طلبات البائعين (@Model.Count() طلب)</h2>
+<div class="card shadow-sm">
+    <div class="card-header py-3">
+        <h2 class="h5 fw-bold mb-0"><i class="fas fa-user-plus me-2"></i>طلبات البائعين (@Model.Count() طلب)</h2>
     </div>
     <div class="card-body p-0">
         @if (!Model.Any())
@@ -50,16 +642,42 @@
         }
         else
         {
+            <div class="list-toolbar">
+                <label class="length-box" for="pageSizeSelect">
+                    <span>أظهر</span>
+                    <select id="pageSizeSelect" class="length-select">
+                        <option value="10" selected>10</option>
+                        <option value="25">25</option>
+                        <option value="50">50</option>
+                        <option value="100">100</option>
+                    </select>
+                    <span>طلب</span>
+                </label>
+
+                <div class="search-box">
+                    <i class="fas fa-magnifying-glass"></i>
+                    <input id="listSearch" type="search" placeholder="ابحث عن طلب..." autocomplete="off" />
+                </div>
+            </div>
+
             <div class="table-responsive">
                 <table id="vendorRequestsTable" class="table table-hover align-middle mb-0">
-                    <thead class="bg-secondary text-white">
+                    <colgroup>
+                        <col style="width: 16%;" />
+                        <col style="width: 13%;" />
+                        <col style="width: 19%;" />
+                        <col style="width: 10%;" />
+                        <col style="width: 11%;" />
+                        <col style="width: 31%;" />
+                    </colgroup>
+                    <thead>
                         <tr>
                             <th>اسم المتجر</th>
                             <th>صاحب المتجر</th>
                             <th>البريد الإلكتروني</th>
                             <th class="text-center">تاريخ الطلب</th>
                             <th class="text-center">الحالة</th>
-                            <th class="text-end">الإجراءات</th>
+                            <th>الإجراءات</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -82,39 +700,45 @@
                                     @switch (r.Status)
                                     {
                                         case VendorStatus.Pending:
-                                            <span class="badge bg-warning text-dark fs-6 fw-bold">قيد الانتظار</span>
+                                            <span class="badge bg-warning text-dark">قيد الانتظار</span>
                                             break;
                                         case VendorStatus.Approved:
-                                            <span class="badge bg-success fs-6 fw-bold">معتمد</span>
+                                            <span class="badge bg-success">معتمد</span>
                                             break;
                                         case VendorStatus.Rejected:
-                                            <span class="badge bg-danger fs-6 fw-bold">مرفوض</span>
+                                            <span class="badge bg-danger">مرفوض</span>
                                             break;
                                     }
                                 </td>
-                                <td class="text-end">
-                                    @if (r.Status == VendorStatus.Pending)
-                                    {
-                                        <form asp-action="Approve" asp-route-id="@r.Id" method="post" class="d-inline me-1"
-                                              onsubmit="return confirm('هل أنت متأكد من اعتماد طلب انضمام هذا البائع؟');">
-                                            @Html.AntiForgeryToken()
-                                            <button type="submit" class="btn btn-sm btn-outline-success">
-                                                <i class="fas fa-check"></i>اعتماد
-                                            </button>
-                                        </form>
-                                        <button type="button" class="btn btn-sm btn-outline-danger reject-btn" data-id="@r.Id" data-name="@r.StoreName">
-                                            <i class="fas fa-times"></i>رفض
-                                        </button>
-                                    }
-                                    <a asp-action="Document" asp-route-vendorId="@r.Id" asp-route-type="NationalId" class="btn btn-sm btn-outline-info me-1">
-                                        <i class="fas fa-id-card"></i>البطاقة
-                                    </a>
-                                    <a asp-action="Document" asp-route-vendorId="@r.Id" asp-route-type="CommercialRegister" class="btn btn-sm btn-outline-info me-1">
-                                        <i class="fas fa-file-contract"></i>السجل التجاري
-                                    </a>
-                                    <a asp-action="Document" asp-route-vendorId="@r.Id" asp-route-type="TaxCard" class="btn btn-sm btn-outline-info">
-                                        <i class="fas fa-file-invoice"></i>البطاقة الضريبية
-                                    </a>
+                                <td>
+                                    <div class="row-actions">
+                                        @if (r.Status == VendorStatus.Pending)
+                                        {
+                                            <div class="act-line">
+                                                <form asp-action="Approve" asp-route-id="@r.Id" method="post"
+                                                      onsubmit="return confirm('هل أنت متأكد من اعتماد طلب انضمام هذا البائع؟');">
+                                                    @Html.AntiForgeryToken()
+                                                    <button type="submit" class="btn btn-sm btn-outline-success">
+                                                        <i class="fas fa-check"></i>اعتماد
+                                                    </button>
+                                                </form>
+                                                <button type="button" class="btn btn-sm btn-outline-danger reject-btn" data-id="@r.Id" data-name="@r.StoreName">
+                                                    <i class="fas fa-times"></i>رفض
+                                                </button>
+                                            </div>
+                                        }
+                                        <div class="act-line docs">
+                                            <a asp-action="Document" asp-route-vendorId="@r.Id" asp-route-type="NationalId" class="btn btn-sm btn-outline-info">
+                                                <i class="fas fa-id-card"></i>البطاقة
+                                            </a>
+                                            <a asp-action="Document" asp-route-vendorId="@r.Id" asp-route-type="CommercialRegister" class="btn btn-sm btn-outline-info">
+                                                <i class="fas fa-file-contract"></i>السجل التجاري
+                                            </a>
+                                            <a asp-action="Document" asp-route-vendorId="@r.Id" asp-route-type="TaxCard" class="btn btn-sm btn-outline-info">
+                                                <i class="fas fa-file-invoice"></i>البطاقة الضريبية
+                                            </a>
+                                        </div>
+                                    </div>
                                 </td>
                             </tr>
                         }
@@ -123,29 +747,40 @@
             </div>
         }
     </div>
+
+    @if (Model.Any())
+    {
+        <!-- Footer: count + pagination -->
+        <div class="card-footer list-footer">
+            <span class="list-count" id="listCount"></span>
+            <nav aria-label="Pagination">
+                <ul class="pagination" id="listPager"></ul>
+            </nav>
+        </div>
+    }
 </div>
 
 <!-- Reject Modal -->
 <div class="modal fade" id="rejectModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content bg-dark border-secondary">
-            <div class="modal-header border-secondary">
-                <h2 class="h5 modal-title text-white">رفض طلب انضمام</h2>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="h5 modal-title">رفض طلب انضمام</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <form asp-action="Reject" method="post">
                 @Html.AntiForgeryToken()
                 <input type="hidden" id="rejectVendorId" name="id" />
                 <div class="modal-body">
                     <div class="mb-3">
-                        <label class="form-label text-white">سبب الرفض</label>
-                        <textarea name="reason" class="form-control bg-secondary text-white" rows="4" required></textarea>
+                        <label class="form-label">سبب الرفض</label>
+                        <textarea name="reason" class="form-control" rows="4" required></textarea>
                     </div>
                     <div class="alert alert-warning small">
                         <i class="fas fa-info-circle me-2"></i>سيتم إرسال سبب الرفض إلى البائع عبر إشعار.
                     </div>
                 </div>
-                <div class="modal-footer border-secondary">
+                <div class="modal-footer">
                     <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">إلغاء</button>
                     <button type="submit" class="btn btn-danger">تأكيد الرفض</button>
                 </div>
@@ -158,22 +793,86 @@
     <script src="~/lib/datatables/js/jquery.dataTables.min.js"></script>
     <script>
         $(document).ready(function () {
-            $('#vendorRequestsTable').DataTable({
-                responsive: true,
-                language: {
-                    url: '/lib/datatables/i18n/ar.json'
-                },
+            // Reject button opens modal (delegated عشان يشتغل على كل الصفحات)
+            $(document).on('click', '.reject-btn', function () {
+                var vendorId = $(this).data('id');
+                $('#rejectVendorId').val(vendorId);
+                $('#rejectModal').modal('show');
+            });
+
+            if (!$('#vendorRequestsTable').length) { return; }
+
+            var table = $('#vendorRequestsTable').DataTable({
+                responsive: false,
+                autoWidth: false,   // عشان DataTables ما يغيرش عرض الأعمدة
+                paging: true,
+                pageLength: 10,
+                info: false,
+                lengthChange: false,
+                searching: true,
+                order: [],
+                dom: 'rt',
+                language: { url: '/lib/datatables/i18n/ar.json' },
                 columnDefs: [
                     { orderable: false, targets: [5] }
                 ]
             });
 
-            // Reject button opens modal
-            $('.reject-btn').on('click', function () {
-                var vendorId = $(this).data('id');
-                var vendorName = $(this).data('name');
-                $('#rejectVendorId').val(vendorId);
-                $('#rejectModal').modal('show');
+            // تحديث العدد + أرقام الصفحات (مع سابق / تالي) في التذييل
+            function renderFooter() {
+                var info = table.page.info();
+                var start = info.recordsDisplay === 0 ? 0 : info.start + 1;
+                $('#listCount').text('عرض ' + start + ' - ' + info.end + ' من ' + info.recordsDisplay + ' طلب');
+
+                var $pager = $('#listPager').empty();
+                if (info.pages > 1) {
+                    var last = info.pages - 1;
+
+                    function addItem(content, page, cls, label) {
+                        var $li = $('<li class="page-item"></li>').addClass(cls || '');
+                        var $a = $('<a class="page-link" href="#"></a>').html(content);
+                        if (label) { $a.attr('aria-label', label); }
+                        if (page !== null) { $a.attr('data-page', page); }
+                        $li.append($a);
+                        $pager.append($li);
+                    }
+
+                    // السابق
+                    addItem('<i class="fas fa-chevron-right"></i>', info.page - 1, info.page === 0 ? 'disabled' : '', 'السابق');
+
+                    // الأرقام: الأولى + الأخيرة + الحالية وجيرانها، وبينهم "…"
+                    var prevShown = -1;
+                    for (var i = 0; i <= last; i++) {
+                        if (i === 0 || i === last || Math.abs(i - info.page) <= 1) {
+                            if (i - prevShown > 1) { addItem('…', null, 'disabled'); }
+                            addItem(i + 1, i, i === info.page ? 'active' : '');
+                            prevShown = i;
+                        }
+                    }
+
+                    // التالي
+                    addItem('<i class="fas fa-chevron-left"></i>', info.page + 1, info.page === last ? 'disabled' : '', 'التالي');
+                }
+            }
+
+            table.on('draw', renderFooter);
+            renderFooter();
+
+            $('#listPager').on('click', 'a.page-link', function (e) {
+                e.preventDefault();
+                var page = $(this).attr('data-page');
+                if (page === undefined) { return; }
+                table.page(parseInt(page, 10)).draw('page');
+            });
+
+            // البحث داخل الجدول
+            $('#listSearch').on('input', function () {
+                table.search(this.value).draw();
+            });
+
+            // تغيير عدد المدخلات في الصفحة
+            $('#pageSizeSelect').on('change', function () {
+                table.page.len(parseInt(this.value, 10)).draw();
             });
         });
     </script>

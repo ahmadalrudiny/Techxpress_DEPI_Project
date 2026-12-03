@@ -9,6 +9,447 @@
     <link rel="stylesheet" href="~/lib/datatables/css/jquery.dataTables.min.css" />
 }
 
+<style>
+    :root {
+        --beige: #FAF7F2;
+        --beige-hover: #EDE6DB;
+        --cream: #F4F6FA;
+        --navy: #0C223F;
+        --navy-dark: #071528;
+        --navy-light: #153359;
+        --border: #E3D9C9;
+        --white: #FFFFFF;
+        --text-dark: #0C223F;
+        --text-muted: #64748b;
+        --gold: #f59e0b;
+    }
+
+    body {
+        background-color: var(--cream);
+    }
+
+    .page-head {
+        background: var(--white);
+        border: 1px solid var(--border);
+        box-shadow: 0 4px 16px rgba(12,34,63,.04);
+    }
+
+    .page-head-icon {
+        background: var(--beige);
+        border: 1px solid var(--border);
+        color: var(--navy);
+    }
+
+    .page-head-text h1 {
+        color: var(--navy);
+    }
+
+    .page-head-text p {
+        color: var(--text-muted);
+    }
+
+    .card {
+        background: var(--white);
+        border: 1px solid var(--border) !important;
+        border-radius: 16px !important;
+        box-shadow: 0 4px 16px rgba(12,34,63,.04) !important;
+        overflow: hidden;
+    }
+
+    .card-header {
+        background: var(--beige) !important;
+        border-bottom: 1px solid var(--border) !important;
+        padding: 16px 20px !important;
+    }
+
+        .card-header h2 {
+            color: var(--navy) !important;
+            font-size: 16px !important;
+            font-weight: 800;
+        }
+
+            .card-header h2 i {
+                color: var(--navy);
+                font-size: 15px;
+            }
+
+    .card-body {
+        color: var(--navy);
+    }
+
+    /* ===== الأزرار ===== */
+    .btn-warning,
+    .btn-primary {
+        background: var(--beige) !important;
+        color: var(--navy) !important;
+        border: 1.5px solid var(--border) !important;
+        border-radius: 9px !important;
+        font-weight: 700 !important;
+        transition: all .2s ease;
+    }
+
+        .btn-warning:hover,
+        .btn-primary:hover {
+            background: var(--navy) !important;
+            color: var(--white) !important;
+            border-color: var(--navy) !important;
+        }
+
+    .btn-outline-warning {
+        background: var(--white) !important;
+        color: var(--navy) !important;
+        border: 1.5px solid var(--border) !important;
+        border-radius: 8px !important;
+        font-weight: 700 !important;
+        transition: all .2s ease;
+    }
+
+        .btn-outline-warning:hover {
+            background: var(--navy) !important;
+            color: var(--white) !important;
+            border-color: var(--navy) !important;
+        }
+
+    .btn-outline-danger {
+        background: var(--white) !important;
+        border-color: #fecaca !important;
+        color: #b91c1c !important;
+    }
+
+        .btn-outline-danger:hover {
+            background: #fef2f2 !important;
+            border-color: #fca5a5 !important;
+            color: #b91c1c !important;
+        }
+
+    /* ===== زر "إضافة فئة جديدة" في الهيدر (بتوهّج دهبي) ===== */
+    .page-head-actions .btn-add {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        min-height: 46px;
+        padding: 0 22px !important;
+        font-size: 14px;
+        font-weight: 800 !important;
+        line-height: 1;
+        white-space: nowrap;
+        background: var(--beige) !important;
+        color: var(--navy) !important;
+        border: 1.5px solid var(--border) !important;
+        border-radius: 12px !important;
+        box-shadow: 0 6px 16px rgba(245, 179, 1, .28) !important;
+        transition: all .2s ease;
+    }
+
+        .page-head-actions .btn-add .btn-add-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            background: var(--navy);
+            color: var(--white);
+            flex-shrink: 0;
+            transition: all .2s ease;
+        }
+
+        .page-head-actions .btn-add:hover {
+            background: var(--navy) !important;
+            color: var(--white) !important;
+            border-color: var(--navy) !important;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 22px rgba(245, 179, 1, .38) !important;
+        }
+
+            .page-head-actions .btn-add:hover .btn-add-icon {
+                background: var(--white);
+                color: var(--navy);
+            }
+
+    /* أزرار الإجراءات داخل الجدول */
+    .row-actions {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 8px;
+    }
+
+        .row-actions form {
+            margin: 0;
+        }
+
+        .row-actions .btn-sm {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12.5px;
+            font-weight: 700;
+            line-height: 1.4;
+            padding: 6px 12px;
+            border-radius: 8px !important;
+            white-space: nowrap;
+        }
+
+            .row-actions .btn-sm i {
+                font-size: 12px;
+            }
+
+    /* ===== الجدول ===== */
+    .table {
+        color: var(--navy);
+        font-size: 13.5px;
+        width: 100% !important;
+        min-width: 700px;
+        table-layout: fixed; /* عرض ثابت: الهيدر والخلايا بنفس العرض بالظبط */
+        --bs-table-color: var(--navy);
+        --bs-table-hover-color: var(--navy);
+        --bs-table-hover-bg: var(--beige);
+        --bs-table-border-color: var(--border);
+    }
+
+        /* محاذاة موحدة: الهيدر والخلايا بنفس الاتجاه */
+        .table th,
+        .table td {
+            box-sizing: border-box !important;
+            text-align: start !important;
+            vertical-align: middle !important;
+        }
+
+            .table th.text-center,
+            .table td.text-center {
+                text-align: center !important;
+            }
+
+        .table thead {
+            background: var(--beige) !important;
+            color: var(--navy) !important;
+        }
+
+            .table thead th {
+                background: var(--beige) !important;
+                color: var(--navy) !important;
+                font-size: 12.5px;
+                font-weight: 800;
+                padding: 14px 12px !important;
+                white-space: nowrap;
+                border-bottom: 1px solid var(--navy) !important;
+                position: relative;
+            }
+
+                /* أعمدة الترتيب: السهم يبقى جنب الكلمة مباشرة */
+                .table thead th.sorting,
+                .table thead th.sorting_asc,
+                .table thead th.sorting_desc,
+                .table thead th.sorting_disabled {
+                    padding: 14px 12px !important;
+                    background-image: none !important;
+                }
+
+                .table thead th.sorting,
+                .table thead th.sorting_asc,
+                .table thead th.sorting_desc {
+                    cursor: pointer;
+                }
+
+                    /* إلغاء أسهم DataTables الافتراضية (فوق/تحت) */
+                    .table thead th.sorting::before,
+                    .table thead th.sorting_asc::before,
+                    .table thead th.sorting_desc::before,
+                    .table thead th.sorting_disabled::before,
+                    .table thead th.sorting_disabled::after {
+                        content: none !important;
+                        display: none !important;
+                    }
+
+                    /* سهم واحد صغير بعد الكلمة مباشرة */
+                    .table thead th.sorting::after,
+                    .table thead th.sorting_asc::after,
+                    .table thead th.sorting_desc::after {
+                        content: "\f0dc" !important;
+                        font-family: "Font Awesome 6 Free", "Font Awesome 5 Free" !important;
+                        font-weight: 900 !important;
+                        position: static !important;
+                        display: inline-block !important;
+                        margin-inline-start: 7px;
+                        font-size: 10px !important;
+                        line-height: 1 !important;
+                        opacity: 1 !important;
+                        color: #94a3b8 !important;
+                    }
+
+                    .table thead th.sorting_asc::after {
+                        content: "\f0de" !important;
+                        color: var(--navy) !important;
+                    }
+
+                    .table thead th.sorting_desc::after {
+                        content: "\f0dd" !important;
+                        color: var(--navy) !important;
+                    }
+
+        .table tbody td {
+            color: var(--navy);
+            padding: 12px !important;
+            font-size: 13.5px;
+            overflow-wrap: anywhere;
+        }
+
+        .table tbody tr:hover {
+            background: var(--beige);
+        }
+
+    .text-dark {
+        color: var(--navy) !important;
+    }
+
+    .text-muted {
+        color: var(--text-muted) !important;
+    }
+
+    .card-body .fa-tags {
+        color: var(--navy);
+    }
+
+    /* ===== شريط الأدوات: عدد المدخلات + البحث ===== */
+    .list-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        padding: 14px 20px;
+        background: var(--white);
+        border-bottom: 1px solid var(--border);
+    }
+
+    .length-box {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 0;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--navy);
+    }
+
+    .length-select {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--navy);
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 6px 12px;
+        outline: none;
+        cursor: pointer;
+        transition: border-color .2s ease, box-shadow .2s ease;
+    }
+
+        .length-select:focus {
+            border-color: var(--navy);
+            box-shadow: 0 0 0 3px rgba(12,34,63,.08);
+        }
+
+    .search-box {
+        position: relative;
+        flex: 0 1 320px;
+        width: 100%;
+        max-width: 320px;
+    }
+
+        .search-box i {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 13px;
+            pointer-events: none;
+        }
+
+        .search-box input {
+            width: 100%;
+            font-size: 13.5px;
+            color: var(--navy);
+            background: var(--beige);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 8px 38px 8px 14px;
+            outline: none;
+            transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+        }
+
+            .search-box input:focus {
+                border-color: var(--navy);
+                background: var(--white);
+                box-shadow: 0 0 0 3px rgba(12,34,63,.08);
+            }
+
+    /* ===== تذييل الكارت: العدد + ترقيم الصفحات ===== */
+    .list-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        background: var(--white) !important;
+        border-top: 1px solid var(--border) !important;
+        padding: 14px 20px !important;
+    }
+
+    .list-count {
+        color: var(--text-muted);
+        font-size: 12.5px;
+        font-weight: 600;
+    }
+
+    .list-footer .pagination {
+        margin: 0;
+        gap: 6px;
+    }
+
+        .list-footer .pagination .page-link {
+            width: 34px;
+            height: 34px;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 700;
+            background: var(--white);
+            color: var(--navy);
+            border: 1px solid var(--border);
+            border-radius: 10px !important;
+            transition: all .2s ease;
+        }
+
+            .list-footer .pagination .page-link:hover {
+                background: var(--beige-hover);
+                color: var(--navy);
+                border-color: var(--navy);
+            }
+
+        .list-footer .pagination .page-item.active .page-link {
+            background: var(--navy);
+            color: var(--white);
+            border-color: var(--navy);
+        }
+
+        .list-footer .pagination .page-item.disabled .page-link {
+            opacity: .45;
+            pointer-events: none;
+            background: var(--white);
+        }
+
+        .list-footer .pagination .page-link i {
+            font-size: 11px;
+        }
+</style>
+
 <!-- Page Header -->
 <div class="page-head mb-4">
     <div class="page-head-icon"><i class="fas fa-tags"></i></div>
@@ -17,16 +458,17 @@
         <p>إدارة فئات المنتجات</p>
     </div>
     <div class="page-head-actions">
-        <a asp-action="Create" class="btn btn-warning px-4 fw-bold shadow-sm">
-            <i class="fas fa-plus me-1"></i>إضافة فئة جديدة
+        <a asp-action="Create" class="btn btn-add">
+            <span class="btn-add-icon"><i class="fas fa-plus"></i></span>
+            <span>إضافة فئة جديدة</span>
         </a>
     </div>
 </div>
 
 <!-- Categories Table -->
-<div class="card border-secondary shadow-sm">
-    <div class="card-header bg-dark border-secondary py-3">
-        <h2 class="h5 fw-bold text-white mb-0"><i class="fas fa-tags me-2"></i>قائمة الفئات</h2>
+<div class="card shadow-sm">
+    <div class="card-header py-3">
+        <h2 class="h5 fw-bold mb-0"><i class="fas fa-tags me-2"></i>قائمة الفئات</h2>
     </div>
     <div class="card-body p-0">
         @if (!Model.Any())
@@ -38,14 +480,38 @@
         }
         else
         {
+            <div class="list-toolbar">
+                <label class="length-box" for="pageSizeSelect">
+                    <span>أظهر</span>
+                    <select id="pageSizeSelect" class="length-select">
+                        <option value="10" selected>10</option>
+                        <option value="25">25</option>
+                        <option value="50">50</option>
+                        <option value="100">100</option>
+                    </select>
+                    <span>فئة</span>
+                </label>
+
+                <div class="search-box">
+                    <i class="fas fa-magnifying-glass"></i>
+                    <input id="listSearch" type="search" placeholder="ابحث عن فئة..." autocomplete="off" />
+                </div>
+            </div>
+
             <div class="table-responsive">
                 <table id="categoriesTable" class="table table-hover align-middle mb-0">
-                    <thead class="bg-secondary text-white">
+                    <colgroup>
+                        <col style="width: 8%;" />
+                        <col style="width: 22%;" />
+                        <col style="width: 40%;" />
+                        <col style="width: 30%;" />
+                    </colgroup>
+                    <thead>
                         <tr>
                             <th>#</th>
                             <th>اسم الفئة</th>
                             <th>الوصف</th>
-                            <th class="text-end">الإجراءات</th>
+                            <th>الإجراءات</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -59,16 +525,18 @@
                                 <td>
                                     <span class="text-muted">@c.Description</span>
                                 </td>
-                                <td class="text-end">
-                                    <a asp-action="Edit" asp-route-id="@c.Id" class="btn btn-sm btn-outline-warning me-1">
-                                        <i class="fas fa-edit"></i>تعديل
-                                    </a>
-                                    <form asp-action="Delete" asp-route-id="@c.Id" method="post" class="d-inline" onsubmit="return confirm('هل أنت متأكد من حذف هذه الفئة؟ سيؤدي ذلك إلى حذف جميع المنتجات التابعة لها أيضًا.');">
-                                        @Html.AntiForgeryToken()
-                                        <button type="submit" class="btn btn-sm btn-outline-danger">
-                                            <i class="fas fa-trash"></i>حذف
-                                        </button>
-                                    </form>
+                                <td>
+                                    <div class="row-actions">
+                                        <a asp-action="Edit" asp-route-id="@c.Id" class="btn btn-sm btn-outline-warning">
+                                            <i class="fas fa-edit"></i>تعديل
+                                        </a>
+                                        <form asp-action="Delete" asp-route-id="@c.Id" method="post" class="d-inline" onsubmit="return confirm('هل أنت متأكد من حذف هذه الفئة؟ سيؤدي ذلك إلى حذف جميع المنتجات التابعة لها أيضًا.');">
+                                            @Html.AntiForgeryToken()
+                                            <button type="submit" class="btn btn-sm btn-outline-danger">
+                                                <i class="fas fa-trash"></i>حذف
+                                            </button>
+                                        </form>
+                                    </div>
                                 </td>
                             </tr>
                         }
@@ -77,20 +545,96 @@
             </div>
         }
     </div>
+
+    @if (Model.Any())
+    {
+        <!-- Footer: count + pagination -->
+        <div class="card-footer list-footer">
+            <span class="list-count" id="listCount"></span>
+            <nav aria-label="Pagination">
+                <ul class="pagination" id="listPager"></ul>
+            </nav>
+        </div>
+    }
 </div>
 
 @section Scripts {
     <script src="~/lib/datatables/js/jquery.dataTables.min.js"></script>
     <script>
         $(document).ready(function () {
-            $('#categoriesTable').DataTable({
-                responsive: true,
-                language: {
-                    url: '/lib/datatables/i18n/ar.json'
-                },
+            if (!$('#categoriesTable').length) { return; }
+
+            var table = $('#categoriesTable').DataTable({
+                responsive: false,
+                autoWidth: false,   // عشان DataTables ما يغيرش عرض الأعمدة
+                paging: true,
+                pageLength: 10,
+                info: false,
+                lengthChange: false,
+                searching: true,
+                order: [],
+                dom: 'rt',
+                language: { url: '/lib/datatables/i18n/ar.json' },
                 columnDefs: [
                     { orderable: false, targets: [3] }
                 ]
+            });
+
+            // تحديث العدد + أرقام الصفحات في التذييل
+            function renderFooter() {
+                var info = table.page.info();
+                var start = info.recordsDisplay === 0 ? 0 : info.start + 1;
+                $('#listCount').text('عرض ' + start + ' - ' + info.end + ' من ' + info.recordsDisplay + ' فئة');
+
+                var $pager = $('#listPager').empty();
+                if (info.pages > 1) {
+                    var last = info.pages - 1;
+
+                    function addItem(content, page, cls, label) {
+                        var $li = $('<li class="page-item"></li>').addClass(cls || '');
+                        var $a = $('<a class="page-link" href="#"></a>').html(content);
+                        if (label) { $a.attr('aria-label', label); }
+                        if (page !== null) { $a.attr('data-page', page); }
+                        $li.append($a);
+                        $pager.append($li);
+                    }
+
+                    // السابق
+                    addItem('<i class="fas fa-chevron-right"></i>', info.page - 1, info.page === 0 ? 'disabled' : '', 'السابق');
+
+                    // الأرقام: الأولى + الأخيرة + الحالية وجيرانها، وبينهم "…"
+                    var prevShown = -1;
+                    for (var i = 0; i <= last; i++) {
+                        if (i === 0 || i === last || Math.abs(i - info.page) <= 1) {
+                            if (i - prevShown > 1) { addItem('…', null, 'disabled'); }
+                            addItem(i + 1, i, i === info.page ? 'active' : '');
+                            prevShown = i;
+                        }
+                    }
+
+                    // التالي
+                    addItem('<i class="fas fa-chevron-left"></i>', info.page + 1, info.page === last ? 'disabled' : '', 'التالي');
+                }
+            }
+
+            table.on('draw', renderFooter);
+            renderFooter();
+
+            $('#listPager').on('click', 'a.page-link', function (e) {
+                e.preventDefault();
+                var page = $(this).attr('data-page');
+                if (page === undefined) { return; }
+                table.page(parseInt(page, 10)).draw('page');
+            });
+
+            // البحث داخل الجدول
+            $('#listSearch').on('input', function () {
+                table.search(this.value).draw();
+            });
+
+            // تغيير عدد المدخلات في الصفحة
+            $('#pageSizeSelect').on('change', function () {
+                table.page.len(parseInt(this.value, 10)).draw();
             });
         });
     </script>

@@ -130,7 +130,7 @@ public class ProductsController : Controller
         // وصف مخصص لمحركات البحث لكل منتج
         var seller = string.IsNullOrWhiteSpace(product.VendorStoreName) ? "TechXpress" : product.VendorStoreName;
         ViewData["Description"] =
-            $"{product.Name} من {product.CategoryName} بسعر ${product.Price:F2} لدى {seller} — " +
+            $"{product.Name} من {product.CategoryName} بسعر ج.م {product.Price:F2} لدى {seller} — " +
             "اشترِ الآن بأمان عبر TechXpress مع دفع إلكتروني وتقييمات من مشترين حقيقيين.";
 
         var model = new ProductDetailsViewModel
