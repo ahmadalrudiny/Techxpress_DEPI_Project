@@ -20,7 +20,7 @@ public class ApplicationUser : IdentityUser
     public string? CartJson { get; set; }
 
     /// <summary>
-    /// رصيد المحفظة المتاح للعميل (كل وحدة = دولار واحد).
+    /// رصيد المحفظة المتاح للعميل (كل وحدة = جنيه مصري واحد).
     /// يُضاف عند شحن المحفظة أو إلغاء/إرجاع طلب مدفوع، ويُستخدم كخصم عند الشراء.
     /// </summary>
     public decimal StoreCreditBalance { get; set; }
