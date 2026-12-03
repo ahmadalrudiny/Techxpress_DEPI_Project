@@ -181,6 +181,8 @@ body[dir="rtl"] .big-number{font-family:'Cairo',sans-serif;letter-spacing:0;}
   font-weight:800;
   color:var(--accent);
   letter-spacing:.08em;
+  direction:ltr;
+  unicode-bidi:isolate;
 }
 
 .badge{
