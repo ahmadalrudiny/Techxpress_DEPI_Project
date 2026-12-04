@@ -14,14 +14,16 @@ public interface IOrderService
     /// </summary>
     Task<(bool Success, string Message, int? OrderId)> PlaceOrderAsync(
         string userId, string cartJson, string shippingAddress, string? promoCode = null,
-        bool useStoreCredit = false, string? shippingGovernorate = null);
+        bool useStoreCredit = false, string? shippingGovernorate = null,
+        string? shippingPhone = null);
 
     /// <summary>
     /// يحدّث عنوان الشحن والمحافظة لطلب معلّق يُعاد استئنافه من صفحة الدفع،
     /// حتى لا يحتفظ الطلب القديم بعنوان أو محافظة سابقة.
     /// </summary>
     Task<(bool Success, string Message)> UpdatePendingShippingAsync(
-        int orderId, string userId, string shippingAddress, string? shippingGovernorate = null);
+        int orderId, string userId, string shippingAddress, string? shippingGovernorate = null,
+        string? shippingPhone = null);
 
     /// <summary>Gets all orders for a specific user (customer sees only own orders).</summary>
     Task<IEnumerable<OrderDto>> GetUserOrdersAsync(string userId);

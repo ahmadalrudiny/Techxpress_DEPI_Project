@@ -583,6 +583,11 @@
                     </div>
 
                     <div class="info-row">
+                        <span class="info-label">رقم الموبايل</span>
+                        <span class="info-value" dir="ltr">@(string.IsNullOrWhiteSpace(Model.ShippingPhone) ? "غير متاح" : Model.ShippingPhone)</span>
+                    </div>
+
+                    <div class="info-row">
                         <span class="info-label">كود الخصم</span>
                         <span class="info-value">@(string.IsNullOrEmpty(Model.PromoCode) ? "لا يوجد" : Model.PromoCode)</span>
                     </div>

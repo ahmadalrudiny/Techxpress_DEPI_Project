@@ -294,7 +294,7 @@ public class VendorService : IVendorService
             shipped?.ShippedAt,
             deliveredAt,
             order.User?.FullName,
-            order.User?.PhoneNumber);
+            string.IsNullOrWhiteSpace(order.ShippingPhone) ? order.User?.PhoneNumber : order.ShippingPhone);
     }
 
     // ===== الشحن (مسؤولية البائع) =====

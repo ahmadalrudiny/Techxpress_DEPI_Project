@@ -535,6 +535,10 @@
                             <p class="order-meta-val">@Model.ShippingAddress</p>
                         </div>
                         <div class="order-meta-item">
+                            <p class="order-meta-label">رقم الموبايل</p>
+                            <p class="order-meta-val" dir="ltr">@(string.IsNullOrWhiteSpace(Model.ShippingPhone) ? "غير متاح" : Model.ShippingPhone)</p>
+                        </div>
+                        <div class="order-meta-item">
                             <p class="order-meta-label">كود الخصم</p>
                             <p class="order-meta-val">@(string.IsNullOrEmpty(Model.PromoCode) ? "لم يتم استخدام كود خصم" : Model.PromoCode)</p>
                         </div>

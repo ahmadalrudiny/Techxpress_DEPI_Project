@@ -29,7 +29,8 @@ public class OrderService : IOrderService
 
     public async Task<(bool Success, string Message, int? OrderId)> PlaceOrderAsync(
         string userId, string cartJson, string shippingAddress, string? promoCode = null,
-        bool useStoreCredit = false, string? shippingGovernorate = null)
+        bool useStoreCredit = false, string? shippingGovernorate = null,
+        string? shippingPhone = null)
     {
         if (string.IsNullOrWhiteSpace(shippingAddress))
             return (false, "عنوان الشحن مطلوب.", null);
@@ -43,6 +44,9 @@ public class OrderService : IOrderService
         var normalizedGovernorate = string.IsNullOrWhiteSpace(shippingGovernorate)
             ? null
             : shippingGovernorate.Trim();
+        var normalizedPhone = string.IsNullOrWhiteSpace(shippingPhone)
+            ? null
+            : shippingPhone.Trim();
         var fullShippingAddress = ComposeShippingAddress(normalizedGovernorate, shippingAddress);
 
         var cartItems = _cartService.GetSummary(cartJson).Items.ToList();
@@ -116,7 +120,8 @@ public class OrderService : IOrderService
                 Status = payableAmount <= 0 ? OrderStatus.Paid : OrderStatus.Pending,
                 PaymentIntentId = payableAmount <= 0 ? "STORE_CREDIT" : null,
                 ShippingGovernorate = normalizedGovernorate,
-                ShippingAddress = fullShippingAddress
+                ShippingAddress = fullShippingAddress,
+                ShippingPhone = normalizedPhone
             };
 
             await _unitOfWork.Orders.AddAsync(order);
@@ -198,7 +203,8 @@ public class OrderService : IOrderService
     }
 
     public async Task<(bool Success, string Message)> UpdatePendingShippingAsync(
-        int orderId, string userId, string shippingAddress, string? shippingGovernorate = null)
+        int orderId, string userId, string shippingAddress, string? shippingGovernorate = null,
+        string? shippingPhone = null)
     {
         if (string.IsNullOrWhiteSpace(shippingAddress))
             return (false, "عنوان الشحن مطلوب.");
@@ -223,6 +229,8 @@ public class OrderService : IOrderService
 
         order.ShippingGovernorate = normalizedGovernorate;
         order.ShippingAddress = fullShippingAddress;
+        if (!string.IsNullOrWhiteSpace(shippingPhone))
+            order.ShippingPhone = shippingPhone.Trim();
         await _unitOfWork.SaveChangesAsync();
 
         return (true, "تم تحديث عنوان الشحن.");
@@ -519,7 +527,8 @@ public class OrderService : IOrderService
             )),
             order.User?.FullName,
             order.User?.Email,
-            order.ShippingGovernorate
+            order.ShippingGovernorate,
+            order.ShippingPhone
         );
     }
 

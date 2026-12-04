@@ -75,6 +75,7 @@ public class CheckoutController : Controller
         var model = new CheckoutViewModel
         {
             Governorate = user?.Governorate ?? string.Empty,
+            PhoneNumber = user?.PhoneNumber ?? string.Empty,
             ShippingAddress = user?.Address ?? string.Empty,
             Subtotal = summary.Subtotal,
             Discount = summary.Discount,
@@ -132,7 +133,7 @@ public class CheckoutController : Controller
             var (shippingUpdated, shippingMessage) =
                 await _orderService.UpdatePendingShippingAsync(
                     matchingPendingOrder.Id, CurrentUserId,
-                    model.ShippingAddress, model.Governorate);
+                    model.ShippingAddress, model.Governorate, model.PhoneNumber);
 
             if (!shippingUpdated)
             {
@@ -172,7 +173,7 @@ public class CheckoutController : Controller
         {
             return await _orderService.PlaceOrderAsync(
                 CurrentUserId, cartJson, model.ShippingAddress, model.PromoCode,
-                model.UseStoreCredit, model.Governorate);
+                model.UseStoreCredit, model.Governorate, model.PhoneNumber);
         }
         catch (Exception ex)
         {

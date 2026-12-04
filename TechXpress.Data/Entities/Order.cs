@@ -30,5 +30,8 @@ public class Order
 
     public string? ShippingAddress { get; set; }
 
+    /// <summary>رقم الموبايل الذي أدخله العميل عند إتمام الطلب.</summary>
+    public string? ShippingPhone { get; set; }
+
     public ICollection<OrderDetail> OrderDetails { get; set; } = new List<OrderDetail>();
 }

@@ -237,6 +237,15 @@
                             </div>
 
                             <div class="mb-4">
+                                <label class="form-label" asp-for="PhoneNumber">رقم الموبايل</label>
+                                <input asp-for="PhoneNumber" type="tel" class="checkout-input" dir="ltr"
+                                       inputmode="tel" maxlength="11" autocomplete="tel"
+                                       placeholder="01xxxxxxxxx" />
+                                <span class="text-danger small mt-1 d-block" asp-validation-for="PhoneNumber"></span>
+                                <div class="text-muted small mt-1">رقم الموبايل للتوصيل — 11 رقم يبدأ بـ 01.</div>
+                            </div>
+
+                            <div class="mb-4">
                                 <label class="form-label">عنوان الشحن الكامل</label>
                                 <textarea name="ShippingAddress" 
                                           class="checkout-input" 
